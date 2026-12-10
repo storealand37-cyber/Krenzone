@@ -38,5 +38,23 @@ window.KZ_PRODUCTS = [
       ar: ['طول 5 متر، تشكّله مثل ما تريد', 'يرتبط ويا الموبايل وعنده تطبيق خاص بي', 'عنده ريموت خاص بي', 'وضع الموسيقى: الإضاءة تتحرك ويا الأغاني', 'وياه كلبسات للتثبيت'],
       en: ['5 metres long, shape it any way you like', 'Connects to your phone with its own app', 'Comes with its own remote', 'Music mode: the light moves with your music', 'Mounting clips included']
     }
+  },
+  {
+    id: 'silent-silver-slider',
+    price: 11000,
+    stock: null,
+    category: 'antistress',
+    images: ['images/metal-slider.jpg'],
+    deliveryIncluded: true,
+    name: {
+      ku: 'سلایدەری ئەنتی ستریسی بێدەنگ – زیوی',
+      ar: 'سلايدر ضد التوتر صامت – فضي',
+      en: 'Silent Silver Push Slider'
+    },
+    features: {
+      ku: ['بێدەنگە، لە پۆل و ئۆفیس بەکاری دێنیت بێ ئەوەی کەس ئاگادار بێت', 'کانزای زیوی بە شێوەی شەپۆلدار', 'قەبارە ٤٣ × ٢٢ ملم، کێش ٦٣ گرام'],
+      ar: ['صامت، تستخدمه بالصف أو الدوام بدون ما أحد ينتبه', 'معدن فضي بتصميم متموج', 'الحجم 43 × 22 ملم، الوزن 63 غرام'],
+      en: ['Silent, use it in class or at the office without anyone noticing', 'Silver metal with a wave design', '43 × 22 mm, 63 g']
+    }
   }
 ];
