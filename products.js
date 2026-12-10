@@ -26,6 +26,7 @@ window.KZ_PRODUCTS = [
     stock: null,
     category: 'led',
     images: ['images/neon-led-5m-v2.jpg'],
+    cutout: 'images/cut/neon-led-5m.png',
     video: 'videos/neon-led-5m.mp4',
     poster: 'videos/neon-led-5m.jpg',
     deliveryIncluded: true,
@@ -46,6 +47,7 @@ window.KZ_PRODUCTS = [
     stock: null,
     category: 'antistress',
     images: ['images/silent-silver-slider-v2.jpg'],
+    cutout: 'images/cut/silent-silver-slider.png',
     video: 'videos/silent-silver-slider.mp4',
     poster: 'videos/silent-silver-slider.jpg',
     deliveryIncluded: true,
@@ -68,6 +70,7 @@ window.KZ_PRODUCTS = [
     warranty: { ku: 'گەرەنتی ١ ساڵ', ar: 'ضمان سنة', en: '1-year warranty' },
     tiktok: 'https://vt.tiktok.com/ZSGFh3g31/',
     images: ['images/smart-projector-4k-v2.jpg'],
+    cutout: 'images/cut/smart-projector-4k.png',
     deliveryIncluded: true,
     name: {
       ku: 'داتاشۆی سمارت 4K – سپی',
