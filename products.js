@@ -44,17 +44,19 @@ window.KZ_PRODUCTS = [
     price: 11000,
     stock: null,
     category: 'antistress',
-    images: ['images/metal-slider.jpg'],
+    images: ['images/silent-silver-slider.jpg'],
+    video: 'videos/silent-silver-slider.mp4',
+    poster: 'videos/silent-silver-slider.jpg',
     deliveryIncluded: true,
     name: {
-      ku: 'سلایدەری ئەنتی ستریسی بێدەنگ – زیوی',
-      ar: 'سلايدر ضد التوتر صامت – فضي',
-      en: 'Silent Silver Push Slider'
+      ku: 'پوش کارتی ئەنتی ستریس – زیوی',
+      ar: 'بوش كارد ضد التوتر – فضي',
+      en: 'Anti-Stress Push Card – Silver'
     },
     features: {
-      ku: ['بێدەنگە، لە پۆل و ئۆفیس بەکاری دێنیت بێ ئەوەی کەس ئاگادار بێت', 'کانزای زیوی بە شێوەی شەپۆلدار', 'قەبارە ٤٣ × ٢٢ ملم، کێش ٦٣ گرام'],
-      ar: ['صامت، تستخدمه بالصف أو الدوام بدون ما أحد ينتبه', 'معدن فضي بتصميم متموج', 'الحجم 43 × 22 ملم، الوزن 63 غرام'],
-      en: ['Silent, use it in class or at the office without anyone noticing', 'Silver metal with a wave design', '43 × 22 mm, 63 g']
+      ku: ['کاتێک دەیجووڵێنیت دەنگێکی زۆر خۆش دەدات', 'کانزای کوالیتی بەرز و هەستێکی زۆر خۆشی هەیە لە دەستدا', 'پاکێجێکی زۆر جوانی هەیە', 'قەبارە ٤٣ × ٢٢ ملم، کێش ٦٣ گرام'],
+      ar: ['يطلع صوت كلش حلو من تحركه', 'معدن بجودة عالية وإحساسه حلو بالإيد', 'تغليف كلش حلو', 'الحجم 43 × 22 ملم، الوزن 63 غرام'],
+      en: ['Makes a really satisfying sound as you slide it', 'High-quality metal that feels great in the hand', 'Comes in very nice packaging', '43 × 22 mm, 63 g']
     }
   }
 ];
