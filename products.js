@@ -8,7 +8,7 @@ window.KZ_CONFIG = {
   whatsapp: '',   // e.g. '9647701234567' (country code, no + or spaces)
   instagram: '',  // username only, e.g. 'krenzone'
   tiktok: '',     // username only
-  orderKey: ''    // Web3Forms access key: orders are emailed automatically when set
+  orderKey: 'b4aebebf-b4b0-421c-802d-f12d96ed16bd'    // Web3Forms access key: orders are emailed automatically when set
 };
 
 // Categories shown as filter buttons. Add a product to one with its category id.
