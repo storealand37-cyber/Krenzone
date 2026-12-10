@@ -58,5 +58,23 @@ window.KZ_PRODUCTS = [
       ar: ['يطلع صوت كلش حلو من تحركه', 'معدن بجودة عالية وإحساسه حلو بالإيد', 'تغليف كلش حلو', 'الحجم 43 × 22 ملم، الوزن 63 غرام'],
       en: ['Makes a really satisfying sound as you slide it', 'High-quality metal that feels great in the hand', 'Comes in very nice packaging', '43 × 22 mm, 63 g']
     }
+  },
+  {
+    id: 'smart-projector-4k',
+    price: 110000,
+    stock: 6,
+    category: 'datashow',
+    images: ['images/smart-projector-4k.jpg'],
+    deliveryIncluded: true,
+    name: {
+      ku: 'داتاشۆی سمارت 4K – سپی',
+      ar: 'داتا شو سمارت 4K – أبيض',
+      en: 'Smart 4K Projector – White'
+    },
+    features: {
+      ku: ['سمارتە، ئەندرۆیدی تێدایە و یوتیوب، نێتفلیکس و هەموو ئەپەکانی لێ دەکرێتەوە', 'پشتگیری 4K و ٦٠ FPS', 'وایفای و بلوتوسی هەیە', 'مۆبایلەکەت پێوە دەبەستیتەوە و شاشەی مۆبایلەکەت پیشان دەدات', '١٨٠ پلە دەسووڕێتەوە، لە سەر دیوار یان سەقف پیشانی دەدەیت', 'ڕیمۆتی لەگەڵدایە', 'سپیکەری تێدایە'],
+      ar: ['سمارت، بي أندرويد ويشغّل يوتيوب ونتفلكس وكل التطبيقات', 'يدعم 4K و 60 FPS', 'بي واي فاي وبلوتوث', 'تربطه ويا موبايلك ويعرض شاشة الموبايل', 'يدور 180 درجة، تعرض على الحايط أو السقف', 'وياه ريموت', 'بي سماعة'],
+      en: ['Smart: Android built in, runs YouTube, Netflix and all apps', 'Supports 4K and 60 FPS', 'Wi-Fi and Bluetooth', 'Mirrors your phone screen', 'Rotates 180°, project on a wall or the ceiling', 'Remote included', 'Built-in speaker']
+    }
   }
 ];
