@@ -33,7 +33,21 @@ button,input,select{font:inherit}
 </head>
 <body>
 
-<div id="welcome" style="background:var(--p);color:#fff;text-align:center;font-weight:800;font-size:16px;padding:10px 16px">گوبخۆ</div>
+<style>
+.prog{position:fixed;top:0;inset-inline:0;height:3px;z-index:30;pointer-events:none}
+.prog i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:right;background:linear-gradient(90deg,#ff3d81,var(--neon),#22d3ee);box-shadow:0 0 12px var(--neon)}
+[dir=ltr] .prog i{transform-origin:left}
+.tick{overflow:hidden;background:linear-gradient(90deg,#3a0070,var(--p),#3a0070);border-bottom:1px solid #b14dff;direction:ltr}
+.tk{display:flex;width:max-content;animation:tk 38s linear infinite}
+.tick:hover .tk{animation-play-state:paused}
+.tk span{display:inline-flex;align-items:center;gap:14px;padding:10px 22px;font-weight:800;font-size:15px;white-space:nowrap;color:#fff}
+.tk span::after{content:"";width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff,0 0 18px var(--neon)}
+@keyframes tk{to{transform:translateX(-50%)}}
+.rv-on .rv{opacity:0;transform:translateY(28px) scale(.98);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv-on .rv.in{opacity:1;transform:none}
+</style>
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<div class="tick" role="marquee" aria-label="Kren Zone"><div class="tk" id="tk"><span dir="rtl">بەخێربێیت بۆ Kren Zone، لێرە ترێندەکان گیان دەگرن</span><span dir="rtl">گەیاندن بۆ هەموو عێراق لە ٢-٣ ڕۆژدا</span><span dir="rtl">بە کارتی دڵسۆزی ٥٥,٠٠٠ دینار داشکاندن وەربگرە</span></div></div>
 <style>
 .nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--edge)}
 .nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
@@ -50,7 +64,7 @@ button,input,select{font:inherit}
   <div class="wrap">
     <a href="#top" aria-label="Kren Zone"><img src="images/logo.png" alt="Kren Zone"></a>
     <nav class="links">
-      <a href="#product" data-t="nProduct">بەرهەمەکان</a>
+      <a href="#product" data-t="nProduct">کاڵاکان</a>
       <a href="#loyalty" data-t="nLoyalty">کارتی دڵسۆزی</a>
       <a href="#order" data-t="nOrder">داواکاری</a>
       <a href="#faq" data-t="nFaq">پرسیارەکان</a>
@@ -90,10 +104,10 @@ button,input,select{font:inherit}
       </div>
       <div class="cta">
         <a class="btn" href="#order" data-t="ctaOrder">ئێستا داوای بکە</a>
-        <a class="btn ghost" href="#product" data-t="ctaSee">بەرهەمەکە ببینە</a>
+        <a class="btn ghost" href="#product" data-t="ctaSee">کاڵاکان ببینە</a>
       </div>
     </div>
-    <div class="wall">
+    <div class="wall rv">
       <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Neon light on a wall above a desk">
         <defs>
           <linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0318"/><stop offset="1" stop-color="#1a0630"/></linearGradient>
@@ -133,7 +147,7 @@ button,input,select{font:inherit}
 .facts b{display:block;font-size:clamp(18px,2.4vw,22px);font-weight:900}
 .facts span{color:var(--mute);font-size:15px}
 </style>
-<section class="facts" aria-label="Key facts">
+<section class="facts rv" aria-label="Key facts">
   <div><b data-t="f1b">گەیاندن لە نرخدایە</b><span data-t="f1s">نرخەکە گەیاندنیشی تێدایە</span></div>
   <div><b data-t="f2b">٢-٣ ڕۆژ</b><span data-t="f2s">گەیاندن بۆ هەموو عێراق</span></div>
   <div><b data-t="f3b">کاش یان پێشەکی</b><span data-t="f3s">کاتی گەیشتن پارە بدە</span></div>
@@ -141,36 +155,92 @@ button,input,select{font:inherit}
 </section>
 
 <style>
-.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .ph h2{font-size:clamp(30px,4vw,46px);font-weight:900}
 .ph p{margin:0;color:var(--mute)}
-.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
-.pc{display:grid;grid-template-rows:auto 1fr;border-radius:24px;border:1px solid var(--edge);background:var(--panel);overflow:hidden}
-.plist.one{grid-template-columns:minmax(0,1fr)}
-.plist.one .pc{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto;align-items:center}
-.pimg{position:relative;background:#0b0214;aspect-ratio:4/3}
-.pimg img,.pimg svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.pimg img{object-fit:contain;background:#fff}
-.badge{position:absolute;top:14px;inset-inline-start:14px;padding:6px 14px;border-radius:999px;font-weight:800;font-size:14px;background:#fff;color:#2b0055}
-.badge.out{background:#ff3d81;color:#fff}
-.pb{padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:6px}
-.pb h3{font-size:clamp(22px,2.6vw,32px);font-weight:900}
-.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
-.price b{font-size:clamp(26px,3vw,38px);font-weight:900;color:var(--soft);white-space:nowrap}
-.price span{color:var(--mute);font-size:15px}
-.feat{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
-.feat li{display:flex;gap:10px;align-items:flex-start}
-.feat li::before{content:"";flex:none;width:10px;height:10px;margin-top:9px;border-radius:50%;background:var(--neon);box-shadow:0 0 8px var(--neon)}
-.pb .btn{align-self:flex-start;margin-top:auto}
-.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
-@media(max-width:820px){.plist.one .pc{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin-bottom:10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--edge);background:var(--panel);color:#fff;font-weight:800;font-size:15px;cursor:pointer;transition:all .2s}
+.chip svg{width:20px;height:20px;stroke:var(--soft)}
+.chip b{font-size:12px;min-width:22px;height:22px;border-radius:999px;display:inline-grid;place-items:center;background:#2c0f4a;color:var(--soft)}
+.chip[aria-pressed=true]{background:var(--p);border-color:var(--neon);box-shadow:0 0 18px color-mix(in srgb,var(--neon) 55%,transparent)}
+.chip[aria-pressed=true] svg{stroke:#fff}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
+.pc{position:relative;display:flex;flex-direction:column;border-radius:22px;border:1px solid var(--edge);background:var(--panel);overflow:hidden;text-decoration:none;color:#fff;transition:transform .25s,box-shadow .25s,border-color .25s}
+.pc:hover{transform:translateY(-4px);border-color:var(--neon);box-shadow:0 14px 40px -12px color-mix(in srgb,var(--neon) 70%,transparent)}
+.pimg{position:relative;background:#fff;aspect-ratio:1}
+.pimg img,.pimg svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.pimg svg{background:#0b0214}
+.badge{position:absolute;top:12px;inset-inline-start:12px;padding:5px 12px;border-radius:999px;font-weight:800;font-size:13px;background:#2b0055;color:#fff}
+.badge.out{background:#ff3d81}
+.vid{position:absolute;bottom:12px;inset-inline-end:12px;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(7,0,13,.8);color:#fff;font-size:13px;font-weight:700}
+.pb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pb small{color:var(--soft);font-weight:700;font-size:13px}
+.pb h3{font-size:19px;font-weight:900;line-height:1.3}
+.pb .pr{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:10px}
+.pb .pr b{font-size:20px;font-weight:900;color:var(--soft);white-space:nowrap}
+.pb .pr span{font-size:14px;font-weight:800;color:#fff;background:var(--p);border-radius:999px;padding:6px 14px;white-space:nowrap}
+.empty{grid-column:1/-1;border:1.5px dashed var(--edge);border-radius:22px;padding:40px 20px;text-align:center;color:var(--soft)}
+.empty b{display:block;font-size:22px;color:#fff;margin-bottom:6px}
 </style>
 <section class="band" id="product">
   <div class="wrap">
-    <div class="ph"><h2 data-t="pHead">بەرهەمەکان</h2><p data-t="soon">بەرهەمی نوێ بەم زووانە زیاد دەکرێن.</p></div>
+    <div class="ph rv"><h2 data-t="pHead">هەموو کاڵاکان</h2><p data-t="soon">بەرهەمی نوێ بەم زووانە زیاد دەکرێن.</p></div>
+    <div class="chips rv" id="chips" role="group" aria-label="Categories"></div>
     <div class="plist" id="plist"></div>
   </div>
 </section>
+
+<style>
+.pd{position:fixed;inset:0;z-index:40;background:rgba(4,0,10,.92);backdrop-filter:blur(8px);overflow-y:auto;overscroll-behavior:contain}
+.pd-in{max-width:1100px;margin:0 auto;padding:clamp(16px,3vw,40px) max(4vw,16px) 60px;animation:pdin .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes pdin{from{opacity:0;transform:translateY(24px)}}
+.pd-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.pd-x{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--edge);background:var(--panel);color:#fff;font-size:24px;cursor:pointer}
+.pd-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.media{border-radius:22px;overflow:hidden;background:#fff;aspect-ratio:1;position:relative;border:1px solid var(--edge)}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b0214}
+.media img{background:#fff}
+.thumbs{display:flex;gap:10px;margin-top:12px;overflow-x:auto;scroll-snap-type:x mandatory}
+.thumbs button{flex:none;scroll-snap-align:start;width:76px;height:76px;border-radius:14px;border:2px solid var(--edge);background:#fff;padding:0;overflow:hidden;cursor:pointer;position:relative}
+.thumbs button[aria-pressed=true]{border-color:var(--neon);box-shadow:0 0 14px var(--neon)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs .tv{background:#1d0a33;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.pd h2{font-size:clamp(28px,3.6vw,42px);font-weight:900}
+.pd .cat{color:var(--soft);font-weight:800}
+.pd .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:10px 0 6px}
+.pd .price b{font-size:clamp(30px,4vw,42px);font-weight:900;color:var(--soft);white-space:nowrap}
+.pd .price span{color:var(--mute)}
+.stock{display:inline-block;margin-bottom:14px;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;background:#12331f;color:#7ff0a6}
+.stock.low{background:#3a2400;color:#ffcf66}.stock.out{background:#3a0a1c;color:#ff9db8}
+.feat{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
+.feat li{display:flex;gap:10px;align-items:flex-start}
+.feat li::before{content:"";flex:none;width:10px;height:10px;margin-top:9px;border-radius:50%;background:var(--neon);box-shadow:0 0 8px var(--neon)}
+.pd .acts2{display:flex;gap:10px;flex-wrap:wrap}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+.facts2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.facts2 div{border:1px solid var(--edge);border-radius:14px;padding:12px;font-size:14px;color:var(--soft)}
+.facts2 b{display:block;color:#fff;font-size:15px}
+@media(max-width:820px){.pd-g{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.facts2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="pd" id="pd" hidden role="dialog" aria-modal="true" aria-labelledby="pdName">
+  <div class="pd-in">
+    <div class="pd-top"><img src="images/logo.png" alt="Kren Zone" style="height:34px;width:auto"><button type="button" class="pd-x" id="pdX" aria-label="Close">×</button></div>
+    <div class="pd-g">
+      <div><div class="media" id="pdMedia"></div><div class="thumbs" id="pdThumbs"></div></div>
+      <div>
+        <div class="cat" id="pdCat"></div>
+        <h2 id="pdName"></h2>
+        <div class="price"><b id="pdPrice"></b><span id="pdDel"></span></div>
+        <span class="stock" id="pdStock"></span>
+        <ul class="feat" id="pdFeat"></ul>
+        <div class="acts2"><button type="button" class="btn" id="pdBuy"></button><button type="button" class="btn ghost" id="pdVid" hidden></button></div>
+        <div class="facts2"><div><b data-t="f2b">٢-٣ ڕۆژ</b><span data-t="f2s">گەیاندن بۆ هەموو عێراق</span></div><div><b data-t="f3b">کاش یان پێشەکی</b><span data-t="f3s">کاتی گەیشتن پارە بدە</span></div><div><b data-t="f4b">٥٥,٠٠٠ دینار</b><span data-t="f4s">داشکاندن لە دەیەمین ئۆردەر</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <style>
 .loy{background:linear-gradient(var(--panel),var(--panel));border-block:1px solid var(--edge)}
@@ -197,7 +267,7 @@ button,input,select{font:inherit}
       <p data-t="lText">لەگەڵ هەر ئۆردەرێک مۆرێک لە کارتەکەت دەدەین. کە ١٠ مۆرت کۆکردەوە، ٥٥,٠٠٠ دینار داشکاندن وەردەگریت.</p>
       <p data-t="lTry" style="color:var(--mute);font-size:15px">کرتە لە خانەکان بکە بۆ ئەوەی ببینیت چۆن کار دەکات.</p>
     </div>
-    <div class="card">
+    <div class="card rv">
       <div class="hd"><b data-t="lCard">کارتی دڵسۆزی</b><img src="images/logo.png" alt="Kren Zone"></div>
       <div class="stamps" id="stamps"></div>
       <div class="rw" id="rw" aria-live="polite"></div>
@@ -236,13 +306,13 @@ input:focus,select:focus{border-color:var(--neon);outline:none;box-shadow:0 0 0 
   <div class="wrap">
     <div>
       <h2 data-t="oTitle">چۆن داوا بکەم؟</h2>
-      <ol class="steps">
+      <ol class="steps rv">
         <li><i>١</i><div><b data-t="s1">فۆرمەکە پڕ بکەرەوە</b><span data-t="s1s">ناو، پارێزگا، ناوچە و ژمارەی مۆبایل.</span></div></li>
         <li><i>٢</i><div><b data-t="s2">نامەکە بۆمان بنێرە</b><span data-t="s2s">نامەکە خۆی دروست دەبێت. کۆپی بکە و بۆمان بنێرە.</span></div></li>
         <li><i>٣</i><div><b data-t="s3">لە ٢-٣ ڕۆژدا پێت دەگات</b><span data-t="s3s">بە کاش لە کاتی گەیشتن یان بە پێشەکی پارە بدە.</span></div></li>
       </ol>
     </div>
-    <form id="form" novalidate>
+    <form id="form" class="rv" novalidate>
       <div class="row">
         <label for="fName"><span data-t="fName">ناو</span><input id="fName" autocomplete="name" required></label>
         <label for="fPhone"><span data-t="fPhone">ژمارەی مۆبایل</span><input id="fPhone" type="tel" inputmode="tel" dir="ltr" placeholder="07xx xxx xxxx" autocomplete="tel" required></label>
@@ -285,7 +355,7 @@ details p{margin:0 0 18px;color:var(--soft)}
 </style>
 <section class="band faq" id="faq">
   <div class="wrap">
-    <h2 data-t="qTitle">پرسیارە باوەکان</h2>
+    <h2 class="rv" data-t="qTitle">پرسیارە باوەکان</h2>
     <details open><summary data-t="q1">پێشەکی پارەدان هەیە؟</summary><p data-t="a1">بەڵێ، دەتوانیت پێشەکی پارە بدەیت. ئەگەر حەز دەکەیت، دەتوانیت کاتێک کاڵاکە دەگات بە کاش پارە بدەیت.</p></details>
     <details><summary data-t="q2">گەیاندن چەند ڕۆژی دەوێت؟</summary><p data-t="a2">گەیاندن ٢-٣ ڕۆژی دەوێت، و نرخی گەیاندن لە نرخی بەرهەمەکەدایە.</p></details>
     <details><summary data-t="q3">دەتوانن ڤیدیۆی بەرهەمەکەم بۆ بنێرن؟</summary><p data-t="a3">بەڵێ، نامەمان بۆ بنێرە و ڤیدیۆیەکی بەرهەمەکەت بۆ دەنێرین کاتێک کار دەکات.</p></details>
@@ -320,9 +390,9 @@ details p{margin:0 0 18px;color:var(--soft)}
 const CONFIG = window.KZ_CONFIG || { whatsapp: '', instagram: '', tiktok: '' };
 const PRODUCTS = (window.KZ_PRODUCTS || []).filter((p) => p && p.id);
 const T = {
-ku:{pHead:'بەرهەمەکان',fProd:'بەرهەم',out:'نەماوە',left:'تەنها {n} دانە ماوە!',outBtn:'نەماوە',pDel:'گەیاندنی تێدایە',nProduct:'بەرهەمەکان',nLoyalty:'کارتی دڵسۆزی',nOrder:'داواکاری',nFaq:'پرسیارەکان',hTitle:'لێرە ترێندەکان گیان دەگرن',hSub:'نیۆنی LEDی زیرەک بە درێژیی ٥ مەتر. بە مۆبایل و ڕیمۆت ڕەنگەکەی دەگۆڕیت و ژوورەکەت دەگۆڕێت.',ctaOrder:'ئێستا داوای بکە',ctaSee:'بەرهەمەکە ببینە',swLabel:'ڕەنگەکەی تاقی بکەرەوە:',f1b:'گەیاندن لە نرخدایە',f1s:'نرخەکە گەیاندنیشی تێدایە',f2b:'٢-٣ ڕۆژ',f2s:'گەیاندن بۆ هەموو عێراق',f3b:'کاش یان پێشەکی',f3s:'کاتی گەیشتن پارە بدە',f4b:'٥٥,٠٠٠ دینار',f4s:'داشکاندن لە دەیەمین ئۆردەر',pTitle:'نیۆنی LEDی زیرەک ٥ مەتر',pPrice:'٢٥,٠٠٠ دینار',pPriceS:'گەیاندنی تێدایە',ft1:'درێژیی ٥ مەتر',ft1s:'بە هەر شێوەیەک بتەوێت دایدەنێیت: دیوار، مێز یان سەر جێگا.',ft2:'بە مۆبایلەوە دەبەسترێتەوە',ft2s:'ئەپی تایبەتی خۆی هەیە بۆ گۆڕینی ڕەنگ و جووڵە.',ft3:'ڕیمۆتی تایبەتی',ft3s:'بێ مۆبایلیش بە ڕیمۆتەکە کۆنترۆڵی دەکەیت.',pBuy:'داوای بکە',soon:'بەرهەمی نوێ بەم زووانە زیاد دەکرێن.',lTitle:'کارتی دڵسۆزی',lText:'لەگەڵ هەر ئۆردەرێک مۆرێک لە کارتەکەت دەدەین. کە ١٠ مۆرت کۆکردەوە، ٥٥,٠٠٠ دینار داشکاندن وەردەگریت.',lTry:'کرتە لە خانەکان بکە بۆ ئەوەی ببینیت چۆن کار دەکات.',lCard:'کارتی دڵسۆزی',lReset:'دەستپێکردنەوە',gift:'٥٥,٠٠٠ داشکاندن',rwLeft:'{n} مۆری تر ماوە بۆ داشکاندن',rwDone:'پیرۆزە! ٥٥,٠٠٠ دینار داشکاندنت بردەوە',oTitle:'چۆن داوا بکەم؟',s1:'فۆرمەکە پڕ بکەرەوە',s1s:'ناو، پارێزگا، ناوچە و ژمارەی مۆبایل.',s2:'نامەکە بۆمان بنێرە',s2s:'نامەکە خۆی دروست دەبێت. کۆپی بکە و بۆمان بنێرە.',s3:'لە ٢-٣ ڕۆژدا پێت دەگات',s3s:'بە کاش لە کاتی گەیشتن یان بە پێشەکی پارە بدە.',fName:'ناو',fPhone:'ژمارەی مۆبایل',fGov:'پارێزگا',fArea:'ناوچە / گەڕەک',fQty:'ژمارە',fPay:'شێوازی پارەدان',payCod:'کاش لە کاتی گەیشتن',payPre:'پێشەکی',fTotal:'کۆی گشتی (گەیاندنی تێدایە)',fMake:'نامەی داواکاری دروست بکە',fCopy:'کۆپی بکە',copied:'کۆپی کرا',fWa:'ناردن بە واتسئاپ',fHint:'نامەکە کۆپی بکە و لە ئینستاگرام یان تیکتۆک بۆمان بنێرە.',errFill:'تکایە ناو، ژمارەی مۆبایل، پارێزگا و ناوچە پڕ بکەرەوە.',pick:'هەڵبژێرە',cur:'دینار',qTitle:'پرسیارە باوەکان',q1:'پێشەکی پارەدان هەیە؟',a1:'بەڵێ، دەتوانیت پێشەکی پارە بدەیت. ئەگەر حەز دەکەیت، دەتوانیت کاتێک کاڵاکە دەگات بە کاش پارە بدەیت.',q2:'گەیاندن چەند ڕۆژی دەوێت؟',a2:'گەیاندن ٢-٣ ڕۆژی دەوێت، و نرخی گەیاندن لە نرخی بەرهەمەکەدایە.',q3:'دەتوانن ڤیدیۆی بەرهەمەکەم بۆ بنێرن؟',a3:'بەڵێ، نامەمان بۆ بنێرە و ڤیدیۆیەکی بەرهەمەکەت بۆ دەنێرین کاتێک کار دەکات.',q4:'بەرهەمەکە نوێیە؟',a4:'بەڵێ، نوێیە و لە ناو قوتووەکەیدایە، بەکارنەهاتووە.',tag:'لێرە ترێندەکان گیان دەگرن',m:['سڵاو Kren Zone، دەمەوێت داوا بکەم:','بەرهەم: {prod} × {q}','ناو: {name}','مۆبایل: {phone}','ناونیشان: {gov}، {area}','پارەدان: {pay}','کۆ: {total} (گەیاندنی تێدایە)']},
-ar:{pHead:'المنتجات',fProd:'المنتج',out:'خلص',left:'باقي {n} قطع بس!',outBtn:'خلص',pDel:'شامل التوصيل',nProduct:'المنتجات',nLoyalty:'بطاقة الولاء',nOrder:'الطلب',nFaq:'الأسئلة',hTitle:'هنا الترند ينبض بالحياة',hSub:'نيون LED ذكي بطول 5 متر. تغيّر لونه من الموبايل أو الريموت وتتغير غرفتك وياه.',ctaOrder:'اطلب هسه',ctaSee:'شوف المنتج',swLabel:'جرّب اللون:',f1b:'التوصيل ضمن السعر',f1s:'السعر شامل التوصيل',f2b:'2-3 أيام',f2s:'توصيل لكل العراق',f3b:'كاش أو دفع مسبق',f3s:'ادفع عند الاستلام',f4b:'55 ألف دينار',f4s:'خصم على الطلب العاشر',pTitle:'نيون LED ذكي 5 متر',pPrice:'25,000 دينار',pPriceS:'شامل التوصيل',ft1:'طول 5 متر',ft1s:'تشكّله مثل ما تريد: على الحايط، فوگ المكتب أو بغرفة النوم.',ft2:'يرتبط ويا الموبايل',ft2s:'عنده تطبيق خاص بي تغيّر منه الألوان والحركات.',ft3:'ريموت خاص بي',ft3s:'تتحكم بي بالريموت حتى بدون موبايل.',pBuy:'اطلبه',soon:'منتجات جديدة راح تنضاف قريباً.',lTitle:'بطاقة الولاء',lText:'ويا كل طلب نختم إلك خانة. من تجمع 10 أختام تاخذ خصم 55 ألف دينار.',lTry:'اضغط على الخانات حتى تشوف شلون تشتغل.',lCard:'بطاقة الولاء',lReset:'من جديد',gift:'خصم 55,000',rwLeft:'باقي {n} أختام للخصم',rwDone:'مبروك! ربحت خصم 55 ألف دينار',oTitle:'شلون أطلب؟',s1:'املأ الاستمارة',s1s:'الاسم، المحافظة، المنطقة ورقم الموبايل.',s2:'دزلنا الرسالة',s2s:'الرسالة تنكتب وحدها. انسخها ودزها إلنا.',s3:'يوصلك خلال 2-3 أيام',s3s:'ادفع كاش عند الاستلام أو دفع مسبق.',fName:'الاسم',fPhone:'رقم الموبايل',fGov:'المحافظة',fArea:'المنطقة',fQty:'العدد',fPay:'طريقة الدفع',payCod:'كاش عند الاستلام',payPre:'دفع مسبق',fTotal:'المجموع (شامل التوصيل)',fMake:'سوّي رسالة الطلب',fCopy:'انسخ',copied:'تم النسخ',fWa:'دز بالواتساب',fHint:'انسخ الرسالة ودزها إلنا بالانستغرام أو التيك توك.',errFill:'رجاءً اكتب الاسم ورقم الموبايل والمحافظة والمنطقة.',pick:'اختار',cur:'دينار',qTitle:'الأسئلة الشائعة',q1:'اكو دفع مسبق؟',a1:'اي، اكو دفع مسبق. وإذا تحب، تگدر تدفع كاش عند الاستلام من يوصلك الغرض.',q2:'التوصيل شكد ياخذ؟',a2:'التوصيل يحتاج 2-3 أيام، وسعر التوصيل داخل ضمن سعر المنتج.',q3:'ممكن تصورولي فيديو؟',a3:'أكيد، دزلنا رسالة ونصورلك فيديو للنيون وهو شغال.',q4:'الغرض جديد؟',a4:'اي، جديد بكارتونه وما مستخدم.',tag:'هنا الترند ينبض بالحياة',m:['هلا Kren Zone، أريد أطلب:','المنتج: {prod} × {q}','الاسم: {name}','الموبايل: {phone}','العنوان: {gov}، {area}','الدفع: {pay}','المجموع: {total} (شامل التوصيل)']},
-en:{pHead:'Products',fProd:'Product',out:'Sold out',left:'Only {n} left!',outBtn:'Sold out',pDel:'Delivery included',nProduct:'Products',nLoyalty:'Loyalty card',nOrder:'Order',nFaq:'FAQ',hTitle:'Where trends come alive',hSub:'A 5 m smart neon LED strip. Change its colour from your phone or the remote, and your room changes with it.',ctaOrder:'Order now',ctaSee:'See the product',swLabel:'Try a colour:',f1b:'Delivery in the price',f1s:'Prices include delivery',f2b:'2–3 days',f2s:'Delivery across Iraq',f3b:'Cash or prepaid',f3s:'Pay when it arrives',f4b:'55,000 IQD',f4s:'Off your 10th order',pTitle:'Smart neon LED, 5 m',pPrice:'25,000 IQD',pPriceS:'Delivery included',ft1:'5 metres long',ft1s:'Shape it any way you like: wall, desk or above the bed.',ft2:'Connects to your phone',ft2s:'Its own app changes colours and effects.',ft3:'Its own remote',ft3s:'Control it with the remote, no phone needed.',pBuy:'Order it',soon:'New products are coming soon.',lTitle:'Loyalty card',lText:'Every order earns a stamp on your card. Collect 10 stamps and get 55,000 IQD off.',lTry:'Tap the boxes to see how it works.',lCard:'Loyalty card',lReset:'Start over',gift:'55,000 off',rwLeft:'{n} more stamps to your discount',rwDone:'You earned 55,000 IQD off!',oTitle:'How to order',s1:'Fill in the form',s1s:'Name, governorate, area and phone number.',s2:'Send us the message',s2s:'The message writes itself. Copy it and send it to us.',s3:'It arrives in 2–3 days',s3s:'Pay cash on delivery or in advance.',fName:'Name',fPhone:'Phone number',fGov:'Governorate',fArea:'Area',fQty:'Quantity',fPay:'Payment',payCod:'Cash on delivery',payPre:'Prepaid',fTotal:'Total (delivery included)',fMake:'Create order message',fCopy:'Copy',copied:'Copied',fWa:'Send on WhatsApp',fHint:'Copy the message and send it to us on Instagram or TikTok.',errFill:'Please fill in name, phone, governorate and area.',pick:'Choose',cur:'IQD',qTitle:'Questions',q1:'Can I prepay?',a1:'Yes, you can pay in advance. Or, if you prefer, pay cash when the order arrives.',q2:'How long is delivery?',a2:'Delivery takes 2–3 days, and the delivery cost is included in the product price.',q3:'Can you send me a video?',a3:'Yes, message us and we will film the neon working for you.',q4:'Is it new?',a4:'Yes, brand new in its box, never used.',tag:'Where trends come alive',m:['Hi Kren Zone, I would like to order:','Product: {prod} × {q}','Name: {name}','Phone: {phone}','Address: {gov}, {area}','Payment: {pay}','Total: {total} (delivery included)']}
+ku:{catAll:'هەمووی',video:'ڤیدیۆ',view:'بینین',watch:'ڤیدیۆکە ببینە',inStock:'بەردەستە',emptyT:'بەم زووانە',emptyS:'کاڵای ئەم بەشە بەم زووانە زیاد دەکرێن.',tk1:'بەخێربێیت بۆ Kren Zone، لێرە ترێندەکان گیان دەگرن',tk2:'گەیاندن بۆ هەموو عێراق لە ٢-٣ ڕۆژدا',tk3:'بە کارتی دڵسۆزی ٥٥,٠٠٠ دینار داشکاندن وەربگرە',tk4:'کاش لە کاتی گەیشتن یان پێشەکی',pHead:'هەموو کاڵاکان',fProd:'بەرهەم',out:'نەماوە',left:'تەنها {n} دانە ماوە!',outBtn:'نەماوە',pDel:'گەیاندنی تێدایە',nProduct:'کاڵاکان',nLoyalty:'کارتی دڵسۆزی',nOrder:'داواکاری',nFaq:'پرسیارەکان',hTitle:'لێرە ترێندەکان گیان دەگرن',hSub:'نیۆنی LEDی زیرەک بە درێژیی ٥ مەتر. بە مۆبایل و ڕیمۆت ڕەنگەکەی دەگۆڕیت و ژوورەکەت دەگۆڕێت.',ctaOrder:'ئێستا داوای بکە',ctaSee:'کاڵاکان ببینە',swLabel:'ڕەنگەکەی تاقی بکەرەوە:',f1b:'گەیاندن لە نرخدایە',f1s:'نرخەکە گەیاندنیشی تێدایە',f2b:'٢-٣ ڕۆژ',f2s:'گەیاندن بۆ هەموو عێراق',f3b:'کاش یان پێشەکی',f3s:'کاتی گەیشتن پارە بدە',f4b:'٥٥,٠٠٠ دینار',f4s:'داشکاندن لە دەیەمین ئۆردەر',pTitle:'نیۆنی LEDی زیرەک ٥ مەتر',pPrice:'٢٥,٠٠٠ دینار',pPriceS:'گەیاندنی تێدایە',ft1:'درێژیی ٥ مەتر',ft1s:'بە هەر شێوەیەک بتەوێت دایدەنێیت: دیوار، مێز یان سەر جێگا.',ft2:'بە مۆبایلەوە دەبەسترێتەوە',ft2s:'ئەپی تایبەتی خۆی هەیە بۆ گۆڕینی ڕەنگ و جووڵە.',ft3:'ڕیمۆتی تایبەتی',ft3s:'بێ مۆبایلیش بە ڕیمۆتەکە کۆنترۆڵی دەکەیت.',pBuy:'داوای بکە',soon:'بەرهەمی نوێ بەم زووانە زیاد دەکرێن.',lTitle:'کارتی دڵسۆزی',lText:'لەگەڵ هەر ئۆردەرێک مۆرێک لە کارتەکەت دەدەین. کە ١٠ مۆرت کۆکردەوە، ٥٥,٠٠٠ دینار داشکاندن وەردەگریت.',lTry:'کرتە لە خانەکان بکە بۆ ئەوەی ببینیت چۆن کار دەکات.',lCard:'کارتی دڵسۆزی',lReset:'دەستپێکردنەوە',gift:'٥٥,٠٠٠ داشکاندن',rwLeft:'{n} مۆری تر ماوە بۆ داشکاندن',rwDone:'پیرۆزە! ٥٥,٠٠٠ دینار داشکاندنت بردەوە',oTitle:'چۆن داوا بکەم؟',s1:'فۆرمەکە پڕ بکەرەوە',s1s:'ناو، پارێزگا، ناوچە و ژمارەی مۆبایل.',s2:'نامەکە بۆمان بنێرە',s2s:'نامەکە خۆی دروست دەبێت. کۆپی بکە و بۆمان بنێرە.',s3:'لە ٢-٣ ڕۆژدا پێت دەگات',s3s:'بە کاش لە کاتی گەیشتن یان بە پێشەکی پارە بدە.',fName:'ناو',fPhone:'ژمارەی مۆبایل',fGov:'پارێزگا',fArea:'ناوچە / گەڕەک',fQty:'ژمارە',fPay:'شێوازی پارەدان',payCod:'کاش لە کاتی گەیشتن',payPre:'پێشەکی',fTotal:'کۆی گشتی (گەیاندنی تێدایە)',fMake:'نامەی داواکاری دروست بکە',fCopy:'کۆپی بکە',copied:'کۆپی کرا',fWa:'ناردن بە واتسئاپ',fHint:'نامەکە کۆپی بکە و لە ئینستاگرام یان تیکتۆک بۆمان بنێرە.',errFill:'تکایە ناو، ژمارەی مۆبایل، پارێزگا و ناوچە پڕ بکەرەوە.',pick:'هەڵبژێرە',cur:'دینار',qTitle:'پرسیارە باوەکان',q1:'پێشەکی پارەدان هەیە؟',a1:'بەڵێ، دەتوانیت پێشەکی پارە بدەیت. ئەگەر حەز دەکەیت، دەتوانیت کاتێک کاڵاکە دەگات بە کاش پارە بدەیت.',q2:'گەیاندن چەند ڕۆژی دەوێت؟',a2:'گەیاندن ٢-٣ ڕۆژی دەوێت، و نرخی گەیاندن لە نرخی بەرهەمەکەدایە.',q3:'دەتوانن ڤیدیۆی بەرهەمەکەم بۆ بنێرن؟',a3:'بەڵێ، نامەمان بۆ بنێرە و ڤیدیۆیەکی بەرهەمەکەت بۆ دەنێرین کاتێک کار دەکات.',q4:'بەرهەمەکە نوێیە؟',a4:'بەڵێ، نوێیە و لە ناو قوتووەکەیدایە، بەکارنەهاتووە.',tag:'لێرە ترێندەکان گیان دەگرن',m:['سڵاو Kren Zone، دەمەوێت داوا بکەم:','بەرهەم: {prod} × {q}','ناو: {name}','مۆبایل: {phone}','ناونیشان: {gov}، {area}','پارەدان: {pay}','کۆ: {total} (گەیاندنی تێدایە)']},
+ar:{catAll:'الكل',video:'فيديو',view:'شوف',watch:'شوف الفيديو',inStock:'متوفر',emptyT:'قريباً',emptyS:'منتجات هذا القسم راح تنضاف قريباً.',tk1:'هلا بيك بـ Kren Zone، هنا الترند ينبض بالحياة',tk2:'توصيل لكل العراق خلال 2-3 أيام',tk3:'خصم 55 ألف دينار ويا بطاقة الولاء',tk4:'كاش عند الاستلام أو دفع مسبق',pHead:'كل المنتجات',fProd:'المنتج',out:'خلص',left:'باقي {n} قطع بس!',outBtn:'خلص',pDel:'شامل التوصيل',nProduct:'المنتجات',nLoyalty:'بطاقة الولاء',nOrder:'الطلب',nFaq:'الأسئلة',hTitle:'هنا الترند ينبض بالحياة',hSub:'نيون LED ذكي بطول 5 متر. تغيّر لونه من الموبايل أو الريموت وتتغير غرفتك وياه.',ctaOrder:'اطلب هسه',ctaSee:'شوف المنتجات',swLabel:'جرّب اللون:',f1b:'التوصيل ضمن السعر',f1s:'السعر شامل التوصيل',f2b:'2-3 أيام',f2s:'توصيل لكل العراق',f3b:'كاش أو دفع مسبق',f3s:'ادفع عند الاستلام',f4b:'55 ألف دينار',f4s:'خصم على الطلب العاشر',pTitle:'نيون LED ذكي 5 متر',pPrice:'25,000 دينار',pPriceS:'شامل التوصيل',ft1:'طول 5 متر',ft1s:'تشكّله مثل ما تريد: على الحايط، فوگ المكتب أو بغرفة النوم.',ft2:'يرتبط ويا الموبايل',ft2s:'عنده تطبيق خاص بي تغيّر منه الألوان والحركات.',ft3:'ريموت خاص بي',ft3s:'تتحكم بي بالريموت حتى بدون موبايل.',pBuy:'اطلبه',soon:'منتجات جديدة راح تنضاف قريباً.',lTitle:'بطاقة الولاء',lText:'ويا كل طلب نختم إلك خانة. من تجمع 10 أختام تاخذ خصم 55 ألف دينار.',lTry:'اضغط على الخانات حتى تشوف شلون تشتغل.',lCard:'بطاقة الولاء',lReset:'من جديد',gift:'خصم 55,000',rwLeft:'باقي {n} أختام للخصم',rwDone:'مبروك! ربحت خصم 55 ألف دينار',oTitle:'شلون أطلب؟',s1:'املأ الاستمارة',s1s:'الاسم، المحافظة، المنطقة ورقم الموبايل.',s2:'دزلنا الرسالة',s2s:'الرسالة تنكتب وحدها. انسخها ودزها إلنا.',s3:'يوصلك خلال 2-3 أيام',s3s:'ادفع كاش عند الاستلام أو دفع مسبق.',fName:'الاسم',fPhone:'رقم الموبايل',fGov:'المحافظة',fArea:'المنطقة',fQty:'العدد',fPay:'طريقة الدفع',payCod:'كاش عند الاستلام',payPre:'دفع مسبق',fTotal:'المجموع (شامل التوصيل)',fMake:'سوّي رسالة الطلب',fCopy:'انسخ',copied:'تم النسخ',fWa:'دز بالواتساب',fHint:'انسخ الرسالة ودزها إلنا بالانستغرام أو التيك توك.',errFill:'رجاءً اكتب الاسم ورقم الموبايل والمحافظة والمنطقة.',pick:'اختار',cur:'دينار',qTitle:'الأسئلة الشائعة',q1:'اكو دفع مسبق؟',a1:'اي، اكو دفع مسبق. وإذا تحب، تگدر تدفع كاش عند الاستلام من يوصلك الغرض.',q2:'التوصيل شكد ياخذ؟',a2:'التوصيل يحتاج 2-3 أيام، وسعر التوصيل داخل ضمن سعر المنتج.',q3:'ممكن تصورولي فيديو؟',a3:'أكيد، دزلنا رسالة ونصورلك فيديو للنيون وهو شغال.',q4:'الغرض جديد؟',a4:'اي، جديد بكارتونه وما مستخدم.',tag:'هنا الترند ينبض بالحياة',m:['هلا Kren Zone، أريد أطلب:','المنتج: {prod} × {q}','الاسم: {name}','الموبايل: {phone}','العنوان: {gov}، {area}','الدفع: {pay}','المجموع: {total} (شامل التوصيل)']},
+en:{catAll:'All',video:'Video',view:'View',watch:'Watch the video',inStock:'In stock',emptyT:'Coming soon',emptyS:'Products for this category are on the way.',tk1:'Welcome to Kren Zone, where trends come alive',tk2:'Delivery across Iraq in 2–3 days',tk3:'Get 55,000 IQD off with the loyalty card',tk4:'Cash on delivery or prepaid',pHead:'All products',fProd:'Product',out:'Sold out',left:'Only {n} left!',outBtn:'Sold out',pDel:'Delivery included',nProduct:'Products',nLoyalty:'Loyalty card',nOrder:'Order',nFaq:'FAQ',hTitle:'Where trends come alive',hSub:'A 5 m smart neon LED strip. Change its colour from your phone or the remote, and your room changes with it.',ctaOrder:'Order now',ctaSee:'See products',swLabel:'Try a colour:',f1b:'Delivery in the price',f1s:'Prices include delivery',f2b:'2–3 days',f2s:'Delivery across Iraq',f3b:'Cash or prepaid',f3s:'Pay when it arrives',f4b:'55,000 IQD',f4s:'Off your 10th order',pTitle:'Smart neon LED, 5 m',pPrice:'25,000 IQD',pPriceS:'Delivery included',ft1:'5 metres long',ft1s:'Shape it any way you like: wall, desk or above the bed.',ft2:'Connects to your phone',ft2s:'Its own app changes colours and effects.',ft3:'Its own remote',ft3s:'Control it with the remote, no phone needed.',pBuy:'Order it',soon:'New products are coming soon.',lTitle:'Loyalty card',lText:'Every order earns a stamp on your card. Collect 10 stamps and get 55,000 IQD off.',lTry:'Tap the boxes to see how it works.',lCard:'Loyalty card',lReset:'Start over',gift:'55,000 off',rwLeft:'{n} more stamps to your discount',rwDone:'You earned 55,000 IQD off!',oTitle:'How to order',s1:'Fill in the form',s1s:'Name, governorate, area and phone number.',s2:'Send us the message',s2s:'The message writes itself. Copy it and send it to us.',s3:'It arrives in 2–3 days',s3s:'Pay cash on delivery or in advance.',fName:'Name',fPhone:'Phone number',fGov:'Governorate',fArea:'Area',fQty:'Quantity',fPay:'Payment',payCod:'Cash on delivery',payPre:'Prepaid',fTotal:'Total (delivery included)',fMake:'Create order message',fCopy:'Copy',copied:'Copied',fWa:'Send on WhatsApp',fHint:'Copy the message and send it to us on Instagram or TikTok.',errFill:'Please fill in name, phone, governorate and area.',pick:'Choose',cur:'IQD',qTitle:'Questions',q1:'Can I prepay?',a1:'Yes, you can pay in advance. Or, if you prefer, pay cash when the order arrives.',q2:'How long is delivery?',a2:'Delivery takes 2–3 days, and the delivery cost is included in the product price.',q3:'Can you send me a video?',a3:'Yes, message us and we will film the neon working for you.',q4:'Is it new?',a4:'Yes, brand new in its box, never used.',tag:'Where trends come alive',m:['Hi Kren Zone, I would like to order:','Product: {prod} × {q}','Name: {name}','Phone: {phone}','Address: {gov}, {area}','Payment: {pay}','Total: {total} (delivery included)']}
 };
 const GOV = [['بەغدا','بغداد','Baghdad'],['هەولێر','أربيل','Erbil'],['سلێمانی','السليمانية','Sulaymaniyah'],['دهۆک','دهوك','Duhok'],['هەڵەبجە','حلبجة','Halabja'],['کەرکووک','كركوك','Kirkuk'],['نەینەوا','نينوى','Nineveh'],['بەسرە','البصرة','Basra'],['ئەنبار','الأنبار','Anbar'],['بابل','بابل','Babil'],['کەربەلا','كربلاء','Karbala'],['نەجەف','النجف','Najaf'],['دیالە','ديالى','Diyala'],['سەلاحەدین','صلاح الدين','Saladin'],['واسط','واسط','Wasit'],['مەیسان','ميسان','Maysan'],['زیقار','ذي قار','Dhi Qar'],['موسەننا','المثنى','Muthanna'],['قادسیە','القادسية','Qadisiyyah']];
 const COLORS = ['#b14dff','#ff3d81','#22d3ee','#ffb000','#22c55e','#ffffff'];
@@ -375,33 +445,121 @@ function current() { return PRODUCTS.find((p) => p.id === $('#fProd').value) || 
 function renderTotal() { const p = current(); $('#total').textContent = p ? money(qty() * p.price) : '—'; }
 $('#fQty').addEventListener('input', renderTotal);
 $('#fProd').addEventListener('change', renderTotal);
-const COIL = '<svg viewBox="0 0 600 450" aria-hidden="true"><rect width="600" height="450" fill="#0b0214"/><ellipse class="halo" cx="300" cy="225" rx="230" ry="150" opacity=".18"/><g fill="none" stroke-linecap="round"><path class="tube" stroke-width="30" opacity=".15" d="M300 95a130 130 0 1 1-1 0M300 135a90 90 0 1 1-1 0M300 175a50 50 0 1 1-1 0"/><path class="tube" stroke-width="14" opacity=".5" d="M300 95a130 130 0 1 1-1 0M300 135a90 90 0 1 1-1 0M300 175a50 50 0 1 1-1 0"/><path stroke="#fff" stroke-width="4" opacity=".9" d="M300 95a130 130 0 1 1-1 0M300 135a90 90 0 1 1-1 0M300 175a50 50 0 1 1-1 0"/></g></svg>';
+const CATS = (window.KZ_CATEGORIES || []);
+const ICON = {
+  all: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  led: 'M4 13c2-7 4-7 6 0s4 7 6 0 3-5 4-3',
+  antistress: 'M12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M12 3.5a3 3 0 1 1 0 4M19.4 15.5a3 3 0 1 1-3.5-2M4.6 15.5a3 3 0 1 0 3.5-2',
+  datashow: 'M3 8h18v9H3zM15.5 12.5m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M6 11h4M7 17v2M17 17v2'
+};
+const svgI = (d) => '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+const COIL = '<svg viewBox="0 0 600 600" aria-hidden="true"><rect width="600" height="600" fill="#0b0214"/><g fill="none" stroke-linecap="round"><path class="tube" stroke-width="30" opacity=".15" d="M300 170a130 130 0 1 1-1 0M300 210a90 90 0 1 1-1 0"/><path class="tube" stroke-width="14" opacity=".5" d="M300 170a130 130 0 1 1-1 0M300 210a90 90 0 1 1-1 0"/><path stroke="#fff" stroke-width="4" d="M300 170a130 130 0 1 1-1 0M300 210a90 90 0 1 1-1 0"/></g></svg>';
+let filter = 'all';
+const catName = (id) => { const c = CATS.find((x) => x.id === id); return c ? L(c.name) : ''; };
+const imgs = (p) => (p.images && p.images.length ? p.images : (p.image ? [p.image] : []));
+function renderChips() {
+  const box = $('#chips'); box.textContent = '';
+  const all = [{ id: 'all', name: null }].concat(CATS);
+  all.forEach((c) => {
+    const n = c.id === 'all' ? PRODUCTS.length : PRODUCTS.filter((p) => p.category === c.id).length;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
+    b.setAttribute('aria-pressed', filter === c.id ? 'true' : 'false');
+    b.innerHTML = svgI(ICON[c.id] || ICON.all);
+    const sp = document.createElement('span'); sp.textContent = c.id === 'all' ? t('catAll') : L(c.name);
+    const cnt = document.createElement('b'); cnt.textContent = digits(n);
+    b.append(sp, cnt);
+    b.addEventListener('click', () => { filter = c.id; renderChips(); renderProducts(); });
+    box.appendChild(b);
+  });
+}
 function renderProducts() {
   const box = $('#plist'); box.textContent = '';
-  box.classList.toggle('one', PRODUCTS.length === 1);
-  PRODUCTS.forEach((p) => {
-    const card = document.createElement('article'); card.className = 'pc';
+  const list = PRODUCTS.filter((p) => filter === 'all' || p.category === filter);
+  if (!list.length) {
+    const e = document.createElement('div'); e.className = 'empty';
+    const eb = document.createElement('b'); eb.textContent = t('emptyT');
+    const es = document.createElement('span'); es.textContent = t('emptyS');
+    e.append(eb, es); box.appendChild(e); return;
+  }
+  list.forEach((p, i) => {
+    const card = document.createElement('a'); card.className = 'pc'; card.href = '#p-' + p.id;
     const pic = document.createElement('div'); pic.className = 'pimg';
-    if (p.image) { const im = document.createElement('img'); im.src = p.image; im.alt = L(p.name); im.loading = 'lazy'; pic.appendChild(im); }
+    const im0 = imgs(p)[0];
+    if (im0) { const im = document.createElement('img'); im.src = im0; im.alt = L(p.name); im.loading = 'lazy'; pic.appendChild(im); }
     else pic.innerHTML = COIL;
     if (!inStock(p) || (p.stock != null && p.stock <= 5)) {
       const bd = document.createElement('span'); bd.className = 'badge' + (inStock(p) ? '' : ' out');
       bd.textContent = inStock(p) ? t('left').replace('{n}', digits(p.stock)) : t('out'); pic.appendChild(bd);
     }
+    if (p.video) { const v = document.createElement('span'); v.className = 'vid'; v.textContent = '▶ ' + t('video'); pic.appendChild(v); }
     const body = document.createElement('div'); body.className = 'pb';
+    const sm = document.createElement('small'); sm.textContent = catName(p.category);
     const h = document.createElement('h3'); h.textContent = L(p.name);
-    const pr = document.createElement('div'); pr.className = 'price';
+    const pr = document.createElement('div'); pr.className = 'pr';
     const pb = document.createElement('b'); pb.textContent = money(p.price);
-    const ps = document.createElement('span'); ps.textContent = p.deliveryIncluded === false ? '' : t('pDel');
-    pr.append(pb, ps);
-    const ul = document.createElement('ul'); ul.className = 'feat';
-    (L(p.features) || []).forEach((f) => { const li = document.createElement('li'); li.textContent = f; ul.appendChild(li); });
-    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn';
-    btn.textContent = inStock(p) ? t('pBuy') : t('outBtn'); btn.disabled = !inStock(p);
-    btn.addEventListener('click', () => { $('#fProd').value = p.id; renderTotal(); $('#order').scrollIntoView({ behavior: 'smooth' }); });
-    body.append(h, pr, ul, btn);
+    const go = document.createElement('span'); go.textContent = t('view');
+    pr.append(pb, go); body.append(sm, h, pr);
     card.append(pic, body); box.appendChild(card);
   });
+}
+let openId = null;
+function showMedia(p, k) {
+  const m = $('#pdMedia'); m.textContent = '';
+  const list = imgs(p);
+  if (k === 'video' && p.video) {
+    const v = document.createElement('video'); v.src = p.video; v.controls = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'metadata';
+    if (p.poster) v.poster = p.poster;
+    m.appendChild(v); v.play().catch(() => {});
+  } else if (list[k]) { const im = document.createElement('img'); im.src = list[k]; im.alt = L(p.name); m.appendChild(im); }
+  else m.innerHTML = COIL;
+  $('#pdThumbs').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === String(k) ? 'true' : 'false'));
+}
+function openProduct(id) {
+  const p = PRODUCTS.find((x) => x.id === id); if (!p) { closeProduct(); return; }
+  openId = id;
+  $('#pdCat').textContent = catName(p.category);
+  $('#pdName').textContent = L(p.name);
+  $('#pdPrice').textContent = money(p.price);
+  $('#pdDel').textContent = p.deliveryIncluded === false ? '' : t('pDel');
+  const st = $('#pdStock');
+  st.className = 'stock' + (!inStock(p) ? ' out' : (p.stock != null && p.stock <= 5 ? ' low' : ''));
+  st.textContent = !inStock(p) ? t('out') : (p.stock != null && p.stock <= 5 ? t('left').replace('{n}', digits(p.stock)) : t('inStock'));
+  const ul = $('#pdFeat'); ul.textContent = '';
+  (L(p.features) || []).forEach((f) => { const li = document.createElement('li'); li.textContent = f; ul.appendChild(li); });
+  const th = $('#pdThumbs'); th.textContent = '';
+  imgs(p).forEach((src, i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = String(i); b.setAttribute('aria-label', L(p.name) + ' ' + (i + 1)); const im = document.createElement('img'); im.src = src; im.alt = ''; b.appendChild(im); b.addEventListener('click', () => showMedia(p, i)); th.appendChild(b); });
+  if (p.video) { const b = document.createElement('button'); b.type = 'button'; b.className = 'tv'; b.dataset.k = 'video'; b.textContent = '▶ ' + t('video'); b.addEventListener('click', () => showMedia(p, 'video')); th.appendChild(b); }
+  const buy = $('#pdBuy'); buy.textContent = inStock(p) ? t('pBuy') : t('outBtn'); buy.disabled = !inStock(p);
+  buy.onclick = () => { closeProduct(); renderProdSelect(); $('#fProd').value = p.id; renderTotal(); setTimeout(() => $('#order').scrollIntoView({ behavior: 'smooth' }), 60); };
+  const vb = $('#pdVid'); vb.hidden = !p.video; vb.textContent = '▶ ' + t('watch'); vb.onclick = () => showMedia(p, 'video');
+  showMedia(p, 0);
+  const pd = $('#pd'); pd.hidden = false; pd.scrollTop = 0; document.body.style.overflow = 'hidden';
+  $('#pdX').focus({ preventScroll: true });
+}
+function closeProduct() {
+  const pd = $('#pd'); if (pd.hidden) return;
+  pd.querySelectorAll('video').forEach((v) => v.pause());
+  pd.hidden = true; document.body.style.overflow = ''; openId = null;
+  if (location.hash.startsWith('#p-')) history.replaceState(null, '', '#product');
+}
+$('#pdX').addEventListener('click', closeProduct);
+$('#pd').addEventListener('click', (e) => { if (e.target.id === 'pd') closeProduct(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeProduct(); });
+function route() { const h = location.hash; if (h.startsWith('#p-')) openProduct(h.slice(3)); else closeProduct(); }
+window.addEventListener('hashchange', route);
+function renderTicker() {
+  const tk = $('#tk'); tk.textContent = '';
+  const items = [t('tk1'), t('tk2'), t('tk3'), t('tk4')];
+  for (let r = 0; r < 4; r++) items.forEach((x) => { const sp = document.createElement('span'); sp.dir = lang === 'en' ? 'ltr' : 'rtl'; sp.textContent = x; tk.appendChild(sp); });
+}
+const prog = $('#prog');
+function onScroll() { const h = document.documentElement; const max = h.scrollHeight - h.clientHeight; prog.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ')'; }
+window.addEventListener('scroll', onScroll, { passive: true });
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('rv-on');
+  const rvObs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rvObs.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rv').forEach((el) => rvObs.observe(el));
+  setTimeout(() => document.querySelectorAll('.rv').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight) el.classList.add('in'); }), 50);
 }
 function renderProdSelect() {
   const s = $('#fProd'), v = s.value; s.textContent = '';
@@ -446,12 +604,15 @@ function setLang(l) {
   document.querySelectorAll('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'));
   document.querySelectorAll('.steps i').forEach((el, i) => { el.textContent = digits(i + 1); });
-  renderGov(); renderProducts(); renderProdSelect(); renderStamps(); renderTotal();
+  renderGov(); renderTicker(); renderChips(); renderProducts(); renderProdSelect(); renderStamps(); renderTotal();
+  if (openId) openProduct(openId);
   if (lastMsg) $('#form').requestSubmit();
 }
 document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
 socials();
 setLang(lang);
+route();
+onScroll();
 }
 </script>
 </body>
