@@ -1,7 +1,8 @@
 // Kren Zone — products and contact settings.
 // Each product: id (unique, English, no spaces), category (an id from KZ_CATEGORIES), price in IQD,
 // stock (null = don't show a count, 0 = sold out, 1-5 = "only N left"), images (paths in images/),
-// video and poster (paths in videos/, optional),
+// video and poster (paths in videos/, optional), warranty (label in ku/ar/en, optional),
+// tiktok (link to a TikTok video, optional; a full tiktok.com/@user/video/ID link shows the video itself),
 // name and features in ku / ar / en, deliveryIncluded (true = "delivery included" under the price).
 
 window.KZ_CONFIG = {
@@ -64,6 +65,8 @@ window.KZ_PRODUCTS = [
     price: 110000,
     stock: 6,
     category: 'datashow',
+    warranty: { ku: 'گەرەنتی ١ ساڵ', ar: 'ضمان سنة', en: '1-year warranty' },
+    tiktok: 'https://vt.tiktok.com/ZSGFh3g31/',
     images: ['images/smart-projector-4k.jpg'],
     deliveryIncluded: true,
     name: {
