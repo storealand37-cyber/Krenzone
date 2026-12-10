@@ -188,10 +188,10 @@ body{padding-bottom:84px}
 .crow{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 18px}
 .crow::-webkit-scrollbar{display:none}
 .cc{flex:none;width:84px;display:grid;justify-items:center;gap:8px;background:none;border:0;color:#fff;cursor:pointer;font-weight:800;font-size:13px;text-align:center}
-.cc .co{width:78px;height:78px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(#12041f,#12041f) padding-box,var(--ring) border-box;border:2px solid transparent;transition:transform .4s var(--ez)}
-.cc:hover .co{transform:translateY(-3px) scale(1.04)}
-.cc .co img{width:100%;height:100%;object-fit:cover}
-.cc .co svg{width:34px;height:34px;color:#e2ccff}
+.cc .cci{width:78px;height:78px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(#12041f,#12041f) padding-box,var(--ring) border-box;border:2px solid transparent;transition:transform .4s var(--ez)}
+.cc:hover .cci{transform:translateY(-3px) scale(1.04)}
+.cc .cci img{width:100%;height:100%;object-fit:cover}
+.cc .cci svg{width:34px;height:34px;color:#e2ccff}
 .rail{padding:16px 0 4px}
 .rtrack{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:2px max(5vw,16px) 10px;margin:0 calc(-1 * max(5vw,16px))}
 .rtrack::-webkit-scrollbar{display:none}
@@ -236,8 +236,8 @@ body{padding-bottom:90px}
 @keyframes flt{50%{transform:translateY(-8px)}}
 .bs .blogo{max-width:78%;max-height:50%;filter:drop-shadow(0 0 24px rgba(197,107,255,.9))}
 .cats{padding:22px 0 0}
-.cc .co{background:radial-gradient(circle at 50% 40%,#3a0070,#12041f 70%) padding-box,var(--ring) border-box}
-.cc .co img{width:74%;height:74%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.cc .cci{background:radial-gradient(circle at 50% 40%,#3a0070,#12041f 70%) padding-box,var(--ring) border-box}
+.cc .cci img{width:74%;height:74%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
 #product{padding-top:22px}
 </style>
 <style>
@@ -248,13 +248,13 @@ body{padding-bottom:90px}
 .bs b{font-size:clamp(18px,4.6vw,36px);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .bs .bgo{padding:8px 16px;font-size:13px}
 #chips{display:none}
-.cc[aria-pressed=true] .co{box-shadow:0 0 0 3px #fff,0 0 22px rgba(177,77,255,.9)}
+.cc[aria-pressed=true] .cci{box-shadow:0 0 0 3px #fff,0 0 22px rgba(177,77,255,.9)}
 .cc[aria-pressed=true]{color:#fff}
 .cc{color:var(--soft)}
-.cc .co .all{display:grid;place-items:center;width:100%;height:100%}
+.cc .cci .all{display:grid;place-items:center;width:100%;height:100%}
 .cc b{font-size:11px;color:var(--mute);font-weight:800}
-.cc .co svg{stroke:#e2ccff;width:30px;height:30px}
-.cc{width:76px}.cc .co{width:68px;height:68px}
+.cc .cci svg{stroke:#e2ccff;width:30px;height:30px}
+.crow{gap:4px}.cc{width:auto;min-width:70px;white-space:nowrap;font-size:12px}.cc .cci{width:66px;height:66px}
 .crow{justify-content:space-between}
 </style>
 <style>
@@ -1254,7 +1254,7 @@ function renderCats() {
     const list = c.id === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === c.id);
     const first = list[0];
     const b = document.createElement('button'); b.type = 'button'; b.className = 'cc'; b.setAttribute('aria-pressed', filter === c.id ? 'true' : 'false');
-    const co = document.createElement('span'); co.className = 'co';
+    const co = document.createElement('span'); co.className = 'cci';
     if (c.id !== 'all' && first && (first.cutout || imgs(first)[0])) { const im = document.createElement('img'); im.src = first.cutout || imgs(first)[0]; im.alt = ''; co.appendChild(im); }
     else { const sp = document.createElement('span'); sp.className = 'all'; sp.innerHTML = svgI(c.id === 'all' ? ICON.all : (CATICON[c.id] || ICON.all)); co.appendChild(sp); }
     const nm = document.createElement('span'); nm.textContent = c.id === 'all' ? t('catAll') : L(c.name);
