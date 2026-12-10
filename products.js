@@ -10,9 +10,7 @@ window.KZ_CONFIG = {
   instagram: '',  // username only, e.g. 'krenzone'
   tiktok: '',     // username only
   orderKey: 'b4aebebf-b4b0-421c-802d-f12d96ed16bd',   // Web3Forms access key: orders are emailed automatically when set
-  payNumber: '07759774664',          // FIB / FastPay number customers send prepayments to
-  receiptWhatsApp: '9647759774664',  // where customers send the receipt photo after ordering (WhatsApp)
-  receiptKey: ''                     // optional imgbb.com API key: receipt photos upload automatically and the link is in the order email
+  payNumber: '07759774664'           // FIB / FastPay number customers send prepayments to
 };
 
 // Categories shown as filter buttons. Add a product to one with its category id.
