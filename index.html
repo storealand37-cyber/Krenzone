@@ -708,6 +708,13 @@ function renderTikTok(p) {
   const url = String(p.tiktok); if (!/^https:\/\/(www\.|vt\.|vm\.)?tiktok\.com\//.test(url)) { box.hidden = true; return; }
   const h = document.createElement('div'); h.className = 'tth'; h.innerHTML = TTICON; const ht = document.createElement('span'); ht.textContent = t('ttT'); h.appendChild(ht); box.appendChild(h);
   const m = url.match(/\/video\/(\d+)/);
+  if (!m) {
+    fetch('https://www.tiktok.com/oembed?url=' + encodeURIComponent(url)).then((r) => (r.ok ? r.json() : null)).then((j) => {
+      const id = j && (String(j.embed_product_id || '').match(/^\d+$/) ? j.embed_product_id : ((String(j.html || '').match(/data-video-id="(\d+)"/) || [])[1]));
+      const author = j && String(j.author_url || '').match(/^https:\/\/www\.tiktok\.com\/@[\w.-]+$/) ? j.author_url : '';
+      if (id && openId === p.id) renderTikTok(Object.assign({}, p, { tiktok: (author || 'https://www.tiktok.com/@tiktok') + '/video/' + id }));
+    }).catch(() => {});
+  }
   if (m) {
     const bq = document.createElement('blockquote'); bq.className = 'tiktok-embed'; bq.setAttribute('cite', url); bq.dataset.videoId = m[1];
     const sec = document.createElement('section'); const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = t('ttOpen'); sec.appendChild(a); bq.appendChild(sec); box.appendChild(bq);
