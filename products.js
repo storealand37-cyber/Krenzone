@@ -17,7 +17,8 @@ window.KZ_CONFIG = {
 window.KZ_CATEGORIES = [
   { id: 'led', name: { ku: 'لایت و LED', ar: 'إضاءة LED', en: 'LED lights' } },
   { id: 'antistress', name: { ku: 'ئەنتی ستریس', ar: 'ضد التوتر', en: 'Anti-stress' } },
-  { id: 'datashow', name: { ku: 'داتاشۆ', ar: 'داتا شو', en: 'Projectors' } }
+  { id: 'datashow', name: { ku: 'داتاشۆ', ar: 'داتا شو', en: 'Projectors' } },
+  { id: 'phone', name: { ku: 'کەڤەری مۆبایل', ar: 'كفرات موبايل', en: 'Phone cases' } }
 ];
 
 window.KZ_PRODUCTS = [
@@ -40,6 +41,44 @@ window.KZ_PRODUCTS = [
       ku: ['درێژیی ٥ مەتر، بە هەر شێوەیەک بتەوێت دایدەنێیت', 'بە مۆبایلەوە دەبەسترێتەوە و ئەپی تایبەتی هەیە', 'ڕیمۆتی تایبەتی خۆی هەیە', 'مۆدی میوزیک: ڕووناکییەکە لەگەڵ گۆرانی دەجووڵێت', 'کلیپی هەڵواسینی لەگەڵدایە'],
       ar: ['طول 5 متر، تشكّله مثل ما تريد', 'يرتبط ويا الموبايل وعنده تطبيق خاص بي', 'عنده ريموت خاص بي', 'وضع الموسيقى: الإضاءة تتحرك ويا الأغاني', 'وياه كلبسات للتثبيت'],
       en: ['5 metres long, shape it any way you like', 'Connects to your phone with its own app', 'Comes with its own remote', 'Music mode: the light moves with your music', 'Mounting clips included']
+    }
+  },
+  {
+    id: 'eink-screen-case',
+    price: 40000,
+    stock: null,
+    category: 'phone',
+    images: ['images/eink-screen-case-v2.jpg', 'images/eink-screen-case-2.jpg'],
+    cutout: 'images/cut/eink-screen-case.png',
+    deliveryIncluded: true,
+    name: {
+      ku: 'کەڤەری شاشەداری زیرەک 📲',
+      ar: 'كفر ذكي بشاشة 📲',
+      en: 'Smart E-Ink Screen Case 📲'
+    },
+    features: {
+      ku: ['چیتر پێویستت بە چەند کەڤەر نییە: وێنەی پشتی کەڤەرەکە بە یەک چرکە بە ئارەزووی خۆت دەگۆڕیت', 'تەکنەلۆجیای NFC: لە ڕێگەی ئەپی مۆبایلەکەتەوە هەر وێنەیەک بتەوێت دەیخەیتە سەر شاشەکە', 'پێویستی بە شەحن نییە: شاشەکە بێ باتری کار دەکات و وێنەکە هەمیشە ڕوون دەمێنێتەوە', 'کوالیتی زۆر بەرز و پاراستنی تەواو بۆ لێوار و کامێرای مۆبایلەکەت'],
+      ar: ['ما تحتاج تشتري كفرات هواية: تغيّر صورة ظهر الكفر بثانية وحدة على كيفك', 'تقنية NFC: من تطبيق الموبايل تحط أي صورة تريدها على الشاشة', 'ما يحتاج شحن: الشاشة تشتغل بدون بطارية والصورة تبقى واضحة دائماً', 'جودة عالية وحماية كاملة للحواف والكاميرا'],
+      en: ['No need for many cases: change the back picture in one second, any time', 'NFC: send any photo from the phone app straight to the screen', 'No charging needed: the e-ink screen works without a battery and the picture stays sharp', 'Premium quality with full protection for the edges and camera']
+    }
+  },
+  {
+    id: 'galaxy-projector-usb',
+    price: 30000,
+    stock: null,
+    category: 'led',
+    images: ['images/galaxy-projector-usb-v2.jpg', 'images/galaxy-projector-usb-2.jpg'],
+    cutout: 'images/cut/galaxy-projector-usb.png',
+    deliveryIncluded: true,
+    name: {
+      ku: 'پڕۆژێکتەری گەلەئەستێرە 🪐',
+      ar: 'بروجكتر المجرة 🪐',
+      en: 'Mini Galaxy Projector (USB) 🪐'
+    },
+    features: {
+      ku: ['دیمەنی سێ ڕەهەندی (3D) و واقیعی لە گەردوون و هەسارەکان، بە کوالیتی بەرز و زۆر ڕوون', 'کەشێکی ئارامبەخش و سیحراوی بە ژوورەکەت دەبەخشێت', 'بە USB کار دەکات: پاوەربانک، کۆمپیوتەر یان سەری شەحن', 'مینی و سووکە، گۆشەی وێنەکە بە ئاسانی دەگۆڕیت', 'بۆ هەر شوێنێک لەگەڵ خۆتی دەبەیت'],
+      ar: ['صورة ثلاثية الأبعاد (3D) واقعية للمجرة والكواكب، واضحة وبجودة عالية', 'يعطي جو هادئ وساحر لغرفتك', 'يشتغل بالـ USB: باور بانك، كمبيوتر أو شاحن', 'صغير وخفيف، تغيّر زاوية الصورة بسهولة', 'تاخذه وياك لأي مكان'],
+      en: ['Realistic 3D view of galaxies and planets, sharp and high quality', 'Gives your room a calm, magical atmosphere', 'Runs on USB: power bank, computer or wall charger', 'Mini and light, easy to change the projection angle', 'Take it anywhere with you']
     }
   },
   {

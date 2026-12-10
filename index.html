@@ -262,6 +262,11 @@ body{padding-bottom:90px}
 .cc .cci{transition:box-shadow .35s var(--ez),transform .35s var(--ez)}
 .cc[aria-pressed=true] .cci{transform:none;box-shadow:0 0 0 2px #0a0212,0 0 0 4px #fff,0 6px 16px -4px rgba(177,77,255,.85)}
 .cc:active .cci{transform:scale(.95)}
+.crow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;overflow:visible;align-items:start}
+.cc{min-width:0;width:auto;white-space:normal;font-size:11.5px;line-height:1.35;gap:10px}
+.cc .cci{width:min(60px,15vw);height:min(60px,15vw)}
+.cc .cci svg{width:26px;height:26px}
+.cc{gap:8px}.cc>span:not(.cci){display:flex;align-items:center;justify-content:center;min-height:2.7em}.cc>b{margin-top:-2px}
 .crow{justify-content:space-between}
 </style>
 <style>
@@ -795,7 +800,7 @@ details p{margin:0 0 18px;color:var(--soft)}
   </div>
 </footer>
 
-<script src="products.js?v=14"></script>
+<script src="products.js?v=16"></script>
 <script>
 {
 const CONFIG = window.KZ_CONFIG || { whatsapp: '', instagram: '', tiktok: '' };
