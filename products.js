@@ -222,6 +222,55 @@ window.KZ_PRODUCTS = [
     }
   },
   {
+    id: 'jersey-necklace',
+    price: 12000,
+    stock: null,
+    category: 'phone',
+    tiktok: 'https://vt.tiktok.com/ZSG2efwch/',
+    images: ['images/jersey-necklace-messi.jpg', 'images/jersey-necklace-ronaldo.jpg', 'images/jersey-necklace-3.jpg'],
+    cutout: 'images/cut/jersey-necklace-messi.png',
+    deliveryIncluded: true,
+    optLabel: { ku: 'یاریزان', ar: 'اللاعب', en: 'Player' },
+    colors: [
+      { id: 'messi', img: 'images/jersey-necklace-messi.jpg', hex: 'linear-gradient(135deg,#75aadb,#ffffff 50%,#75aadb)', name: { ku: 'مێسی 10', ar: 'ميسي 10', en: 'Messi 10' } },
+      { id: 'ronaldo', img: 'images/jersey-necklace-ronaldo.jpg', hex: 'linear-gradient(135deg,#d00027,#006600)', name: { ku: 'ڕۆناڵدۆ 7', ar: 'رونالدو 7', en: 'Ronaldo 7' } }
+    ],
+    name: {
+      ku: 'ملوانکەی فانیلەی تۆپی پێ ⚽',
+      ar: 'قلادة تيشيرت كرة القدم ⚽',
+      en: 'Football Jersey Necklace ⚽'
+    },
+    features: {
+      ku: [
+        'ملوانکەیەکی جیاواز بە شێوەی فانیلەی تۆپی پێ، ناو و ژمارەی یاریزانی دڵخوازت لە سەریەتی ⚽',
+        'دوو جۆری هەیە: مێسی 10 یان ڕۆناڵدۆ 7، یاریزانی خۆت هەڵبژێرە 🐐',
+        'ڕەنگی زێڕی بریقەدار و پڕ لە بەردی کریستاڵی سپی کە لە ژێر ڕووناکیدا دەدرەوشێتەوە ✨',
+        'ناو و ژمارەکە بە زێڕی بەرجەستەن و بە ڕوونی دیارن',
+        'زنجیرە زێڕییەکەی لەگەڵدایە، ئامادەیە بۆ لەبەرکردن',
+        'بۆ یاری، یانە، ئاهەنگ یان ڕۆژانە، ستایلێکی هیپ هۆپ و سپۆرتی دەداتێ',
+        'دیارییەکی نایابە بۆ هەر حەزلێکەرێکی تۆپی پێ، بە تایبەتی لە کاتی پاڵەوانێتییەکان 🏆'
+      ],
+      ar: [
+        'قلادة مميزة بشكل تيشيرت كرة قدم، عليها اسم ورقم لاعبك المفضل ⚽',
+        'بيها نوعين: ميسي 10 أو رونالدو 7، اختار لاعبك 🐐',
+        'لون ذهبي لامع ومليانة أحجار كريستال بيضاء تلمع تحت الضوء ✨',
+        'الاسم والرقم بارزين بالذهبي وواضحين',
+        'وياها الزنجيل الذهبي، جاهزة للبس',
+        'للملعب، النادي، الحفلات أو كل يوم، تعطيك ستايل هيب هوب وسبورت',
+        'هدية مميزة لأي واحد يحب الطوبة، خصوصاً وقت البطولات 🏆'
+      ],
+      en: [
+        'A unique pendant shaped like a football jersey, with your favourite player\'s name and number ⚽',
+        'Two versions: Messi 10 or Ronaldo 7, pick your player 🐐',
+        'Shiny gold colour covered in clear crystal stones that sparkle in the light ✨',
+        'The name and number are raised in gold and stand out clearly',
+        'Comes with the gold chain, ready to wear',
+        'For matches, the club, parties or every day, with a hip-hop and sporty look',
+        'A great gift for any football fan, especially during tournaments 🏆'
+      ]
+    }
+  },
+  {
     id: 'photo-badge',
     price: 35000,
     stock: null,
