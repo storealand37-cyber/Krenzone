@@ -437,16 +437,18 @@ body{padding-bottom:90px}
 @media(max-width:820px){.pd-g{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.facts2{grid-template-columns:minmax(0,1fr)}}
 </style>
+<div class="ttv" id="ttv" hidden role="dialog" aria-modal="true" aria-label="TikTok"><button type="button" class="ttv-x" id="ttvX" aria-label="Close">×</button><div class="ttv-b" id="ttvB"></div></div>
 <div class="pd" id="pd" hidden role="dialog" aria-modal="true" aria-labelledby="pdName">
   <div class="pd-in">
     <div class="pd-top"><img src="images/logo.png" alt="Kren Zone" style="height:34px;width:auto"><button type="button" class="pd-x" id="pdX" aria-label="Close">×</button></div>
     <div class="pd-g">
       <div><div class="media" id="pdMedia"></div><div class="thumbs" id="pdThumbs"></div></div>
       <div>
-        <div class="cat" id="pdCat"></div>
-        <h2 id="pdName"></h2>
-        <div class="price"><b id="pdPrice"></b><span id="pdDel"></span></div>
-        <span class="stock" id="pdStock"></span>
+        <div class="phead">
+          <span class="cat pcat" id="pdCat"></span>
+          <h2 id="pdName"></h2>
+          <div class="prow"><b id="pdPrice"></b><div class="pills"><span class="stock" id="pdStock"></span><span class="dpill" id="pdDel"></span></div></div>
+        </div>
         <div class="cols" id="pdCols" hidden><p class="cols-h"><span data-t="colT">ڕەنگ</span>: <b id="pdColN"></b></p><div class="cols-r" id="pdColR" role="radiogroup"></div></div>
         <div class="war" id="pdWar" hidden></div>
         <div class="fbox" id="pdFbox"><h3 class="fh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg><span data-t="fTitle">تایبەتمەندییەکان</span></h3><ul class="feat" id="pdFeat"></ul></div>
@@ -872,6 +874,47 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 .fbox .feat li::before{content:none;display:none}
 .fbox .feat li i{flex:none;width:24px;height:24px;margin-top:2px;border-radius:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px 13px no-repeat,linear-gradient(135deg,#a855f7,#7c3aed);box-shadow:0 4px 12px -4px rgba(139,0,245,.9)}
 .fbox .feat li span{flex:1;min-width:0}
+
+/* ===== product page polish ===== */
+#pdMedia{aspect-ratio:1/1!important;border-radius:24px;border:1px solid #2c0f4a;background:#0b0214;box-shadow:0 24px 60px -34px rgba(139,0,245,.9)}
+#pdMedia .slide{position:relative;overflow:hidden;background:#0b0214}
+#pdMedia .slide.si::before{content:"";position:absolute;inset:-10%;background:var(--bg) center/cover no-repeat;filter:blur(26px) saturate(1.2) brightness(.55);transform:scale(1.1)}
+#pdMedia .slide.si img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent;z-index:1}
+#pdMedia .slide video{object-fit:contain;background:#000}
+#pdMedia .dots{bottom:12px;background:rgba(7,0,13,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#pdMedia .mhint{z-index:3}
+#pdMedia .slide.tts::before{content:"";position:absolute;inset:-10%;background:var(--bg) center/cover no-repeat;filter:blur(18px) brightness(.38);transform:scale(1.1)}
+.ttp{position:absolute;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;gap:10px;padding:20px;border:0;background:radial-gradient(circle at 50% 42%,rgba(37,244,238,.12),transparent 55%);color:#fff;font:inherit;cursor:pointer;text-align:center}
+.ttp-ic{position:relative;display:grid;place-items:center;width:86px;height:86px;border-radius:26px;background:#000;box-shadow:0 0 0 3px #25f4ee55,0 0 0 6px #fe2c5533,0 20px 40px -12px rgba(0,0,0,.9)}
+.ttp-ic svg{width:44px;height:44px}
+.ttp-pl{position:absolute;bottom:-8px;right:-8px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#000;box-shadow:0 6px 16px rgba(0,0,0,.6)}
+.ttp-pl svg{width:16px;height:16px;margin-inline-start:2px}
+.ttp b{font-size:18px;font-weight:900;margin-top:6px}
+.ttp small{color:#d8c8ff;font-weight:600}
+.ttp:active .ttp-ic{transform:scale(.95)}
+.ttv{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:rgba(5,0,10,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .25s}
+.ttv.on{opacity:1}
+.ttv[hidden]{display:none}
+.ttv-b{width:min(92vw,360px);aspect-ratio:9/16;max-height:82vh;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 80px -20px rgba(0,0,0,.9);display:grid;place-items:center}
+.ttv-b iframe{width:100%;height:100%;border:0}
+.ttv-ld{width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:#25f4ee;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ttv-x{position:absolute;top:max(16px,env(safe-area-inset-top));inset-inline-end:16px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+/* info header */
+.phead{display:grid;gap:10px;margin:4px 0 16px}
+.phead .pcat{justify-self:start;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(139,0,245,.16);border:1px solid rgba(177,77,255,.35);color:#d8b4fe;font-weight:800;font-size:12.5px;margin:0}
+.phead h2{margin:0;font-size:clamp(24px,6.4vw,36px);line-height:1.35;font-weight:900;letter-spacing:-.2px}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 16px;border-radius:20px;background:linear-gradient(160deg,rgba(139,0,245,.16),rgba(18,4,31,.6));border:1px solid #2c0f4a}
+.prow b#pdPrice{font-size:clamp(26px,7.4vw,38px);font-weight:900;color:#e9d5ff;white-space:nowrap;text-shadow:0 0 24px rgba(177,77,255,.45)}
+.pills{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.pills .stock{margin:0;padding:5px 12px;font-size:12.5px}
+.dpill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.06);color:#d6c6f5;font-weight:700;font-size:12.5px;white-space:nowrap}
+.dpill:empty{display:none}
+.dpill::before{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c4a5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7h11v9H3zM14 10h4l3 3v3h-7'/%3E%3Ccircle cx='7' cy='17.5' r='1.8'/%3E%3Ccircle cx='17' cy='17.5' r='1.8'/%3E%3C/svg%3E") center/contain no-repeat}
+.cols{margin:0 0 16px;padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid #2c0f4a}
+.cols-h{margin:0 0 12px}
+#pdMedia .mhint{animation:hintOut .5s ease 3.5s forwards}
+@keyframes hintOut{to{opacity:0;visibility:hidden}}
 </style>
 <footer class="band foot">
   <div class="wrap">
@@ -884,7 +927,7 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
   </div>
 </footer>
 
-<script src="products.js?v=35"></script>
+<script src="products.js?v=36"></script>
 <script>
 {
 const CONFIG = window.KZ_CONFIG || { whatsapp: '', instagram: '', tiktok: '' };
@@ -1051,8 +1094,40 @@ function renderProducts() {
 let openId = null;
 const TTICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25f4ee" d="M15.5 2.5c.4 2.4 1.9 4 4.3 4.3v3a8 8 0 0 1-4.3-1.3v6.6a5.6 5.6 0 1 1-5.6-5.6h.6v3.1a2.6 2.6 0 1 0 2 2.5V2.5z" transform="translate(-.8 .6)"/><path fill="#fe2c55" d="M15.5 2.5c.4 2.4 1.9 4 4.3 4.3v3a8 8 0 0 1-4.3-1.3v6.6a5.6 5.6 0 1 1-5.6-5.6h.6v3.1a2.6 2.6 0 1 0 2 2.5V2.5z" transform="translate(.8 -.6)"/><path fill="#fff" d="M15.5 2.5c.4 2.4 1.9 4 4.3 4.3v3a8 8 0 0 1-4.3-1.3v6.6a5.6 5.6 0 1 1-5.6-5.6h.6v3.1a2.6 2.6 0 1 0 2 2.5V2.5z"/></svg>';
 let mObs = null;
+document.addEventListener('click', (e) => { if (e.target && (e.target.id === 'ttvX' || e.target.id === 'ttv')) closeTT(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#ttv').hidden) closeTT(); });
 function slideTo(i) { const tr = $('#pdMedia .mtrack'); if (!tr || i < 0) return; const sl = tr.children[i]; if (sl) tr.scrollTo({ left: sl.offsetLeft, behavior: 'smooth' }); }
+let ttId = {};
+function ttResolve(url) {
+  const m2 = url.match(/\/video\/(\d+)/); if (m2) return Promise.resolve(m2[1]);
+  if (ttId[url]) return Promise.resolve(ttId[url]);
+  return fetch('https://www.tiktok.com/oembed?url=' + encodeURIComponent(url)).then((r) => (r.ok ? r.json() : null)).then((j) => {
+    const id = j && (/^\d+$/.test(String(j.embed_product_id || '')) ? String(j.embed_product_id) : ((String(j.html || '').match(/data-video-id="(\d+)"/) || [])[1]));
+    if (id) ttId[url] = id; return id || null;
+  }).catch(() => null);
+}
+function openTT(url) {
+  const ov = $('#ttv'), box = $('#ttvB'); box.textContent = '';
+  const ld = document.createElement('div'); ld.className = 'ttv-ld'; box.appendChild(ld);
+  ov.hidden = false; requestAnimationFrame(() => ov.classList.add('on'));
+  ttResolve(url).then((id) => {
+    if (ov.hidden) return;
+    if (!id) { window.open(url, '_blank', 'noopener'); closeTT(); return; }
+    box.textContent = '';
+    const f = document.createElement('iframe'); f.src = 'https://www.tiktok.com/embed/v2/' + id + '?autoplay=1'; f.title = 'TikTok'; f.allow = 'encrypted-media; fullscreen; autoplay; picture-in-picture'; f.allowFullscreen = true; box.appendChild(f);
+  });
+}
+function closeTT() { const ov = $('#ttv'); ov.classList.remove('on'); setTimeout(() => { ov.hidden = true; $('#ttvB').textContent = ''; }, 250); }
 function ttSlide(sl, p) {
+  const url = String(p.tiktok);
+  sl.classList.add('tts'); const poster = imgs(p)[0]; if (poster) sl.style.setProperty('--bg', 'url("' + poster + '")');
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'ttp';
+  b.innerHTML = '<span class="ttp-ic">' + TTICON + '<span class="ttp-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span></span>';
+  const tt = document.createElement('b'); tt.textContent = t('ttOpen'); const sm = document.createElement('small'); sm.textContent = t('ttS');
+  b.append(tt, sm); b.addEventListener('click', () => openTT(url)); sl.appendChild(b);
+  ttResolve(url);
+}
+function ttSlideOld(sl, p) {
   const url = String(p.tiktok), m2 = url.match(/\/video\/(\d+)/);
   const put = (id) => { sl.textContent = ''; const f = document.createElement('iframe'); f.src = 'https://www.tiktok.com/embed/v2/' + id; f.title = 'TikTok'; f.allow = 'encrypted-media; fullscreen; autoplay; picture-in-picture'; f.allowFullscreen = true; f.loading = 'lazy'; sl.appendChild(f); };
   if (m2) { put(m2[1]); return; }
@@ -1069,15 +1144,15 @@ function buildMedia(p) {
   const m = $('#pdMedia'); m.textContent = '';
   const th = $('#pdThumbs'); th.textContent = '';
   const items = imgs(p).map((src) => ({ k: 'img', src }));
-  if (p.tiktok && /^https:\/\/(www\.|vt\.|vm\.)?tiktok\.com\//.test(String(p.tiktok))) items.splice(1, 0, { k: 'tt' });
-  if (p.video) items.splice(1, 0, { k: 'video' });
+  if (p.video) items.push({ k: 'video' });
+  if (p.tiktok && /^https:\/\/(www\.|vt\.|vm\.)?tiktok\.com\//.test(String(p.tiktok))) items.push({ k: 'tt' });
   if (!items.length) items.push({ k: 'coil' });
   const tr = document.createElement('div'); tr.className = 'mtrack';
   const dots = document.createElement('div'); dots.className = 'dots';
   items.forEach((it, i) => {
     const sl = document.createElement('div'); sl.className = 'slide'; sl.dataset.i = String(i);
     const tb = document.createElement('button'); tb.type = 'button'; tb.setAttribute('aria-label', L(p.name) + ' ' + (i + 1));
-    if (it.k === 'img') { const im = document.createElement('img'); im.src = it.src; im.alt = L(p.name); sl.appendChild(im); const ti = document.createElement('img'); ti.src = it.src; ti.alt = ''; tb.appendChild(ti); }
+    if (it.k === 'img') { sl.classList.add('si'); sl.style.setProperty('--bg', 'url("' + it.src + '")'); const im = document.createElement('img'); im.src = it.src; im.alt = L(p.name); sl.appendChild(im); const ti = document.createElement('img'); ti.src = it.src; ti.alt = ''; tb.appendChild(ti); }
     else if (it.k === 'video') { const v = document.createElement('video'); v.src = p.video; v.controls = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'metadata'; if (p.poster) v.poster = p.poster; sl.appendChild(v); tb.className = 'tv'; tb.textContent = '▶ ' + t('video'); }
     else if (it.k === 'tt') { ttSlide(sl, p); tb.className = 'tk'; tb.innerHTML = TTICON; }
     else { sl.innerHTML = COIL; }
