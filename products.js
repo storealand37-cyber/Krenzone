@@ -131,7 +131,8 @@ window.KZ_PRODUCTS = [
     price: 15000,
     stock: null,
     category: 'antistress',
-    images: ['images/rainbow-cube.jpg'],
+    tiktok: 'https://vt.tiktok.com/ZSGF4aSCn/',
+    images: ['images/rainbow-cube-v2.jpg', 'images/rainbow-cube.jpg'],
     cutout: 'images/cut/rainbow-cube.png',
     deliveryIncluded: true,
     name: {
