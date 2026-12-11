@@ -217,6 +217,52 @@ window.KZ_PRODUCTS = [
     }
   },
   {
+    id: 'hd-projector-gold',
+    price: 197,
+    currency: 'USD',
+    stock: null,
+    category: 'datashow',
+    warranty: { ku: 'گەرەنتی ٤ ساڵ (سووتان)', ar: 'ضمان ٤ سنوات (احتراق)', en: '4-year burn-out warranty', note: { ku: 'ئەم داتاشۆیە گەرەنتی ٤ ساڵی لە سووتان لەگەڵدایە.', ar: 'هذا الداتا شو وياه ضمان ٤ سنوات ضد الاحتراق.', en: 'This projector comes with a 4-year burn-out warranty.' } },
+    tiktok: 'https://vt.tiktok.com/ZSGF4tKa8/',
+    images: ['images/hd-projector-gold-v2.jpg', 'images/hd-projector-gold-2.jpg'],
+    cutout: 'images/cut/hd-projector-gold.png',
+    deliveryIncluded: true,
+    name: {
+      ku: 'داتاشۆی HD ی پریمیۆم – شامپەینی ✨',
+      ar: 'داتا شو HD بريميوم – شامبين ✨',
+      en: 'Premium HD Projector – Champagne ✨'
+    },
+    features: {
+      ku: [
+        'دیزاینێکی لوکس و مۆدێرن بە ڕەنگی شامپەینی کانزایی، لە هەر ژوورێکدا وەک پارچەیەکی ڕازاندنەوە دەردەکەوێت',
+        'وێنەی HD ی ڕوون و پڕ ڕەنگ بە لێنزێکی گەورە و کوالیتی بەرز، بۆ فیلم، یاری و تۆپی پێ',
+        'سەرەکەی بە ئازادی بەرز و نزم دەکرێتەوە و بنکەکەی دەسووڕێتەوە، بۆیە لە سەر دیوار، سەقف یان هەر گۆشەیەک پیشانی دەدەیت',
+        'لە سەر سەقف ڕاکشێ و فیلم ببینە، سینەمایەکی تەواو لە ناو ژوورەکەتدا',
+        'سپیکەری تێدایە بۆ دەنگێکی ڕوون، پێویستت بە سپیکەری زیادە نییە',
+        'قەبارەی بچووک و سووکە، لە ژوورێکەوە بۆ ژوورێکی تر یان لە سەفەردا لەگەڵ خۆتی دەبەیت',
+        'گەرەنتی ٤ ساڵ لە سووتان، بە دڵنیاییەوە بیکڕە'
+      ],
+      ar: [
+        'تصميم فخم وعصري بلون شامبين معدني، يبين مثل قطعة ديكور بأي غرفة',
+        'صورة HD واضحة ومليانة ألوان ويا عدسة كبيرة وجودة عالية، للأفلام والألعاب والطوبة',
+        'الراس يرفع وينزل بحرية والقاعدة تدور، فتعرض على الحايط أو السقف أو أي زاوية',
+        'انسدح وشوف فلم على السقف، سينما كاملة داخل غرفتك',
+        'بيه سبيكر لصوت واضح، ما تحتاج سبيكر إضافي',
+        'حجمه صغير وخفيف، تنقله من غرفة لغرفة أو تاخذه وياك بالسفر',
+        'ضمان ٤ سنوات ضد الاحتراق، اشتري وانت مرتاح'
+      ],
+      en: [
+        'Luxurious, modern design in a metallic champagne finish that doubles as room decor',
+        'Clear, colourful HD picture through a large, high-quality lens, for films, games and football',
+        'The head tilts freely and the base rotates, so you can project onto a wall, the ceiling or any corner',
+        'Lie back and watch a film on the ceiling, a full cinema in your room',
+        'Built-in speaker for clear sound, no extra speaker needed',
+        'Compact and light, easy to move between rooms or take on trips',
+        '4-year burn-out warranty, buy with confidence'
+      ]
+    }
+  },
+  {
     id: 'smart-projector-4k',
     price: 110000,
     stock: 6,
