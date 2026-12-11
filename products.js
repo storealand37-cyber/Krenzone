@@ -95,6 +95,8 @@ window.KZ_PRODUCTS = [
     category: 'phone',
     tiktok: 'https://vt.tiktok.com/ZSGFVgv3T/',
     images: ['images/photo-badge-v2.jpg', 'images/photo-badge-2.jpg'],
+    video: 'videos/photo-badge.mp4',
+    poster: 'videos/photo-badge.jpg',
     cutout: 'images/cut/photo-badge.png',
     deliveryIncluded: true,
     name: {
@@ -109,7 +111,8 @@ window.KZ_PRODUCTS = [
         'وێنەی خۆت، هاوڕێکانت، یاریزانی دڵخوازت یان ڤیدیۆیەکی جوڵاو، هەر کاتێک بتەوێت بە چەند چرکەیەک دەیگۆڕیت',
         'لە سەر جانتا، جل، کڵاو یان هەر شوێنێک دایدەنێیت و سەرنجی هەمووان ڕادەکێشێت',
         'شتێکی تازە و جیاوازە، کەس وەک تۆی نییە چونکە ناوەڕۆکەکەی خۆت دیاری دەکەیت',
-        'دیارییەکی نایابە بۆ هاوڕێ و خۆشەویستەکانت، وێنەیەکی یادگاری بخە سەری و پێشکەشی بکە'
+        'لە ناو قوتوویەکی دیاری شێوە دڵی پەمەیی جواندا دێت، ئامادەیە بۆ پێشکەشکردن 💝',
+        'باشترین دیارییە بۆ یادی ساڵڕۆژ، لەدایکبوون یان هاوسەرگیری: وێنە یان ڤیدیۆیەکی یادگاری خۆتان بخە سەری و پێشکەشی خۆشەویستەکەتی بکە ❤️'
       ],
       ar: [
         'باج دائري بشاشة ملوّنة وإطار فضي حلو',
@@ -117,7 +120,8 @@ window.KZ_PRODUCTS = [
         'صورتك، صور أصدقائك، لاعبك المفضل أو فيديو متحرك، تغيّره بثواني وكت ما تريد',
         'تحطه على الجنطة، الملابس، الكاب أو أي مكان ويلفت نظر الكل',
         'شي جديد ومختلف، محد عنده مثلك لأن انت تختار شنو يطلع عليه',
-        'هدية مميزة لأصدقائك وحبايبك، حط عليه صورة ذكرى وهديه'
+        'يجي بعلبة هدية حلوة على شكل قلب وردي، جاهز للإهداء 💝',
+        'أحلى هدية للمناسبات وعيد الميلاد والذكرى السنوية: حط عليه صورة أو فيديو ذكرى إلكم وهديه لحبيبك ❤️'
       ],
       en: [
         'A round badge with a colour screen and a sleek silver frame',
@@ -125,7 +129,8 @@ window.KZ_PRODUCTS = [
         'Your photo, your friends, your favourite player or a moving clip, change it in seconds whenever you like',
         'Wear it on a bag, clothes, a cap or anywhere and turn heads',
         'Something new and unique, nobody has one like yours because you choose what it shows',
-        'A perfect gift: put a special memory on it and give it to someone you love'
+        'Comes in a lovely pink heart-shaped gift box, ready to give 💝',
+        'The perfect anniversary, birthday or engagement gift: put your favourite memory on it, photo or video, and give it to the one you love ❤️'
       ]
     }
   },
