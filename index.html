@@ -437,7 +437,7 @@ body{padding-bottom:90px}
 @media(max-width:820px){.pd-g{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.facts2{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="ttv" id="ttv" hidden role="dialog" aria-modal="true" aria-label="TikTok"><button type="button" class="ttv-x" id="ttvX" aria-label="Close">×</button><div class="ttv-b" id="ttvB"></div></div>
+<div class="ttv" id="ttv" hidden role="dialog" aria-modal="true" aria-label="TikTok"><div class="ttv-f"><div class="ttv-h"><img src="images/logo.png" alt="Kren Zone"><button type="button" class="ttv-x" id="ttvX" aria-label="Close">×</button></div><div class="ttv-b" id="ttvB"></div></div></div>
 <div class="pd" id="pd" hidden role="dialog" aria-modal="true" aria-labelledby="pdName">
   <div class="pd-in">
     <div class="pd-top"><img src="images/logo.png" alt="Kren Zone" style="height:34px;width:auto"><button type="button" class="pd-x" id="pdX" aria-label="Close">×</button></div>
@@ -915,6 +915,25 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 .cols-h{margin:0 0 12px}
 #pdMedia .mhint{animation:hintOut .5s ease 3.5s forwards}
 @keyframes hintOut{to{opacity:0;visibility:hidden}}
+
+/* TikTok player: framed, full-size, smooth */
+.ttv{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));background:rgba(5,0,10,0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);transition:background .42s cubic-bezier(.22,1,.36,1),backdrop-filter .42s;opacity:1}
+.ttv.on{background:rgba(5,0,10,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.ttv-f{position:relative;width:min(100%,calc((100dvh - 120px) * 9 / 16),420px);padding:10px;border-radius:32px;background:linear-gradient(#12041f,#12041f) padding-box,linear-gradient(140deg,#25f4ee,#b14dff 45%,#fe2c55) border-box;border:2px solid transparent;box-shadow:0 0 0 1px rgba(255,255,255,.04),0 30px 90px -20px rgba(139,0,245,.75),0 0 60px -10px rgba(254,44,85,.35);transform:translateY(40px) scale(.9);opacity:0;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .35s ease}
+.ttv.on .ttv-f{transform:none;opacity:1}
+.ttv-h{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 10px}
+.ttv-h img{height:26px;width:auto}
+.ttv .ttv-x{position:static;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:24px;line-height:1;cursor:pointer;transition:background .2s,transform .2s}
+.ttv .ttv-x:active{transform:scale(.92)}
+.ttv-b{position:relative;width:100%;aspect-ratio:9/16;max-height:none;border-radius:22px;overflow:hidden;background:#000;display:block;box-shadow:none}
+.ttv-b::before{content:"";position:absolute;inset:-10%;background:var(--bg) center/cover no-repeat;filter:blur(22px) brightness(.45);transform:scale(1.1);transition:opacity .5s}
+.ttv-b.ready::before{opacity:0}
+.ttv-b iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .5s ease}
+.ttv-b.ready iframe{opacity:1}
+.ttv-b .ttv-ld{position:absolute;top:50%;left:50%;margin:-22px 0 0 -22px}
+.ttv-b.ready .ttv-ld{display:none}
+body.ttv-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.ttv,.ttv-f,.ttv-b iframe{transition:none}}
 </style>
 <footer class="band foot">
   <div class="wrap">
@@ -1106,25 +1125,34 @@ function ttResolve(url) {
     if (id) ttId[url] = id; return id || null;
   }).catch(() => null);
 }
-function openTT(url) {
+function openTT(url, poster) {
   const ov = $('#ttv'), box = $('#ttvB'); box.textContent = '';
+  box.style.setProperty('--bg', poster ? 'url("' + poster + '")' : 'none');
   const ld = document.createElement('div'); ld.className = 'ttv-ld'; box.appendChild(ld);
-  ov.hidden = false; requestAnimationFrame(() => ov.classList.add('on'));
+  ov.hidden = false; document.body.classList.add('ttv-open');
+  requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('on')));
   ttResolve(url).then((id) => {
     if (ov.hidden) return;
     if (!id) { window.open(url, '_blank', 'noopener'); closeTT(); return; }
-    box.textContent = '';
-    const f = document.createElement('iframe'); f.src = 'https://www.tiktok.com/embed/v2/' + id + '?autoplay=1'; f.title = 'TikTok'; f.allow = 'encrypted-media; fullscreen; autoplay; picture-in-picture'; f.allowFullscreen = true; box.appendChild(f);
+    const f = document.createElement('iframe');
+    f.src = 'https://www.tiktok.com/player/v1/' + id + '?autoplay=1&loop=1&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0';
+    f.title = 'TikTok'; f.allow = 'encrypted-media; fullscreen; autoplay; picture-in-picture'; f.allowFullscreen = true;
+    f.addEventListener('load', () => { box.classList.add('ready'); });
+    box.appendChild(f);
+    setTimeout(() => box.classList.add('ready'), 2500);
   });
 }
-function closeTT() { const ov = $('#ttv'); ov.classList.remove('on'); setTimeout(() => { ov.hidden = true; $('#ttvB').textContent = ''; }, 250); }
+function closeTT() {
+  const ov = $('#ttv'), box = $('#ttvB'); ov.classList.remove('on'); document.body.classList.remove('ttv-open');
+  setTimeout(() => { ov.hidden = true; box.textContent = ''; box.classList.remove('ready'); }, 420);
+}
 function ttSlide(sl, p) {
   const url = String(p.tiktok);
   sl.classList.add('tts'); const poster = imgs(p)[0]; if (poster) sl.style.setProperty('--bg', 'url("' + poster + '")');
   const b = document.createElement('button'); b.type = 'button'; b.className = 'ttp';
   b.innerHTML = '<span class="ttp-ic">' + TTICON + '<span class="ttp-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span></span>';
   const tt = document.createElement('b'); tt.textContent = t('ttOpen'); const sm = document.createElement('small'); sm.textContent = t('ttS');
-  b.append(tt, sm); b.addEventListener('click', () => openTT(url)); sl.appendChild(b);
+  b.append(tt, sm); b.addEventListener('click', () => openTT(url, poster)); sl.appendChild(b);
   ttResolve(url);
 }
 function ttSlideOld(sl, p) {
