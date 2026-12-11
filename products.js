@@ -19,7 +19,7 @@ window.KZ_CATEGORIES = [
   { id: 'antistress', name: { ku: 'ئەنتی ستریس', ar: 'ضد التوتر', en: 'Anti-stress' } },
   { id: 'datashow', name: { ku: 'داتاشۆ', ar: 'داتا شو', en: 'Projectors' } },
   { id: 'phone', name: { ku: 'مۆبایل و ئێسێسوار', ar: 'موبايل وإكسسوارات', en: 'Phone & accessories' } },
-  { id: 'models', name: { ku: 'مۆدێل', ar: 'موديلات', en: 'Models' } }
+  { id: 'models', name: { ku: 'مۆدێل و دیکۆر', ar: 'موديلات وديكور', en: 'Models & decor' } }
 ];
 
 window.KZ_PRODUCTS = [
@@ -42,6 +42,50 @@ window.KZ_PRODUCTS = [
       ku: ['درێژیی ٥ مەتر، بە هەر شێوەیەک بتەوێت دایدەنێیت', 'بە مۆبایلەوە دەبەسترێتەوە و ئەپی تایبەتی هەیە', 'ڕیمۆتی تایبەتی خۆی هەیە', 'مۆدی میوزیک: ڕووناکییەکە لەگەڵ گۆرانی دەجووڵێت', 'کلیپی هەڵواسینی لەگەڵدایە'],
       ar: ['طول 5 متر، تشكّله مثل ما تريد', 'يرتبط ويا الموبايل وعنده تطبيق خاص بي', 'عنده ريموت خاص بي', 'وضع الموسيقى: الإضاءة تتحرك ويا الأغاني', 'وياه كلبسات للتثبيت'],
       en: ['5 metres long, shape it any way you like', 'Connects to your phone with its own app', 'Comes with its own remote', 'Music mode: the light moves with your music', 'Mounting clips included']
+    }
+  },
+  {
+    id: 'gt3rs-shelf',
+    price: 49000,
+    stock: null,
+    category: 'models',
+    tiktok: 'https://vt.tiktok.com/ZSGFqhTn5/',
+    images: ['images/gt3rs-shelf.jpg', 'images/gt3rs-shelf-2.jpg'],
+    cutout: 'images/cut/gt3rs-shelf.png',
+    deliveryIncluded: true,
+    name: {
+      ku: 'ڕەفەی دیواری سپۆیلەری GT3 RS 🏎️',
+      ar: 'رف جداري سبويلر GT3 RS 🏎️',
+      en: 'GT3 RS Spoiler Wall Shelf 🏎️'
+    },
+    features: {
+      ku: [
+        'ڕەفەیەکی دیواری جیاواز بە شێوەی باڵی دواوەی ئۆتۆمبێلە سپۆرتە بەناوبانگەکەی GT3 RS، ژوورەکەت دەکاتە گەراجێکی سپۆرت',
+        'درێژی ٧٢ سم (28.5 inch) و قووڵی ٢٠ سم (8 inch)، جێگای زۆری هەیە',
+        'بەهێزە و تا ١٥ کیلۆگرام هەڵدەگرێت: کتێب، گوڵدان، مۆدێلی ئۆتۆمبێل، سپیکەر یان کاسکی ماتۆڕ',
+        'ڕەنگی ڕەشی شیک لەگەڵ نووسینی GT3RS لە سەر لایەکەی، و دوو پایەی سپۆرتی بە دیزاینی کونکراو',
+        'بە ئاسانی بە دیوارەوە دەبەسترێت، بزماری لەگەڵدایە',
+        'بۆ ژووری نووستن، ژووری یاری، ئۆفیس یان گەراج زۆر جوانە، بە تایبەتی لەگەڵ لایتی LED',
+        'دیارییەکی نایابە بۆ حەزلێکەرانی ئۆتۆمبێل و پاسکیلی سپۆرت'
+      ],
+      ar: [
+        'رف جداري مميز بشكل جناح السيارة السبورت المشهورة GT3 RS، يخلي غرفتك مثل كراج سبورت',
+        'الطول ٧٢ سم (28.5 inch) والعمق ٢٠ سم (8 inch)، بيه مكان هواية',
+        'قوي ويشيل لحد ١٥ كيلو: كتب، سنادين، موديلات سيارات، سبيكر أو خوذة',
+        'لون أسود أنيق ويا كتابة GT3RS على الجنب، وقاعدتين سبورت بتصميم مفرّغ',
+        'ينربط على الحايط بسهولة، وياه البراغي',
+        'كلش حلو لغرفة النوم، غرفة الگيمنگ، المكتب أو الكراج، خصوصاً ويا إضاءة LED',
+        'هدية مميزة لمحبي السيارات السبورت'
+      ],
+      en: [
+        'A one-of-a-kind wall shelf shaped like the rear wing of the iconic GT3 RS, turning your room into a sports garage',
+        '72 cm (28.5 in) long and 20 cm (8 in) deep, with plenty of space',
+        'Strong enough to hold up to 15 kg: books, plants, model cars, a speaker or a helmet',
+        'Sleek black finish with GT3RS on the side and two sporty cut-out brackets',
+        'Easy to mount on the wall, screws included',
+        'Looks amazing in a bedroom, gaming room, office or garage, especially with LED lights',
+        'A great gift for car lovers'
+      ]
     }
   },
   {
