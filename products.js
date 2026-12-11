@@ -50,18 +50,42 @@ window.KZ_PRODUCTS = [
     stock: null,
     category: 'models',
     tiktok: 'https://vt.tiktok.com/ZSGFX8kdD/',
-    images: ['images/moto-model-v2.jpg', 'images/moto-model-2.jpg'],
+    images: ['images/moto-model-2.jpg'],
     cutout: 'images/cut/moto-model.png',
     deliveryIncluded: true,
     name: {
-      ku: 'ماتۆڕی مۆدێلی سپۆرت 🏍️',
-      ar: 'موديل دراجة نارية سبورت 🏍️',
-      en: 'Sport Motorbike Model 🏍️'
+      ku: 'مۆدێلی ماتۆڕی کاواساکی نینجا H2R 🏍️',
+      ar: 'موديل دراجة كاواساكي نينجا H2R 🏍️',
+      en: 'Kawasaki Ninja H2R Model 🏍️'
     },
     features: {
-      ku: ['مۆدێلێکی زۆر وردی ماتۆڕی سپۆرت، هەموو وردەکارییەکانی دیارن', 'دوو ستاندی سووری لەگەڵدایە بۆ تایەی پێشەوە و دواوە', 'بۆ ڕازاندنەوەی ژوور، مێز و ئۆفیس زۆر جوانە', 'دیارییەکی نایابە بۆ حەزلێکەرانی ماتۆڕ'],
-      ar: ['موديل دراجة سبورت بتفاصيل دقيقة، كل التفاصيل واضحة', 'وياه ستاندين حمر للتاير الأمامي والخلفي', 'كلش حلو لتزيين الغرفة والمكتب', 'هدية مميزة لمحبي الدراجات النارية'],
-      en: ['Highly detailed sport motorbike model', 'Comes with two red stands for the front and rear wheels', 'Looks great on a shelf, desk or in the office', 'A perfect gift for motorbike fans']
+      ku: [
+        'مۆدێلێکی زۆر ورد و ڕاستەقینەی ماتۆڕی بەناوبانگی کاواساکی نینجا H2R، یەکێک لە خێراترین ماتۆڕەکانی جیهان',
+        'لەشی ڕەشی بریقەدار لەگەڵ وردەکاری زیوی کرۆم، و چوارچێوەی سەوزی تایبەتی کاواساکی کە بە ڕوونی دیارە',
+        'هەموو وردەکارییەکان وەک ماتۆڕە ڕاستەقینەکە: بزوێنەر و ئەگزۆز، دیسکی بریک و کالیپەر، زنجیر و سپرۆکێت، پێدانان و شووشەی پێشەوە',
+        'تایەی ڕەش لەگەڵ هێڵی سەوز لە سەر ڕینگەکان، هەر وەک مۆدێلە ڕەسەنەکە',
+        'دوو ستاندی سووری پادۆک لەگەڵیدایە، بۆ تایەی پێشەوە و دواوە، تا وەک ماتۆڕی پێشانگا ڕاوەستێت',
+        'بۆ ڕازاندنەوەی ژوور، مێزی کار، ڕەفە و ئۆفیس زۆر جوانە و سەرنجی هەمووان ڕادەکێشێت',
+        'دیارییەکی نایاب و جیاوازە بۆ حەزلێکەرانی ماتۆڕ و کۆکەرەوانی مۆدێل'
+      ],
+      ar: [
+        'موديل دقيق وواقعي لدراجة كاواساكي نينجا H2R المشهورة، من أسرع الدراجات بالعالم',
+        'هيكل أسود لامع ويا تفاصيل فضية كروم، والشاصي الأخضر المميز مال كاواساكي واضح',
+        'كل التفاصيل مثل الدراجة الحقيقية: المحرك والأگزوز، ديسكات البريك والكاليبر، الزنجيل والسبروكيت، الدواسات والزجاج الأمامي',
+        'تايرات سود ويا خط أخضر على الجنطات، نفس الموديل الأصلي',
+        'وياه ستاندين حمر بادوك للتاير الأمامي والخلفي، حتى يوگف مثل دراجة معرض',
+        'كلش حلو لتزيين الغرفة ومكتب الشغل والرفوف والأوفيس، ويلفت نظر الكل',
+        'هدية مميزة ومختلفة لمحبي الدراجات وجامعي الموديلات'
+      ],
+      en: [
+        'A detailed, realistic model of the iconic Kawasaki Ninja H2R, one of the fastest bikes in the world',
+        'Glossy black bodywork with chrome silver details and Kawasaki\'s signature green frame',
+        'Every detail of the real bike: engine and exhaust, brake discs and calipers, chain and sprocket, footpegs and windscreen',
+        'Black tyres with green rim stripes, just like the original',
+        'Comes with two red paddock stands for the front and rear wheels, so it stands like a showroom bike',
+        'Looks stunning on a desk, shelf or in the office and catches everyone\'s eye',
+        'A unique gift for motorbike fans and model collectors'
+      ]
     }
   },
   {
