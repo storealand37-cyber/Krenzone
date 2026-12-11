@@ -844,6 +844,8 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 .co .prenote .pi svg{width:20px;height:20px}
 .co .prenote b{display:block;color:#fde68a;font-weight:900;font-size:14.5px;margin-bottom:3px}
 .co .prenote p{margin:0;color:#fef3c7;font-size:13.5px;line-height:1.75;font-weight:600}
+.colb svg.ph{width:22px;height:22px;color:#c4a5f5;flex:none}
+.colb[aria-checked=true] svg.ph{color:#fff}
 </style>
 <footer class="band foot">
   <div class="wrap">
@@ -856,7 +858,7 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
   </div>
 </footer>
 
-<script src="products.js?v=32"></script>
+<script src="products.js?v=33"></script>
 <script>
 {
 const CONFIG = window.KZ_CONFIG || { whatsapp: '', instagram: '', tiktok: '' };
@@ -1095,11 +1097,12 @@ function openProduct(id) {
   const add = $('#pdAdd'); add.textContent = inStock(p) ? (p.preorder ? t('preBtn') : t('addCart')) : t('outBtn'); add.disabled = !inStock(p);
   let selC = (defColor(p) || {}).id;
   const cols = $('#pdCols'), cr = $('#pdColR'); cols.hidden = !p.colors; cr.textContent = '';
+  cols.querySelector('[data-t=colT]').textContent = p.optLabel ? L(p.optLabel) : t('colT');
   const showC = () => { const c = p.colors && p.colors.find((x) => x.id === selC); $('#pdColN').textContent = c ? L(c.name) : ''; [...cr.children].forEach((b) => b.setAttribute('aria-checked', b.dataset.c === selC ? 'true' : 'false')); };
   (p.colors || []).forEach((c) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'colb'; b.dataset.c = c.id; b.setAttribute('role', 'radio');
     const off = c.available === false; b.disabled = off; if (off) b.classList.add('off');
-    b.innerHTML = '<i style="background:' + c.hex + '"></i>';
+    b.innerHTML = c.hex ? '<i style="background:' + c.hex + '"></i>' : '<svg class="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>';
     const sp = document.createElement('span'); sp.textContent = L(c.name); b.appendChild(sp);
     if (off) { const sm = document.createElement('small'); sm.textContent = t('out'); b.appendChild(sm); }
     b.addEventListener('click', () => { selC = c.id; showC(); if (c.img) { const tr = $('#pdMedia .mtrack'); if (tr) slideTo([...tr.children].findIndex((x) => { const im = x.querySelector('img'); return im && im.getAttribute('src') === c.img; })); } });

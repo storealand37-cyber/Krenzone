@@ -272,6 +272,11 @@ window.KZ_PRODUCTS = [
     price: 40000,
     stock: null,
     category: 'phone',
+    optLabel: { ku: 'مۆدێلی مۆبایل', ar: 'موديل الموبايل', en: 'Phone model' },
+    colors: [
+      { id: 'ip14pm', name: { ku: 'iPhone 14 Pro Max', ar: 'iPhone 14 Pro Max', en: 'iPhone 14 Pro Max' } },
+      { id: 'ip15pm', name: { ku: 'iPhone 15 Pro Max', ar: 'iPhone 15 Pro Max', en: 'iPhone 15 Pro Max' } }
+    ],
     images: ['images/eink-screen-case-v2.jpg', 'images/eink-screen-case-2.jpg'],
     cutout: 'images/cut/eink-screen-case.png',
     deliveryIncluded: true,
@@ -281,9 +286,9 @@ window.KZ_PRODUCTS = [
       en: 'Smart E-Ink Screen Case 📲'
     },
     features: {
-      ku: ['چیتر پێویستت بە چەند کەڤەر نییە: وێنەی پشتی کەڤەرەکە بە یەک چرکە بە ئارەزووی خۆت دەگۆڕیت', 'تەکنەلۆجیای NFC: لە ڕێگەی ئەپی مۆبایلەکەتەوە هەر وێنەیەک بتەوێت دەیخەیتە سەر شاشەکە', 'پێویستی بە شەحن نییە: شاشەکە بێ باتری کار دەکات و وێنەکە هەمیشە ڕوون دەمێنێتەوە', 'کوالیتی زۆر بەرز و پاراستنی تەواو بۆ لێوار و کامێرای مۆبایلەکەت'],
-      ar: ['ما تحتاج تشتري كفرات هواية: تغيّر صورة ظهر الكفر بثانية وحدة على كيفك', 'تقنية NFC: من تطبيق الموبايل تحط أي صورة تريدها على الشاشة', 'ما يحتاج شحن: الشاشة تشتغل بدون بطارية والصورة تبقى واضحة دائماً', 'جودة عالية وحماية كاملة للحواف والكاميرا'],
-      en: ['No need for many cases: change the back picture in one second, any time', 'NFC: send any photo from the phone app straight to the screen', 'No charging needed: the e-ink screen works without a battery and the picture stays sharp', 'Premium quality with full protection for the edges and camera']
+      ku: ['چیتر پێویستت بە چەند کەڤەر نییە: وێنەی پشتی کەڤەرەکە بە یەک چرکە بە ئارەزووی خۆت دەگۆڕیت', 'تەکنەلۆجیای NFC: لە ڕێگەی ئەپی مۆبایلەکەتەوە هەر وێنەیەک بتەوێت دەیخەیتە سەر شاشەکە', 'پێویستی بە شەحن نییە: شاشەکە بێ باتری کار دەکات و وێنەکە هەمیشە ڕوون دەمێنێتەوە', 'کوالیتی زۆر بەرز و پاراستنی تەواو بۆ لێوار و کامێرای مۆبایلەکەت', 'تەنها بۆ iPhone 14 Pro Max و iPhone 15 Pro Max بەردەستە'],
+      ar: ['ما تحتاج تشتري كفرات هواية: تغيّر صورة ظهر الكفر بثانية وحدة على كيفك', 'تقنية NFC: من تطبيق الموبايل تحط أي صورة تريدها على الشاشة', 'ما يحتاج شحن: الشاشة تشتغل بدون بطارية والصورة تبقى واضحة دائماً', 'جودة عالية وحماية كاملة للحواف والكاميرا', 'متوفر بس لـ iPhone 14 Pro Max و iPhone 15 Pro Max'],
+      en: ['No need for many cases: change the back picture in one second, any time', 'NFC: send any photo from the phone app straight to the screen', 'No charging needed: the e-ink screen works without a battery and the picture stays sharp', 'Premium quality with full protection for the edges and camera', 'Available for iPhone 14 Pro Max and iPhone 15 Pro Max only']
     }
   },
   {
