@@ -18,7 +18,7 @@ window.KZ_CATEGORIES = [
   { id: 'led', name: { ku: 'لایت و LED', ar: 'إضاءة LED', en: 'LED lights' } },
   { id: 'antistress', name: { ku: 'ئەنتی ستریس', ar: 'ضد التوتر', en: 'Anti-stress' } },
   { id: 'datashow', name: { ku: 'داتاشۆ', ar: 'داتا شو', en: 'Projectors' } },
-  { id: 'phone', name: { ku: 'کەڤەری مۆبایل', ar: 'كفرات موبايل', en: 'Phone cases' } },
+  { id: 'phone', name: { ku: 'مۆبایل و ئێسێسوار', ar: 'موبايل وإكسسوارات', en: 'Phone & accessories' } },
   { id: 'models', name: { ku: 'مۆدێل', ar: 'موديلات', en: 'Models' } }
 ];
 
@@ -85,6 +85,47 @@ window.KZ_PRODUCTS = [
         'Comes with two red paddock stands for the front and rear wheels, so it stands like a showroom bike',
         'Looks stunning on a desk, shelf or in the office and catches everyone\'s eye',
         'A unique gift for motorbike fans and model collectors'
+      ]
+    }
+  },
+  {
+    id: 'photo-badge',
+    price: 35000,
+    stock: null,
+    category: 'phone',
+    tiktok: 'https://vt.tiktok.com/ZSGFVgv3T/',
+    images: ['images/photo-badge-v2.jpg', 'images/photo-badge-2.jpg'],
+    cutout: 'images/cut/photo-badge.png',
+    deliveryIncluded: true,
+    name: {
+      ku: 'باجی ئەلیکترۆنی زیرەک – شاشەدار 📸',
+      ar: 'باج إلكتروني ذكي بشاشة 📸',
+      en: 'Smart Electronic Screen Badge 📸'
+    },
+    features: {
+      ku: [
+        'باجێکی بازنەیی بە شاشەیەکی ڕەنگاوڕەنگ و چوارچێوەیەکی زیوی جوان',
+        'بە مۆبایلەکەتەوە دەیبەستیتەوە و لە ڕێگەی ئەپەکەیەوە هەر وێنە یان ڤیدیۆیەکت بوێت دەیخەیتە سەری',
+        'وێنەی خۆت، هاوڕێکانت، یاریزانی دڵخوازت یان ڤیدیۆیەکی جوڵاو، هەر کاتێک بتەوێت بە چەند چرکەیەک دەیگۆڕیت',
+        'لە سەر جانتا، جل، کڵاو یان هەر شوێنێک دایدەنێیت و سەرنجی هەمووان ڕادەکێشێت',
+        'شتێکی تازە و جیاوازە، کەس وەک تۆی نییە چونکە ناوەڕۆکەکەی خۆت دیاری دەکەیت',
+        'دیارییەکی نایابە بۆ هاوڕێ و خۆشەویستەکانت، وێنەیەکی یادگاری بخە سەری و پێشکەشی بکە'
+      ],
+      ar: [
+        'باج دائري بشاشة ملوّنة وإطار فضي حلو',
+        'تربطه ويا موبايلك ومن التطبيق تحط عليه أي صورة أو فيديو تريده',
+        'صورتك، صور أصدقائك، لاعبك المفضل أو فيديو متحرك، تغيّره بثواني وكت ما تريد',
+        'تحطه على الجنطة، الملابس، الكاب أو أي مكان ويلفت نظر الكل',
+        'شي جديد ومختلف، محد عنده مثلك لأن انت تختار شنو يطلع عليه',
+        'هدية مميزة لأصدقائك وحبايبك، حط عليه صورة ذكرى وهديه'
+      ],
+      en: [
+        'A round badge with a colour screen and a sleek silver frame',
+        'Connect it to your phone and use the app to put any photo or video on it',
+        'Your photo, your friends, your favourite player or a moving clip, change it in seconds whenever you like',
+        'Wear it on a bag, clothes, a cap or anywhere and turn heads',
+        'Something new and unique, nobody has one like yours because you choose what it shows',
+        'A perfect gift: put a special memory on it and give it to someone you love'
       ]
     }
   },
