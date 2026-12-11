@@ -127,6 +127,49 @@ window.KZ_PRODUCTS = [
     }
   },
   {
+    id: 'rainbow-cube',
+    price: 15000,
+    stock: null,
+    category: 'antistress',
+    images: ['images/rainbow-cube.jpg'],
+    cutout: 'images/cut/rainbow-cube.png',
+    deliveryIncluded: true,
+    name: {
+      ku: 'کیوبی سپینەری ئەنتی ستریس – ڕەنگاوڕەنگ 🌈',
+      ar: 'مكعب سبنر ضد التوتر – ملوّن 🌈',
+      en: 'Anti-Stress Spinner Cube – Rainbow 🌈'
+    },
+    features: {
+      ku: [
+        'کیوبێکی کانزایی بچووکە، دوو بەشەکەی بە پێچەوانەی یەکتر دەسووڕێنەوە',
+        'بە یەک جووڵەی پەنجە بۆ ماوەیەکی زۆر درێژ بە نەرمی و بێدەنگی دەسووڕێتەوە و ناوەستێت',
+        'ڕەنگی ڕەنگاوڕەنگی بریقەدار (ڕەینبۆ)، لە هەر گۆشەیەکەوە ڕەنگێکی جیاواز دەدات',
+        'کاتێک دەیسووڕێنیت هەستێکی زۆر خۆش و ئارامبەخشی هەیە، فشار و بێزاری لا دەبات',
+        'یارمەتی تەرکیز دەدات لە کاتی خوێندن، کار یان چاوەڕێکردن',
+        'کانزای قورس و کوالیتی بەرز، بەهێز و بۆ ماوەیەکی زۆر دەمێنێتەوە',
+        'قەبارەی بچووکە و لە گیرفاندا جێی دەبێتەوە، بۆ هەر شوێنێک لەگەڵ خۆتی دەبەیت'
+      ],
+      ar: [
+        'مكعب معدن صغير، نصّينه يدورون عكس بعض',
+        'بحركة إصبع وحدة يدور فترة طويلة كلش بنعومة وبدون صوت وما يوگف',
+        'لون ملوّن لامع (رينبو)، من كل زاوية يطلع لون مختلف',
+        'إحساسه كلش حلو ومريح من تدوره، يشيل التوتر والملل',
+        'يساعد على التركيز وقت الدراسة والشغل أو الانتظار',
+        'معدن ثقيل وبجودة عالية، قوي ويدوم هواية',
+        'حجمه صغير وينحط بالجيب، تاخذه وياك لأي مكان'
+      ],
+      en: [
+        'A small metal cube whose two halves spin against each other',
+        'One flick of the finger keeps it spinning smoothly and silently for a really long time',
+        'Shiny rainbow finish that shows a different colour from every angle',
+        'Spinning it feels calming and satisfying, easing stress and boredom',
+        'Helps you focus while studying, working or waiting',
+        'Heavy, high-quality metal that is strong and built to last',
+        'Pocket-sized, so you can take it anywhere'
+      ]
+    }
+  },
+  {
     id: 'chain-antistress',
     price: 8500,
     stock: 12,   // internal count, not shown to customers
