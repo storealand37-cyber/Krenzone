@@ -236,15 +236,19 @@ window.KZ_PRODUCTS = [
       ku: [
         'دیزاینێکی لوکس و مۆدێرن بە ڕەنگی شامپەینی کانزایی، لە هەر ژوورێکدا وەک پارچەیەکی ڕازاندنەوە دەردەکەوێت',
         'وێنەی HD ی ڕوون و پڕ ڕەنگ بە لێنزێکی گەورە و کوالیتی بەرز، بۆ فیلم، یاری و تۆپی پێ',
+        'ئاوتۆفۆکەسی هەیە: وێنەکە خۆکارانە ڕوون دەکاتەوە، هەر شوێنێک دایبنێیت پێویست ناکات خۆت ڕێکی بخەیت',
+        'پاتری تێدایە و نزیکەی ٣ کاتژمێر بەرگە دەگرێت، بە بێ وایەر لە هەر شوێنێک فیلمێکی تەواو دەبینیت',
         'سەرەکەی بە ئازادی بەرز و نزم دەکرێتەوە و بنکەکەی دەسووڕێتەوە، بۆیە لە سەر دیوار، سەقف یان هەر گۆشەیەک پیشانی دەدەیت',
         'لە سەر سەقف ڕاکشێ و فیلم ببینە، سینەمایەکی تەواو لە ناو ژوورەکەتدا',
         'سپیکەری تێدایە بۆ دەنگێکی ڕوون، پێویستت بە سپیکەری زیادە نییە',
-        'قەبارەی بچووک و سووکە، لە ژوورێکەوە بۆ ژوورێکی تر یان لە سەفەردا لەگەڵ خۆتی دەبەیت',
+        'قەبارەی بچووک و سووکە، بەهۆی پاترییەکەیەوە لە باخچە، سەفەر یان هەر ژوورێک بەکاری دەهێنیت',
         'گەرەنتی ٤ ساڵ لە سووتان، بە دڵنیاییەوە بیکڕە'
       ],
       ar: [
         'تصميم فخم وعصري بلون شامبين معدني، يبين مثل قطعة ديكور بأي غرفة',
         'صورة HD واضحة ومليانة ألوان ويا عدسة كبيرة وجودة عالية، للأفلام والألعاب والطوبة',
+        'بيه أوتوفوكس: الصورة تتوضح تلقائياً، وين ما تحطه ما تحتاج تضبطه بنفسك',
+        'بيه بطارية تتحمل تقريباً ٣ ساعات، تشوف فلم كامل بأي مكان بدون واير',
         'الراس يرفع وينزل بحرية والقاعدة تدور، فتعرض على الحايط أو السقف أو أي زاوية',
         'انسدح وشوف فلم على السقف، سينما كاملة داخل غرفتك',
         'بيه سبيكر لصوت واضح، ما تحتاج سبيكر إضافي',
@@ -254,6 +258,8 @@ window.KZ_PRODUCTS = [
       en: [
         'Luxurious, modern design in a metallic champagne finish that doubles as room decor',
         'Clear, colourful HD picture through a large, high-quality lens, for films, games and football',
+        'Autofocus: the picture sharpens itself automatically wherever you place it, no manual adjusting',
+        'Built-in battery lasting about 3 hours, so you can watch a full film anywhere without a cable',
         'The head tilts freely and the base rotates, so you can project onto a wall, the ceiling or any corner',
         'Lie back and watch a film on the ceiling, a full cinema in your room',
         'Built-in speaker for clear sound, no extra speaker needed',
