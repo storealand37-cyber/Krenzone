@@ -232,8 +232,8 @@ window.KZ_PRODUCTS = [
     deliveryIncluded: true,
     optLabel: { ku: 'یاریزان', ar: 'اللاعب', en: 'Player' },
     colors: [
-      { id: 'messi', img: 'images/jersey-necklace-messi.jpg', hex: 'linear-gradient(135deg,#75aadb,#ffffff 50%,#75aadb)', name: { ku: 'مێسی 10', ar: 'ميسي 10', en: 'Messi 10' } },
-      { id: 'ronaldo', img: 'images/jersey-necklace-ronaldo.jpg', hex: 'linear-gradient(135deg,#d00027,#006600)', name: { ku: 'ڕۆناڵدۆ 7', ar: 'رونالدو 7', en: 'Ronaldo 7' } }
+      { id: 'messi', icon: 'images/opt-messi.png', img: 'images/jersey-necklace-messi.jpg', hex: 'linear-gradient(135deg,#75aadb,#ffffff 50%,#75aadb)', name: { ku: 'مێسی 10', ar: 'ميسي 10', en: 'Messi 10' } },
+      { id: 'ronaldo', icon: 'images/opt-ronaldo.png', img: 'images/jersey-necklace-ronaldo.jpg', hex: 'linear-gradient(135deg,#d00027,#006600)', name: { ku: 'ڕۆناڵدۆ 7', ar: 'رونالدو 7', en: 'Ronaldo 7' } }
     ],
     name: {
       ku: 'ملوانکەی فانیلەی تۆپی پێ ⚽',

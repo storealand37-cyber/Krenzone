@@ -846,6 +846,9 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 .co .prenote p{margin:0;color:#fef3c7;font-size:13.5px;line-height:1.75;font-weight:600}
 .colb svg.ph{width:22px;height:22px;color:#c4a5f5;flex:none}
 .colb[aria-checked=true] svg.ph{color:#fff}
+.colb img.av{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;margin-inline-start:-4px;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.colb:has(img.av){min-height:54px;padding-inline-start:7px}
+.colb[aria-checked=true] img.av{box-shadow:0 0 0 2px #0b0214,0 0 0 4px #fff}
 </style>
 <footer class="band foot">
   <div class="wrap">
@@ -858,7 +861,7 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
   </div>
 </footer>
 
-<script src="products.js?v=34"></script>
+<script src="products.js?v=35"></script>
 <script>
 {
 const CONFIG = window.KZ_CONFIG || { whatsapp: '', instagram: '', tiktok: '' };
@@ -1102,7 +1105,7 @@ function openProduct(id) {
   (p.colors || []).forEach((c) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'colb'; b.dataset.c = c.id; b.setAttribute('role', 'radio');
     const off = c.available === false; b.disabled = off; if (off) b.classList.add('off');
-    b.innerHTML = c.hex ? '<i style="background:' + c.hex + '"></i>' : '<svg class="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>';
+    b.innerHTML = c.icon ? '<img class="av" alt="" src="' + c.icon + '">' : c.hex ? '<i style="background:' + c.hex + '"></i>' : '<svg class="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>';
     const sp = document.createElement('span'); sp.textContent = L(c.name); b.appendChild(sp);
     if (off) { const sm = document.createElement('small'); sm.textContent = t('out'); b.appendChild(sm); }
     b.addEventListener('click', () => { selC = c.id; showC(); if (c.img) { const tr = $('#pdMedia .mtrack'); if (tr) slideTo([...tr.children].findIndex((x) => { const im = x.querySelector('img'); return im && im.getAttribute('src') === c.img; })); } });
