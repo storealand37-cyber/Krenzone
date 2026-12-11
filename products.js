@@ -24,6 +24,53 @@ window.KZ_CATEGORIES = [
 
 window.KZ_PRODUCTS = [
   {
+    id: 'flame-sound-diffuser',
+    price: 35000,
+    stock: null,
+    category: 'led',
+    tiktok: 'https://vt.tiktok.com/ZSGFbnFUU/',
+    images: ['images/flame-sound-diffuser-v2.jpg', 'images/flame-sound-diffuser-2.jpg', 'images/flame-sound-diffuser-3.jpg'],
+    cutout: 'images/cut/flame-sound-diffuser.png',
+    deliveryIncluded: true,
+    name: {
+      ku: 'ئامێری دەنگی سروشت و هەڵمی ئاگر 🔥🎶',
+      ar: 'جهاز أصوات الطبيعة وبخار النار 🔥🎶',
+      en: 'Nature Sounds & Flame Mist Machine 🔥🎶'
+    },
+    features: {
+      ku: [
+        'ئامێرێکی ٣ لە ١: دەنگی سروشت، هەڵمی ئاو بە شێوەی بڵێسەی ئاگر، و لایتی شەو',
+        'هەڵمێکی نەرم بە ڕووناکی پرتەقاڵی دەردەدات کە وەک بڵێسەی ئاگری ڕاستەقینە دەجووڵێت 🔥، کەشێکی گەرم و ئارام بە ژوورەکەت دەبەخشێت',
+        '٨ دەنگی سروشتی جیاواز: باران و هەورەتریشقە، با، ئاگری سووتاو، جۆگەی ئاو، بۆق، باڵندە و زیاتر 🌧️🐦',
+        'هەر دەنگێک سلایدەری تایبەتی خۆی هەیە، دەنگەکان تێکەڵ دەکەیت و دەنگی دڵخوازی خۆت دروست دەکەیت، وەک ئامێری میوزیک 🎚️',
+        'تایمەری ٣٠، ٦٠ و ١٢٠ خولەک، بە ئارامی دەخەویت و خۆی دەکوژێتەوە',
+        'لایتی گەرمی ژێرەوە وەک لایتی شەو، بۆ خەوتن ڕووناکییەکی نەرم و ئارام دەدات',
+        'دیزاینێکی ڕێترۆی سپی جوان وەک ڕادیۆی کۆن، لە سەر مێز یان تەنیشت جێگا زۆر جوانە',
+        'بۆ خەوێکی قووڵ، کەمکردنەوەی فشار، خوێندن، یۆگا و منداڵی ساوا زۆر باشە 😴'
+      ],
+      ar: [
+        'جهاز ٣ في ١: أصوات الطبيعة، بخار ماي بشكل لهب نار، وضوة ليلية',
+        'يطلع بخار ناعم ويا ضوء برتقالي يتحرك مثل لهب النار الحقيقي 🔥، يعطي غرفتك جو دافئ وهادئ',
+        '٨ أصوات طبيعية مختلفة: مطر ورعد، هوا، حطب يحترق، جدول ماي، ضفدع، طيور وغيرها 🌧️🐦',
+        'كل صوت إله سلايدر خاص، تخلط الأصوات وتسوي الصوت اللي يعجبك مثل جهاز موسيقى 🎚️',
+        'مؤقت ٣٠ و٦٠ و١٢٠ دقيقة، تنام براحة وهو يطفي وحده',
+        'ضوة دافئة من الجوة مثل ضوة ليلية، ضوء ناعم ومريح للنوم',
+        'تصميم ريترو أبيض حلو مثل الراديو القديم، كلش حلو على المكتب أو جنب السرير',
+        'ممتاز للنوم العميق، تقليل التوتر، الدراسة، اليوغا والأطفال 😴'
+      ],
+      en: [
+        '3-in-1 device: nature sounds, flame-effect mist and a night light',
+        'Releases a soft mist lit in orange that moves like a real flame 🔥, giving your room a warm, calm atmosphere',
+        '8 different nature sounds: rain and thunder, wind, crackling fire, a stream, frogs, birds and more 🌧️🐦',
+        'Each sound has its own slider, so you can mix them into your perfect soundscape like a music mixer 🎚️',
+        '30, 60 and 120-minute timer, so you fall asleep peacefully and it turns itself off',
+        'Warm under-glow night light gives soft, relaxing light for sleep',
+        'Lovely white retro radio-style design that looks great on a desk or bedside table',
+        'Great for deep sleep, stress relief, studying, yoga and babies 😴'
+      ]
+    }
+  },
+  {
     id: 'neon-led-5m',
     price: 25000,
     stock: null,
