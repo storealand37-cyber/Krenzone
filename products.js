@@ -82,6 +82,31 @@ window.KZ_PRODUCTS = [
     }
   },
   {
+    id: 'chain-antistress',
+    price: 8500,
+    stock: 12,   // internal count, not shown to customers
+    category: 'antistress',
+    tiktok: 'https://vt.tiktok.com/ZSGFQuvdv/',
+    images: ['images/chain-antistress-v2.jpg', 'images/chain-antistress-2.jpg'],
+    cutout: 'images/cut/chain-antistress.png',
+    deliveryIncluded: true,
+    colors: [
+      { id: 'silver', hex: 'linear-gradient(135deg,#f4f5f7,#9aa0a8)', name: { ku: 'سلڤەر', ar: 'فضي', en: 'Silver' } },
+      { id: 'black', hex: 'linear-gradient(135deg,#4a4a52,#0d0d10)', name: { ku: 'ڕەش', ar: 'أسود', en: 'Black' }, available: false },
+      { id: 'gold', hex: 'linear-gradient(135deg,#ffe08a,#b8860b)', name: { ku: 'گۆڵد', ar: 'ذهبي', en: 'Gold' }, available: false }
+    ],
+    name: {
+      ku: 'زنجیری ئەنتی ستریس ⛓️',
+      ar: 'سلسلة ضد التوتر ⛓️',
+      en: 'Anti-Stress Chain Spinner ⛓️'
+    },
+    features: {
+      ku: ['زنجیرێکی کانزایی وەک زنجیری پاسکیل، بە پەنجەکانت دەیسووڕێنیت و دەیجووڵێنیت', 'دەنگ و هەستێکی زۆر خۆشی هەیە، فشار و بێزاری کەم دەکاتەوە', 'یارمەتی تەرکیز دەدات لە کاتی خوێندن و کار', 'کانزای کوالیتی بەرز و قەبارەی بچووک، لە گیرفانتدا جێی دەبێتەوە'],
+      ar: ['سلسلة معدن مثل سلسلة البايسكل، تدوّرها وتحركها بأصابعك', 'صوتها وإحساسها كلش حلو، تقلل التوتر والملل', 'تساعد على التركيز وقت الدراسة والشغل', 'معدن بجودة عالية وحجم صغير، تنحط بالجيب'],
+      en: ['A metal bike-chain spinner you spin and roll with your fingers', 'Really satisfying sound and feel that eases stress and boredom', 'Helps you focus while studying or working', 'High-quality metal, small enough for your pocket']
+    }
+  },
+  {
     id: 'silent-silver-slider',
     price: 11000,
     stock: null,
