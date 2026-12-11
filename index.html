@@ -275,7 +275,7 @@ body{padding-bottom:90px}
 .cc:active .cci{transform:scale(.95)}
 .crow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;overflow:visible;align-items:start}
 .cc{min-width:0;width:auto;white-space:normal;font-size:11.5px;line-height:1.35;gap:10px}
-.cc .cci{width:min(60px,15vw);height:min(60px,15vw)}
+.cc .cci{width:min(60px,calc((100vw - 64px) / var(--n,5)));height:min(60px,calc((100vw - 64px) / var(--n,5)))}
 .cc .cci svg{width:26px;height:26px}
 .cc{gap:8px}.cc>span:not(.cci){display:flex;align-items:center;justify-content:center;min-height:2.7em}.cc>b{margin-top:-2px}
 .crow{justify-content:space-between}
@@ -846,7 +846,7 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
   </div>
 </footer>
 
-<script src="products.js?v=17"></script>
+<script src="products.js?v=18"></script>
 <script>
 {
 const CONFIG = window.KZ_CONFIG || { whatsapp: '', instagram: '', tiktok: '' };
@@ -1326,7 +1326,7 @@ function renderBanners() {
 }
 const CATICON = { led: ICON.led, antistress: ICON.antistress, datashow: ICON.datashow };
 function renderCats() {
-  const row = $('#crow'); row.textContent = '';
+  const row = $('#crow'); row.textContent = ''; row.style.setProperty('--n', String(CATS.length + 1));
   [{ id: 'all' }].concat(CATS).forEach((c) => {
     const list = c.id === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === c.id);
     const first = list[0];

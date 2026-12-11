@@ -18,7 +18,8 @@ window.KZ_CATEGORIES = [
   { id: 'led', name: { ku: 'لایت و LED', ar: 'إضاءة LED', en: 'LED lights' } },
   { id: 'antistress', name: { ku: 'ئەنتی ستریس', ar: 'ضد التوتر', en: 'Anti-stress' } },
   { id: 'datashow', name: { ku: 'داتاشۆ', ar: 'داتا شو', en: 'Projectors' } },
-  { id: 'phone', name: { ku: 'کەڤەری مۆبایل', ar: 'كفرات موبايل', en: 'Phone cases' } }
+  { id: 'phone', name: { ku: 'کەڤەری مۆبایل', ar: 'كفرات موبايل', en: 'Phone cases' } },
+  { id: 'models', name: { ku: 'مۆدێل', ar: 'موديلات', en: 'Models' } }
 ];
 
 window.KZ_PRODUCTS = [
@@ -41,6 +42,26 @@ window.KZ_PRODUCTS = [
       ku: ['درێژیی ٥ مەتر، بە هەر شێوەیەک بتەوێت دایدەنێیت', 'بە مۆبایلەوە دەبەسترێتەوە و ئەپی تایبەتی هەیە', 'ڕیمۆتی تایبەتی خۆی هەیە', 'مۆدی میوزیک: ڕووناکییەکە لەگەڵ گۆرانی دەجووڵێت', 'کلیپی هەڵواسینی لەگەڵدایە'],
       ar: ['طول 5 متر، تشكّله مثل ما تريد', 'يرتبط ويا الموبايل وعنده تطبيق خاص بي', 'عنده ريموت خاص بي', 'وضع الموسيقى: الإضاءة تتحرك ويا الأغاني', 'وياه كلبسات للتثبيت'],
       en: ['5 metres long, shape it any way you like', 'Connects to your phone with its own app', 'Comes with its own remote', 'Music mode: the light moves with your music', 'Mounting clips included']
+    }
+  },
+  {
+    id: 'moto-model',
+    price: 55000,
+    stock: null,
+    category: 'models',
+    tiktok: 'https://vt.tiktok.com/ZSGFX8kdD/',
+    images: ['images/moto-model-v2.jpg', 'images/moto-model-2.jpg'],
+    cutout: 'images/cut/moto-model.png',
+    deliveryIncluded: true,
+    name: {
+      ku: 'ماتۆڕی مۆدێلی سپۆرت 🏍️',
+      ar: 'موديل دراجة نارية سبورت 🏍️',
+      en: 'Sport Motorbike Model 🏍️'
+    },
+    features: {
+      ku: ['مۆدێلێکی زۆر وردی ماتۆڕی سپۆرت، هەموو وردەکارییەکانی دیارن', 'دوو ستاندی سووری لەگەڵدایە بۆ تایەی پێشەوە و دواوە', 'بۆ ڕازاندنەوەی ژوور، مێز و ئۆفیس زۆر جوانە', 'دیارییەکی نایابە بۆ حەزلێکەرانی ماتۆڕ'],
+      ar: ['موديل دراجة سبورت بتفاصيل دقيقة، كل التفاصيل واضحة', 'وياه ستاندين حمر للتاير الأمامي والخلفي', 'كلش حلو لتزيين الغرفة والمكتب', 'هدية مميزة لمحبي الدراجات النارية'],
+      en: ['Highly detailed sport motorbike model', 'Comes with two red stands for the front and rear wheels', 'Looks great on a shelf, desk or in the office', 'A perfect gift for motorbike fans']
     }
   },
   {
