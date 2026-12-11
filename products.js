@@ -92,6 +92,48 @@ window.KZ_PRODUCTS = [
     }
   },
   {
+    id: 'dragon-notebook',
+    price: 25000,
+    stock: null,
+    preorder: true,   // not in stock yet: customers can reserve it
+    category: 'models',
+    tiktok: 'https://vt.tiktok.com/ZSGFbWDSX/',
+    images: ['images/dragon-notebook-v2.jpg', 'images/dragon-notebook-2.jpg'],
+    cutout: 'images/cut/dragon-notebook.png',
+    deliveryIncluded: true,
+    name: {
+      ku: 'دەفتەری دراگۆن 🐉',
+      ar: 'دفتر التنين 🐉',
+      en: 'Dragon Notebook 🐉'
+    },
+    features: {
+      ku: [
+        'دەفتەرێکی سەرسوڕهێنەر بە بەرگێکی سێ ڕەهەندی (3D) کە چاوی دراگۆنێکی ڕاستەقینە پیشان دەدات 🐉',
+        'چاوێکی پرتەقاڵی بریقەدار لە ناوەڕاستی بەرگەکە، وەک ئەوەی دراگۆنەکە سەیرت بکات 👁️',
+        'هەموو بەرگەکە پوولەکەی دراگۆن و شاخی بەرجەستەیە، بە ڕەنگی ڕەش و زێڕی و پرتەقاڵی، وەک کاری دەست',
+        'لای پشتەوەی وەک پشتی دراگۆن درکاوییە، دیزاینێکی فانتازی تەواو',
+        'بۆ نووسینی یادداشت، ڕۆژانە، شیعر یان وێنەکێشان، یان وەک پارچەیەکی ڕازاندنەوە لە سەر ڕەفە',
+        'دیارییەکی نایاب و جیاوازە بۆ حەزلێکەرانی فانتازی، گەیمەر و ئەوانەی شتی سەیریان بەدڵە'
+      ],
+      ar: [
+        'دفتر يجنن بغلاف ثلاثي الأبعاد (3D) يبين عين تنين حقيقية 🐉',
+        'عين برتقالية لامعة بنص الغلاف، كأن التنين يباوعلك 👁️',
+        'الغلاف كله حراشف وقرون تنين بارزة، بألوان أسود وذهبي وبرتقالي مثل الشغل اليدوي',
+        'الظهر مثل ظهر التنين بالأشواك، تصميم فانتازي كامل',
+        'للملاحظات، المذكرات، الشعر أو الرسم، أو كقطعة ديكور على الرف',
+        'هدية مميزة ومختلفة لمحبي الفانتازيا والگيمرز واللي يحبون الأشياء الغريبة'
+      ],
+      en: [
+        'An amazing notebook with a 3D cover showing the eye of a realistic dragon 🐉',
+        'A glossy orange eye in the centre of the cover, as if the dragon is watching you 👁️',
+        'The whole cover is raised dragon scales and horns in hand-painted-look black, gold and orange',
+        'The spine is spiked like a dragon\'s back for a full fantasy look',
+        'For notes, journaling, poems or sketching, or as a decor piece on a shelf',
+        'A unique gift for fantasy fans, gamers and anyone who loves unusual things'
+      ]
+    }
+  },
+  {
     id: 'gt3rs-shelf',
     price: 49000,
     stock: null,
