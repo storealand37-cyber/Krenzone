@@ -217,6 +217,54 @@ window.KZ_PRODUCTS = [
     }
   },
   {
+    id: 'transform-spinner',
+    price: 35000,
+    stock: null,
+    category: 'antistress',
+    tiktok: 'https://vt.tiktok.com/ZSGFqvs1S/',
+    images: ['images/transform-spinner-v2.jpg', 'images/transform-spinner-black.jpg', 'images/transform-spinner-silver.jpg'],
+    cutout: 'images/cut/transform-spinner.png',
+    deliveryIncluded: true,
+    colors: [
+      { id: 'silver', img: 'images/transform-spinner-v2.jpg', hex: 'linear-gradient(135deg,#f4f5f7,#9aa0a8)', name: { ku: 'سلڤەر', ar: 'فضي', en: 'Silver' } },
+      { id: 'black', img: 'images/transform-spinner-black.jpg', hex: 'linear-gradient(135deg,#4a4a52,#0d0d10)', name: { ku: 'ڕەش', ar: 'أسود', en: 'Black' } }
+    ],
+    name: {
+      ku: 'سپینەری ئەنتی ستریسی ترانسفۆرمەر ⚙️',
+      ar: 'سبنر ضد التوتر ترانسفورمر ⚙️',
+      en: 'Transforming Anti-Stress Spinner ⚙️'
+    },
+    features: {
+      ku: [
+        'سپینەرێکی کانزایی جیاوازە بە دیزاینێکی میکانیکی وەک ڕۆبۆت، پارچەکانی دەکرێنەوە و دادەخرێنەوە',
+        'کاتێک بە خێرایی دەیسووڕێنیت، باڵەکانی بە شێوەی ئەستێرە دەکرێنەوە و دیمەنێکی سەرسوڕهێنەر دروست دەکەن ⚙️',
+        'بە نەرمی و بۆ ماوەیەکی درێژ دەسووڕێتەوە، هەستێکی زۆر خۆش و ئارامبەخشی هەیە',
+        'فشار، دڵەڕاوکێ و بێزاری کەم دەکاتەوە و یارمەتی تەرکیز دەدات',
+        'کانزای قورس و کوالیتی بەرز، بەهێزە و بۆ ماوەیەکی زۆر دەمێنێتەوە',
+        'قەبارەی بچووکە و لە ناو دەستدا جێی دەبێتەوە، لە گیرفانیشدا هەڵیدەگریت',
+        'دوو ڕەنگی هەیە: سلڤەر و ڕەش، هەردووکیان بەردەستن'
+      ],
+      ar: [
+        'سبنر معدن مميز بتصميم ميكانيكي مثل الروبوت، قطعه تنفتح وتنسد',
+        'من تدوره بسرعة، أجنحته تنفتح بشكل نجمة وتطلع منظر يجنن ⚙️',
+        'يدور بنعومة ولفترة طويلة، إحساسه كلش حلو ومريح',
+        'يقلل التوتر والقلق والملل ويساعد على التركيز',
+        'معدن ثقيل وبجودة عالية، قوي ويدوم هواية',
+        'حجمه صغير يجي بالإيد، وتشيله بالجيب',
+        'بيه لونين: فضي وأسود، الاثنين متوفرين'
+      ],
+      en: [
+        'A unique metal spinner with a robot-style mechanical design whose parts open and close',
+        'Spin it fast and the blades fan out into a star shape for an amazing effect ⚙️',
+        'Spins smoothly for a long time with a really satisfying, calming feel',
+        'Eases stress, anxiety and boredom and helps you focus',
+        'Heavy, high-quality metal that is strong and built to last',
+        'Fits in your palm and slips into a pocket',
+        'Two colours: silver and black, both in stock'
+      ]
+    }
+  },
+  {
     id: 'rainbow-cube',
     price: 15000,
     stock: null,

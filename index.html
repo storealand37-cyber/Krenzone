@@ -846,7 +846,7 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
   </div>
 </footer>
 
-<script src="products.js?v=27"></script>
+<script src="products.js?v=29"></script>
 <script>
 {
 const CONFIG = window.KZ_CONFIG || { whatsapp: '', instagram: '', tiktok: '' };
@@ -1092,7 +1092,7 @@ function openProduct(id) {
     b.innerHTML = '<i style="background:' + c.hex + '"></i>';
     const sp = document.createElement('span'); sp.textContent = L(c.name); b.appendChild(sp);
     if (off) { const sm = document.createElement('small'); sm.textContent = t('out'); b.appendChild(sm); }
-    b.addEventListener('click', () => { selC = c.id; showC(); });
+    b.addEventListener('click', () => { selC = c.id; showC(); if (c.img) { const tr = $('#pdMedia .mtrack'); if (tr) slideTo([...tr.children].findIndex((x) => { const im = x.querySelector('img'); return im && im.getAttribute('src') === c.img; })); } });
     cr.appendChild(b);
   });
   showC();
