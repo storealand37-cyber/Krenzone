@@ -64,7 +64,7 @@ window.KZ_PRODUCTS = [
         'درێژی ٧٢ سم (28.5 inch) و قووڵی ٢٠ سم (8 inch)، جێگای زۆری هەیە',
         'بەهێزە و تا ١٥ کیلۆگرام هەڵدەگرێت: کتێب، گوڵدان، مۆدێلی ئۆتۆمبێل، سپیکەر یان کاسکی ماتۆڕ',
         'ڕەنگی ڕەشی شیک لەگەڵ نووسینی GT3RS لە سەر لایەکەی، و دوو پایەی سپۆرتی بە دیزاینی کونکراو',
-        'بە ئاسانی بە دیوارەوە دەبەسترێت، بزماری لەگەڵدایە',
+        'بە ئاسانی بە دیوارەوە دەبەسترێت',
         'بۆ ژووری نووستن، ژووری یاری، ئۆفیس یان گەراج زۆر جوانە، بە تایبەتی لەگەڵ لایتی LED',
         'دیارییەکی نایابە بۆ حەزلێکەرانی ئۆتۆمبێل و پاسکیلی سپۆرت'
       ],
@@ -73,7 +73,7 @@ window.KZ_PRODUCTS = [
         'الطول ٧٢ سم (28.5 inch) والعمق ٢٠ سم (8 inch)، بيه مكان هواية',
         'قوي ويشيل لحد ١٥ كيلو: كتب، سنادين، موديلات سيارات، سبيكر أو خوذة',
         'لون أسود أنيق ويا كتابة GT3RS على الجنب، وقاعدتين سبورت بتصميم مفرّغ',
-        'ينربط على الحايط بسهولة، وياه البراغي',
+        'ينربط على الحايط بسهولة',
         'كلش حلو لغرفة النوم، غرفة الگيمنگ، المكتب أو الكراج، خصوصاً ويا إضاءة LED',
         'هدية مميزة لمحبي السيارات السبورت'
       ],
@@ -82,7 +82,7 @@ window.KZ_PRODUCTS = [
         '72 cm (28.5 in) long and 20 cm (8 in) deep, with plenty of space',
         'Strong enough to hold up to 15 kg: books, plants, model cars, a speaker or a helmet',
         'Sleek black finish with GT3RS on the side and two sporty cut-out brackets',
-        'Easy to mount on the wall, screws included',
+        'Easy to mount on the wall',
         'Looks amazing in a bedroom, gaming room, office or garage, especially with LED lights',
         'A great gift for car lovers'
       ]
