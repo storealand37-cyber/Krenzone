@@ -360,6 +360,55 @@ window.KZ_PRODUCTS = [
     }
   },
   {
+    id: 'gun-spinner',
+    price: 15000,
+    stock: null,
+    category: 'antistress',
+    images: ['images/gun-spinner-1.jpg', 'images/gun-spinner-2.jpg', 'images/gun-spinner-3.jpg'],
+    video: 'videos/gun-spinner.mp4',
+    poster: 'videos/gun-spinner.jpg',
+    deliveryIncluded: true,
+    swatchOnly: true,
+    colors: [
+      { id: 'orange', hex: 'linear-gradient(135deg,#ff9a3c,#f05a00)', name: { ku: 'پرتەقاڵی', ar: 'برتقالي', en: 'Orange' } },
+      { id: 'black', hex: 'linear-gradient(135deg,#4a4a52,#0d0d10)', name: { ku: 'ڕەش', ar: 'أسود', en: 'Black' } }
+    ],
+    name: {
+      ku: 'سپینەری ئەنتی ستریسی شێوە دەمانچە 🔫🌀',
+      ar: 'سبنر ضد التوتر بشكل مسدس 🔫🌀',
+      en: 'Pistol-Shaped Anti-Stress Spinner 🔫🌀'
+    },
+    features: {
+      ku: [
+        'یاری ئەنتی ستریسێکی جیاوازە بە شێوەی دەمانچەیەکی بچووک، بە یەک جووڵە دەبێتە ئەڵقەیەکی سپینەر 🌀',
+        'دەیکەیتەوە، دایدەخەیتەوە و دەیسووڕێنیت، دەستت هەرگیز بێزار نابێت',
+        'ئەڵقەکەی بە نەرمی و بە خێرایی لە سەر پەنجەت دەسووڕێتەوە، هەستێکی زۆر خۆشی هەیە',
+        'فشار و دڵەڕاوکێ کەم دەکاتەوە و یارمەتی تەرکیز دەدات لە کاتی خوێندن یان کار',
+        'دیزاینێکی سپۆرتی جوان بە هێڵی ڕەنگاوڕەنگ، قەبارەی بچووکە و لە گیرفاندا جێی دەبێتەوە',
+        'دوو ڕەنگی هەیە: پرتەقاڵی و ڕەش',
+        'یاری یە و هیچ گوللەیەک ناتەقێنێت، بۆ هەموو تەمەنێک گونجاوە'
+      ],
+      ar: [
+        'لعبة ضد التوتر مميزة بشكل مسدس صغير، بحركة وحدة تتحول لحلقة سبنر 🌀',
+        'تفتحها، تسدها وتدورها، إيدك ما تملّ أبداً',
+        'الحلقة تدور بنعومة وبسرعة على إصبعك، إحساسها كلش حلو',
+        'تقلل التوتر والقلق وتساعد على التركيز وقت الدراسة أو الشغل',
+        'تصميم سبورت حلو بخطوط ملونة، حجمها صغير وتنحط بالجيب',
+        'بيها لونين: برتقالي وأسود',
+        'لعبة وما تطلق أي شي، مناسبة لكل الأعمار'
+      ],
+      en: [
+        'A unique anti-stress toy shaped like a mini pistol that flips into a spinner ring in one move 🌀',
+        'Open it, close it and spin it, your hands will never get bored',
+        'The ring spins smoothly and fast on your finger with a really satisfying feel',
+        'Eases stress and anxiety and helps you focus while studying or working',
+        'Sporty design with colourful stripes, small enough for your pocket',
+        'Two colours: orange and black',
+        'It is a toy and fires nothing, suitable for all ages'
+      ]
+    }
+  },
+  {
     id: 'transform-spinner',
     price: 35000,
     stock: null,

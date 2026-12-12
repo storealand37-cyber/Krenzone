@@ -934,6 +934,11 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 .ttv-b.ready .ttv-ld{display:none}
 body.ttv-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.ttv,.ttv-f,.ttv-b iframe{transition:none}}
+.colb.sw{width:54px;height:54px;min-height:0;padding:0;justify-content:center;border-radius:50%}
+.colb.sw i{width:38px;height:38px}
+.colb .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#pdThumbs .tv{background-size:cover;background-position:center;color:#fff}
+#pdThumbs .tv svg{width:30px;height:30px;padding:8px;border-radius:50%;background:rgba(0,0,0,.55);box-shadow:0 0 0 2px rgba(255,255,255,.7)}
 </style>
 <footer class="band foot">
   <div class="wrap">
@@ -946,7 +951,7 @@ body.ttv-open{overflow:hidden}
   </div>
 </footer>
 
-<script src="products.js?v=36"></script>
+<script src="products.js?v=37"></script>
 <script>
 {
 const CONFIG = window.KZ_CONFIG || { whatsapp: '', instagram: '', tiktok: '' };
@@ -1181,7 +1186,7 @@ function buildMedia(p) {
     const sl = document.createElement('div'); sl.className = 'slide'; sl.dataset.i = String(i);
     const tb = document.createElement('button'); tb.type = 'button'; tb.setAttribute('aria-label', L(p.name) + ' ' + (i + 1));
     if (it.k === 'img') { sl.classList.add('si'); sl.style.setProperty('--bg', 'url("' + it.src + '")'); const im = document.createElement('img'); im.src = it.src; im.alt = L(p.name); sl.appendChild(im); const ti = document.createElement('img'); ti.src = it.src; ti.alt = ''; tb.appendChild(ti); }
-    else if (it.k === 'video') { const v = document.createElement('video'); v.src = p.video; v.controls = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'metadata'; if (p.poster) v.poster = p.poster; sl.appendChild(v); tb.className = 'tv'; tb.textContent = '▶ ' + t('video'); }
+    else if (it.k === 'video') { const v = document.createElement('video'); v.src = p.video; v.controls = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'metadata'; if (p.poster) v.poster = p.poster; sl.appendChild(v); tb.className = 'tv'; tb.setAttribute('aria-label', t('video')); if (p.poster) tb.style.backgroundImage = 'url("' + p.poster + '")'; tb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>'; }
     else if (it.k === 'tt') { ttSlide(sl, p); tb.className = 'tk'; tb.innerHTML = TTICON; }
     else { sl.innerHTML = COIL; }
     tb.addEventListener('click', () => slideTo(i)); th.appendChild(tb);
@@ -1233,7 +1238,7 @@ function openProduct(id) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'colb'; b.dataset.c = c.id; b.setAttribute('role', 'radio');
     const off = c.available === false; b.disabled = off; if (off) b.classList.add('off');
     b.innerHTML = c.icon ? '<img class="av" alt="" src="' + c.icon + '">' : c.hex ? '<i style="background:' + c.hex + '"></i>' : '<svg class="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>';
-    const sp = document.createElement('span'); sp.textContent = L(c.name); b.appendChild(sp);
+    const sp = document.createElement('span'); sp.textContent = L(c.name); if (p.swatchOnly) { sp.className = 'sr'; b.classList.add('sw'); b.setAttribute('aria-label', L(c.name)); b.title = L(c.name); } b.appendChild(sp);
     if (off) { const sm = document.createElement('small'); sm.textContent = t('out'); b.appendChild(sm); }
     b.addEventListener('click', () => { selC = c.id; showC(); if (c.img) { const tr = $('#pdMedia .mtrack'); if (tr) slideTo([...tr.children].findIndex((x) => { const im = x.querySelector('img'); return im && im.getAttribute('src') === c.img; })); } });
     cr.appendChild(b);
@@ -1436,7 +1441,8 @@ function cardEl(p) {
 let bnTimer = null;
 function renderBanners() {
   const tr = $('#bnt'), dots = $('#bnd'); tr.textContent = ''; dots.textContent = '';
-  const slides = [{ brand: true }].concat(PRODUCTS.filter(inStock).slice().sort((a, b) => b.price - a.price));
+  const ival = (p) => (p.currency === 'USD' ? p.price * 1500 : p.price);
+  const slides = [{ brand: true }].concat(PRODUCTS.filter((p) => inStock(p) && p.cutout).slice().sort((a, b) => ival(b) - ival(a)));
   const bgs = ['linear-gradient(120deg,#2b0055,#8b00f5 60%,#c56bff)', 'linear-gradient(120deg,#12002b,#5a00c8 55%,#ff3d81)', 'linear-gradient(120deg,#001a2b,#0e7490 55%,#22d3ee)', 'linear-gradient(120deg,#2b0018,#be185d 55%,#ff8ad8)'];
   slides.forEach((sd, i) => {
     const a = document.createElement('a'); a.className = 'bs';
