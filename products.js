@@ -411,7 +411,7 @@ window.KZ_PRODUCTS = [
   {
     id: 'transform-spinner',
     price: 35000,
-    stock: null,
+    stock: 0,
     category: 'antistress',
     tiktok: 'https://vt.tiktok.com/ZSGFqvs1S/',
     images: ['images/transform-spinner-v2.jpg', 'images/transform-spinner-black.jpg', 'images/transform-spinner-silver.jpg'],
@@ -434,7 +434,7 @@ window.KZ_PRODUCTS = [
         'فشار، دڵەڕاوکێ و بێزاری کەم دەکاتەوە و یارمەتی تەرکیز دەدات',
         'کانزای قورس و کوالیتی بەرز، بەهێزە و بۆ ماوەیەکی زۆر دەمێنێتەوە',
         'قەبارەی بچووکە و لە ناو دەستدا جێی دەبێتەوە، لە گیرفانیشدا هەڵیدەگریت',
-        'دوو ڕەنگی هەیە: سلڤەر و ڕەش، هەردووکیان بەردەستن'
+        'دوو ڕەنگی هەیە: سلڤەر و ڕەش'
       ],
       ar: [
         'سبنر معدن مميز بتصميم ميكانيكي مثل الروبوت، قطعه تنفتح وتنسد',
@@ -443,7 +443,7 @@ window.KZ_PRODUCTS = [
         'يقلل التوتر والقلق والملل ويساعد على التركيز',
         'معدن ثقيل وبجودة عالية، قوي ويدوم هواية',
         'حجمه صغير يجي بالإيد، وتشيله بالجيب',
-        'بيه لونين: فضي وأسود، الاثنين متوفرين'
+        'بيه لونين: فضي وأسود'
       ],
       en: [
         'A unique metal spinner with a robot-style mechanical design whose parts open and close',
@@ -452,7 +452,7 @@ window.KZ_PRODUCTS = [
         'Eases stress, anxiety and boredom and helps you focus',
         'Heavy, high-quality metal that is strong and built to last',
         'Fits in your palm and slips into a pocket',
-        'Two colours: silver and black, both in stock'
+        'Two colours: silver and black'
       ]
     }
   },
