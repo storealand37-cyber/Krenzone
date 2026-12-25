@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Kren Zone — بەڕێوەبردن</title>
+<meta name="theme-color" content="#12041f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0313;--panel:#170826;--line:#3a1c5c;--ink:#fff;--soft:#cbb8e6;--p:#8b00f5;--ok:#7ff0a6;--bad:#ff9db8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Vazirmatn,Tahoma,sans-serif;padding-bottom:110px}
+main,.top>div{max-width:680px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.top>div{display:flex;align-items:center;gap:12px;min-height:60px}
+.top h1{font-size:18px;margin:0;flex:1}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;padding:0 16px;font-weight:600}
+button.main{background:var(--p);border-color:var(--p);font-weight:800;min-height:52px;width:100%}
+button.bad{color:var(--bad)}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input,select,textarea{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0f051a;padding:10px 14px}
+textarea{min-height:130px;resize:vertical}
+label.f{display:block;margin:18px 0 0;font-weight:800}
+label.f>span{display:block;margin-bottom:6px}
+.hint{color:var(--soft);font-size:14px;margin:6px 0 0;font-weight:400}
+section.card{margin-top:20px}
+h2{font-size:20px;margin:24px 0 8px}
+ol{padding-inline-start:22px}ol li{margin:10px 0}
+a{color:#d9b3ff}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.list{list-style:none;margin:14px 0 0;padding:0}
+.list li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.list img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--panel);flex:none}
+.open{flex:1;border:0;padding:0;text-align:start;display:block;min-height:60px}
+.open b{display:block;font-size:15px;line-height:1.45;font-weight:800}
+.open small{color:var(--soft);font-size:14px;font-weight:400}
+.st{flex:none;padding:0 12px;font-size:14px;color:var(--ok)}
+.st.out{color:var(--bad)}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.ph{position:relative}
+.ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;background:var(--panel)}
+.ph .row{gap:6px;margin-top:6px}.ph button{padding:0 4px;font-size:13px}
+.ph em{position:absolute;top:6px;inset-inline-start:6px;background:var(--p);border-radius:8px;padding:0 8px;font:600 12px/22px Vazirmatn,sans-serif}
+.col{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.col i,.pick i{width:24px;height:24px;border-radius:50%;border:1px solid #fff6;flex:none}
+.col span{flex:1}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pick button{display:flex;align-items:center;gap:8px;padding:0 12px;font-size:14px}
+details{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:0 14px}
+summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:800}
+details[open]{padding-bottom:16px}
+.save{position:fixed;inset:auto 0 0;background:var(--panel);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:6}
+.save>div{max-width:648px;margin:0 auto}
+#msg{position:fixed;inset:auto 16px 96px;z-index:20;max-width:648px;margin:0 auto;background:#2a1048;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+#msg.ok{background:#12331f;border-color:#2c7a4b}#msg.bad{background:#3a0a1c;border-color:#8a2b4a;color:#fff}
+dialog{max-width:420px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:#000a}
+</style>
+</head>
+<body>
+<header class="top"><div><button id="back" hidden>گەڕانەوە</button><h1 id="ttl">بەڕێوەبردنی Kren Zone</h1><button id="exit" hidden>دەرچوون</button></div></header>
+<main>
+  <section id="vLogin" hidden>
+    <h2>یەک جار کلیلەکەت دابنێ</h2>
+    <ol>
+      <li>لە GitHub بچۆ ژوورەوە بە هەژماری <b dir="ltr">storealand37-cyber</b>.</li>
+      <li><a id="mk" target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=Kren+Zone+admin&amp;description=krenzone.com+admin+page&amp;target_name=storealand37-cyber&amp;expires_in=365&amp;contents=write">پەڕەی دروستکردنی کلیل بکەرەوە</a>.</li>
+      <li>لە <b dir="ltr">Repository access</b> هەڵبژێرە <b dir="ltr">Only select repositories</b>، پاشان <b dir="ltr">Krenzone</b>.</li>
+      <li>لە <b dir="ltr">Permissions</b> دڵنیابە <b dir="ltr">Contents</b> لەسەر <b dir="ltr">Read and write</b> ـە.</li>
+      <li><b dir="ltr">Generate token</b> دابگرە، کلیلەکە کۆپی بکە و لێرە دایبنێ.</li>
+    </ol>
+    <label class="f"><span>کلیل</span><input id="tok" type="password" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"></label>
+    <p class="hint">کلیلەکە تەنها لەم مۆبایلەدا دەمێنێتەوە. بۆ کەسی مەنێرە.</p>
+    <p><button class="main" id="login">چوونە ژوورەوە</button></p>
+  </section>
+  <section id="vList" hidden>
+    <p><button class="main" id="new">زیادکردنی کاڵای نوێ</button></p>
+    <input id="q" type="search" placeholder="گەڕان بەدوای کاڵادا" aria-label="گەڕان">
+    <p class="hint">کلیک لە کاڵاکە بکە بۆ دەستکاری. دوگمەی لاوەش بۆ گۆڕینی بەردەست و نەماوە.</p>
+    <ul class="list" id="list"></ul>
+  </section>
+  <section id="vEdit" hidden>
+    <label class="f"><span>وێنەکان</span><input id="file" type="file" accept="image/*" multiple></label>
+    <p class="hint">یەکەم وێنە لەسەر کارتی کاڵاکە دەردەکەوێت. وێنەی چوارگۆشە جوانترە.</p>
+    <div class="photos" id="photos"></div>
+    <label class="f"><span>ناوی کاڵا</span><input id="nku"></label>
+    <div class="row">
+      <label class="f"><span>نرخ</span><input id="price" inputmode="decimal" dir="ltr"></label>
+      <label class="f"><span>دراو</span><select id="cur"><option value="">دینار</option><option value="USD">دۆلار</option></select></label>
+    </div>
+    <label class="f"><span>بەش</span><select id="cat"></select></label>
+    <label class="f"><span>دۆخ</span><select id="stk"><option value="in">بەردەستە</option><option value="few">ژمارەیەکی کەم ماوە</option><option value="out">نەماوە</option><option value="pre">بەڕێوەیە، حیجز دەکرێت</option></select></label>
+    <label class="f" id="fewW" hidden><span>چەند دانە ماوە؟ (١ تا ٥)</span><input id="few" inputmode="numeric" dir="ltr"></label>
+    <label class="f"><span>تایبەتمەندییەکان</span><textarea id="fku"></textarea></label>
+    <p class="hint">هەر تایبەتمەندییەک لە دێڕێکی جیا بنووسە.</p>
+    <h2>ڕەنگەکان</h2>
+    <p class="hint">ئەگەر کاڵاکە یەک ڕەنگی هەیە، بە بەتاڵی بەجێی بهێڵە.</p>
+    <div id="cols"></div><div class="pick" id="pick"></div>
+    <details><summary>عەرەبی، ئینگلیزی و تیکتۆک</summary>
+      <p class="hint">ئەگەر بەتاڵ بێت، لەو زمانەدا دەقە کوردییەکە پیشان دەدرێت.</p>
+      <label class="f"><span>ناو بە عەرەبی</span><input id="nar"></label>
+      <label class="f"><span>تایبەتمەندی بە عەرەبی</span><textarea id="far"></textarea></label>
+      <label class="f"><span>ناو بە ئینگلیزی</span><input id="nen" dir="ltr"></label>
+      <label class="f"><span>تایبەتمەندی بە ئینگلیزی</span><textarea id="fen" dir="ltr"></textarea></label>
+      <label class="f"><span>لینکی ڤیدیۆی تیکتۆک</span><input id="tt" dir="ltr" inputmode="url" placeholder="https://vt.tiktok.com/…"></label>
+    </details>
+    <p id="delW"><button class="bad" id="del">سڕینەوەی ئەم کاڵایە</button></p>
+    <div class="save"><div><button class="main" id="save">پاشەکەوتکردن</button></div></div>
+  </section>
+</main>
+<div id="msg" role="status" aria-live="polite" hidden></div>
+<dialog id="dlg"><p id="dlgT"></p><div class="row"><button id="dlgN">نەخێر</button><button class="bad" id="dlgY">بەڵێ</button></div></dialog>
+<script>
+'use strict';
+const REPO = '/repos/storealand37-cyber/Krenzone', BRANCH = 'main', KEY = 'kz-admin-token';
+const $ = (s) => document.getElementById(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const PRESET = [
+  ['black', 'linear-gradient(135deg,#4a4a52,#0d0d10)', 'ڕەش', 'أسود', 'Black'], ['white', '#ffffff', 'سپی', 'أبيض', 'White'],
+  ['silver', 'linear-gradient(135deg,#f4f5f7,#9aa0a8)', 'سلڤەر', 'فضي', 'Silver'], ['gold', 'linear-gradient(135deg,#ffe08a,#b8860b)', 'گۆڵد', 'ذهبي', 'Gold'],
+  ['gray', '#80858e', 'ڕەساسی', 'رصاصي', 'Gray'], ['red', '#e02020', 'سوور', 'أحمر', 'Red'], ['blue', '#2468e8', 'شین', 'أزرق', 'Blue'],
+  ['green', '#1fa54a', 'سەوز', 'أخضر', 'Green'], ['yellow', '#ffd21f', 'زەرد', 'أصفر', 'Yellow'], ['orange', 'linear-gradient(135deg,#ff9a3c,#f05a00)', 'پرتەقاڵی', 'برتقالي', 'Orange'],
+  ['pink', '#ff7ab8', 'پەمەیی', 'وردي', 'Pink'], ['purple', '#8b3df5', 'مۆر', 'بنفسجي', 'Purple']
+];
+let token = '', P = [], C = [], cur = null, photos = [], colors = [], busy = false, dirty = false, msgT;
+const fresh = {}; // images uploaded in this visit, shown before the site has rebuilt
+
+function say(t, kind) { clearTimeout(msgT); const m = $('msg'); m.textContent = t; m.className = kind || ''; m.hidden = !t; if (kind) msgT = setTimeout(() => { m.hidden = true; }, kind === 'ok' ? 7000 : 12000); }
+class E extends Error {}
+async function api(path, opt = {}, raw) {
+  let r;
+  try {
+    r = await fetch('https://api.github.com' + REPO + path, { method: opt.method || 'GET', cache: 'no-store', body: opt.body ? JSON.stringify(opt.body) : undefined,
+      headers: { Authorization: 'Bearer ' + token, Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json' } });
+  } catch (e) { throw new E('ئینتەرنێت نییە یان GitHub وەڵام ناداتەوە. دووبارە هەوڵ بدەرەوە.'); }
+  if (!r.ok) {
+    const x = new E(r.status === 401 ? 'کلیلەکە هەڵەیە یان کاتی بەسەرچووە. کلیلێکی نوێ دروست بکە.' : r.status === 403 || r.status === 404 ? 'کلیلەکە مۆڵەتی تەواوی نییە. دڵنیابە Krenzone هەڵبژێردراوە و Contents لەسەر Read and write ـە.' : 'GitHub هەڵەیەکی دایەوە (' + r.status + '). دووبارە هەوڵ بدەرەوە.');
+    x.status = r.status; throw x;
+  }
+  return raw ? r.text() : r.json();
+}
+function parse(src) { const w = {}; new Function('window', src)(w); if (!Array.isArray(w.KZ_PRODUCTS)) throw new E('فایلی کاڵاکان نەخوێنرایەوە.'); return w; }
+function ser(v, ind = '') {
+  if (v === null || typeof v !== 'object') return JSON.stringify(v);
+  const n = ind + '  ';
+  if (Array.isArray(v)) return v.length ? '[\n' + v.map((x) => n + ser(x, n)).join(',\n') + '\n' + ind + ']' : '[]';
+  const k = Object.keys(v).filter((x) => v[x] !== undefined);
+  return k.length ? '{\n' + k.map((x) => n + (/^[A-Za-z_]\w*$/.test(x) ? x : JSON.stringify(x)) + ': ' + ser(v[x], n)).join(',\n') + '\n' + ind + '}' : '{}';
+}
+function rewrite(src, list) {
+  const i = src.indexOf('window.KZ_PRODUCTS = ['); if (i < 0) throw new E('فایلی کاڵاکان نەخوێنرایەوە.');
+  const out = src.slice(0, i) + 'window.KZ_PRODUCTS = ' + ser(list) + ';\n', a = parse(src), b = parse(out);
+  if (JSON.stringify(b.KZ_PRODUCTS) !== JSON.stringify(list) || JSON.stringify([a.KZ_CONFIG, a.KZ_CATEGORIES]) !== JSON.stringify([b.KZ_CONFIG, b.KZ_CATEGORIES])) throw new E('پاشەکەوت نەکرا، چونکە پشکنینی فایلەکە سەرکەوتوو نەبوو.');
+  return out;
+}
+// Always applies the change to the newest copy, so nothing saved elsewhere is overwritten.
+async function commit(message, change, files = []) {
+  const blobs = [];
+  for (const f of files) blobs.push({ path: f.path, mode: '100644', type: 'blob', sha: (await api('/git/blobs', { method: 'POST', body: { content: f.b64, encoding: 'base64' } })).sha });
+  for (let turn = 0; ; turn++) {
+    const head = (await api('/git/ref/heads/' + BRANCH)).object.sha;
+    const [src, page, c] = await Promise.all([api('/contents/products.js?ref=' + head, {}, true), api('/contents/index.html?ref=' + head, {}, true), api('/git/commits/' + head)]);
+    const w = parse(src), list = w.KZ_PRODUCTS; change(list);
+    const page2 = page.replace(/products\.js\?v=(\d+)/, (_, n) => 'products.js?v=' + (+n + 1));
+    const tree = [{ path: 'products.js', mode: '100644', type: 'blob', content: rewrite(src, list) }].concat(blobs);
+    if (page2 !== page) tree.push({ path: 'index.html', mode: '100644', type: 'blob', content: page2 });
+    const t = await api('/git/trees', { method: 'POST', body: { base_tree: c.tree.sha, tree } });
+    const n = await api('/git/commits', { method: 'POST', body: { message, tree: t.sha, parents: [head] } });
+    try { await api('/git/refs/heads/' + BRANCH, { method: 'PATCH', body: { sha: n.sha, force: false } }); P = list; C = w.KZ_CATEGORIES || []; return; }
+    catch (e) { if (turn > 1 || (e.status !== 422 && e.status !== 409)) throw e; }
+  }
+}
+async function run(text, fn) {
+  if (busy) return; busy = true; say(text);
+  document.querySelectorAll('button').forEach((b) => { if (!b.disabled) { b.disabled = true; b.dataset.b = '1'; } });
+  try { await fn(); } catch (e) { console.error(e); say(e instanceof E ? e.message : 'هەڵەیەک ڕوویدا و گۆڕانکارییەکە پاشەکەوت نەکرا.', 'bad'); }
+  busy = false; document.querySelectorAll('button[data-b]').forEach((b) => { b.disabled = false; delete b.dataset.b; });
+}
+function ask(text) { return new Promise((ok) => { const d = $('dlg'); $('dlgT').textContent = text; let v = false; $('dlgY').onclick = () => { v = true; d.close(); }; $('dlgN').onclick = () => d.close(); d.onclose = () => ok(v); d.showModal(); }); }
+function view(v) { ['vLogin', 'vList', 'vEdit'].forEach((x) => { $(x).hidden = x !== v; }); $('back').hidden = v !== 'vEdit'; $('exit').hidden = v !== 'vList'; $('ttl').textContent = v === 'vEdit' ? (cur ? 'دەستکاریکردنی کاڵا' : 'کاڵای نوێ') : 'بەڕێوەبردنی Kren Zone'; scrollTo(0, 0); }
+
+const src = (p) => fresh[p] || (/^images\//.test(p) ? '../' + p : '');
+const isOut = (p) => p.stock != null && p.stock <= 0;
+const money = (p) => p.currency === 'USD' ? '$' + p.price : Number(p.price).toLocaleString('en-US') + ' دینار';
+const LIVE = 'دوای یەک دوو خولەک لە krenzone.com دەردەکەوێت.';
+function drawList() {
+  const q = $('q').value.trim().toLowerCase(), ul = $('list'); ul.textContent = '';
+  const hit = P.filter((p) => !q || (p.id + ' ' + Object.values(p.name).join(' ')).toLowerCase().includes(q));
+  if (!hit.length) ul.append(el('li', '', 'هیچ کاڵایەک نەدۆزرایەوە.'));
+  hit.forEach((p) => {
+    const li = el('li'), im = el('img'); im.alt = ''; im.loading = 'lazy'; im.src = src((p.images || [])[0] || '');
+    const o = el('button', 'open'); o.append(el('b', '', p.name.ku), el('small', '', money(p))); o.onclick = () => edit(p);
+    const s = el('button', 'st' + (isOut(p) ? ' out' : ''), isOut(p) ? 'نەماوە' : p.preorder ? 'حیجز' : 'بەردەستە');
+    s.setAttribute('aria-label', p.name.ku + ': ' + s.textContent);
+    s.onclick = async () => {
+      const out = !isOut(p);
+      if (!await ask(out ? '«' + p.name.ku + '» بکرێت بە نەماوە؟' : '«' + p.name.ku + '» بکرێت بە بەردەست؟')) return;
+      run('پاشەکەوت دەکرێت…', async () => {
+        await commit((out ? 'Sold out: ' : 'Back in stock: ') + p.id, (l) => { const x = l.find((y) => y.id === p.id); if (!x) throw new E('ئەم کاڵایە سڕاوەتەوە. پەڕەکە نوێ بکەرەوە.'); x.stock = out ? 0 : null; });
+        drawList(); say('پاشەکەوت کرا. ' + LIVE, 'ok');
+      });
+    };
+    li.append(im, o, s); ul.append(li);
+  });
+}
+function drawPhotos() {
+  const b = $('photos'); b.textContent = '';
+  photos.forEach((p, i) => {
+    const d = el('div', 'ph'), im = el('img'), r = el('div', 'row'); im.alt = 'وێنەی ' + (i + 1); im.src = p.url || src(p.path); d.append(im);
+    if (!i) d.append(el('em', '', 'یەکەم')); else { const f = el('button', '', 'یەکەم'); f.onclick = () => { photos.unshift(photos.splice(i, 1)[0]); dirty = true; drawPhotos(); }; r.append(f); }
+    const x = el('button', 'bad', 'لابردن'); x.onclick = () => { photos.splice(i, 1); dirty = true; drawPhotos(); }; r.append(x); d.append(r); b.append(d);
+  });
+}
+function drawCols() {
+  const b = $('cols'), k = $('pick'); b.textContent = k.textContent = '';
+  colors.forEach((c, i) => {
+    const d = el('div', 'col'); if (c.hex) { const s = el('i'); s.style.background = c.hex; d.append(s); }
+    const off = c.available === false, t = el('button', 'st' + (off ? ' out' : ''), off ? 'نەماوە' : 'بەردەستە'), x = el('button', 'bad', 'لابردن');
+    t.onclick = () => { if (off) delete c.available; else c.available = false; dirty = true; drawCols(); };
+    x.onclick = () => { colors.splice(i, 1); dirty = true; drawCols(); };
+    d.append(el('span', '', c.name.ku), t, x); b.append(d);
+  });
+  PRESET.filter((c) => !colors.some((x) => x.id === c[0])).forEach((c) => {
+    const x = el('button'), s = el('i'); s.style.background = c[1]; x.append(s, c[2]);
+    x.onclick = () => { colors.push({ id: c[0], hex: c[1], name: { ku: c[2], ar: c[3], en: c[4] } }); dirty = true; drawCols(); }; k.append(x);
+  });
+}
+const lines = (id) => $(id).value.split('\n').map((x) => x.trim()).filter(Boolean);
+function edit(p) {
+  cur = p; const n = p ? p.name : {}, f = (p && p.features) || {};
+  $('nku').value = n.ku || ''; $('nar').value = n.ar || ''; $('nen').value = n.en || '';
+  $('fku').value = (f.ku || []).join('\n'); $('far').value = (f.ar || []).join('\n'); $('fen').value = (f.en || []).join('\n');
+  $('price').value = p ? p.price : ''; $('cur').value = (p && p.currency) || ''; $('tt').value = (p && p.tiktok) || '';
+  const cat = $('cat'); cat.textContent = ''; if (!p) cat.append(new Option('بەشێک هەڵبژێرە', '')); C.forEach((c) => cat.append(new Option(c.name.ku, c.id))); cat.value = p ? p.category : '';
+  const few = p && p.stock > 0 && p.stock <= 5; $('stk').value = !p ? 'in' : isOut(p) ? 'out' : p.preorder ? 'pre' : few ? 'few' : 'in'; $('few').value = few ? p.stock : ''; $('fewW').hidden = $('stk').value !== 'few';
+  photos = ((p && p.images) || []).map((path) => ({ path })); colors = JSON.parse(JSON.stringify((p && p.colors) || []));
+  $('file').value = ''; $('delW').hidden = !p; drawPhotos(); drawCols(); view('vEdit'); dirty = false;
+}
+async function shrink(file) {
+  const url = URL.createObjectURL(file), im = new Image(); im.src = url;
+  try { await im.decode(); } catch (e) { throw new E('وێنەی «' + file.name + '» نەکرایەوە. وێنەیەکی JPG یان PNG هەڵبژێرە.'); } finally { setTimeout(() => URL.revokeObjectURL(url), 0); }
+  const k = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.86);
+}
+function num(v, dec) {
+  v = v.replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 1776).replace(/٫/g, '.');
+  return Number(v.replace(dec ? /[^\d.]/g : /\D/g, '') || NaN);
+}
+function tri(ku, ar, en) { const o = { ku }; if (ar.length) o.ar = ar; if (en.length) o.en = en; return o; }
+
+$('file').onchange = () => { const fs = [...$('file').files]; $('file').value = ''; if (fs.length) run('وێنەکان ئامادە دەکرێن…', async () => { for (const f of fs) { photos.push({ url: await shrink(f) }); dirty = true; drawPhotos(); } say(''); }); };
+$('stk').onchange = () => { $('fewW').hidden = $('stk').value !== 'few'; };
+$('vEdit').addEventListener('input', () => { dirty = true; });
+$('q').oninput = drawList;
+$('new').onclick = () => edit(null);
+$('back').onclick = async () => { if (dirty && !await ask('گۆڕانکارییەکان پاشەکەوت نەکراون. بگەڕێیتەوە؟')) return; dirty = false; drawList(); view('vList'); };
+addEventListener('beforeunload', (e) => { if (dirty || busy) e.preventDefault(); });
+$('exit').onclick = async () => { if (!await ask('دەربچیت؟ کلیلەکە لەم مۆبایلەدا دەسڕێتەوە.')) return; try { localStorage.removeItem(KEY); } catch (e) {} token = ''; P = []; $('tok').value = ''; view('vLogin'); };
+$('del').onclick = async () => {
+  const p = cur; if (!await ask('«' + p.name.ku + '» بە تەواوی لە وێبسایتەکە بسڕدرێتەوە؟')) return;
+  run('دەسڕدرێتەوە…', async () => { await commit('Remove product: ' + p.id, (l) => { const i = l.findIndex((y) => y.id === p.id); if (i >= 0) l.splice(i, 1); }); dirty = false; drawList(); view('vList'); say('کاڵاکە سڕایەوە. ' + LIVE, 'ok'); });
+};
+$('save').onclick = () => {
+  const ku = $('nku').value.trim(), usd = $('cur').value === 'USD', price = num($('price').value, usd), st = $('stk').value, few = num($('few').value), tt = $('tt').value.trim(), c0 = cur;
+  const err = !photos.length ? 'لانیکەم یەک وێنە زیاد بکە.' : !ku ? 'ناوی کاڵاکە بنووسە.' : !(price > 0) ? 'نرخەکە بە ژمارە بنووسە.' : !$('cat').value ? 'بەشێک هەڵبژێرە.' : st === 'few' && !(few >= 1 && few <= 5) ? 'ژمارەی ماوە دەبێت لە ١ تا ٥ بێت.'
+    : tt && !/^https:\/\/(www\.|vt\.|vm\.)?tiktok\.com\//.test(tt) ? 'لینکی تیکتۆکەکە دروست نییە.' : colors.length && st !== 'out' && colors.every((c) => c.available === false) ? 'هیچ ڕەنگێک بەردەست نییە. دۆخی کاڵاکە بکە بە «نەماوە».' : '';
+  if (err) { say(err, 'bad'); return; }
+  run('پاشەکەوت دەکرێت…', async () => {
+    const id = c0 ? c0.id : 'item-' + Date.now().toString(36), stamp = Date.now().toString(36), files = [];
+    const images = photos.map((p, i) => { if (p.path) return p.path; const path = 'images/' + id + '-' + stamp + '-' + (i + 1) + '.jpg'; files.push({ path, b64: p.url.split(',')[1], url: p.url }); return path; });
+    const removed = ((c0 && c0.images) || []).filter((x) => !images.includes(x));
+    const st0 = c0 && (isOut(c0) ? 'out' : c0.preorder ? 'pre' : c0.stock > 0 && c0.stock <= 5 ? 'few' : 'in');
+    await commit((c0 ? 'Update product: ' : 'Add product: ') + id, (l) => {
+      let x = l.find((y) => y.id === id); if (c0 && !x) throw new E('ئەم کاڵایە سڕاوەتەوە. پەڕەکە نوێ بکەرەوە.');
+      if (!x) { x = { id, deliveryIncluded: true }; l.unshift(x); }
+      x.price = price; if (usd) x.currency = 'USD'; else delete x.currency;
+      if (st !== st0 || st === 'few') { x.stock = st === 'out' ? 0 : st === 'few' ? few : null; if (st === 'pre') x.preorder = true; else if (st !== 'out') delete x.preorder; }
+      x.category = $('cat').value; x.images = images; if (tt) x.tiktok = tt; else delete x.tiktok;
+      const cs = JSON.parse(JSON.stringify(colors)); cs.forEach((c) => { if (removed.includes(c.img)) delete c.img; }); if (cs.length) x.colors = cs; else { delete x.colors; delete x.optLabel; delete x.swatchOnly; }
+      x.name = tri(ku, $('nar').value.trim(), $('nen').value.trim()); x.features = tri(lines('fku'), lines('far'), lines('fen'));
+    }, files);
+    files.forEach((f) => { fresh[f.path] = f.url; });
+    dirty = false; $('q').value = ''; drawList(); view('vList'); say('پاشەکەوت کرا. ' + LIVE, 'ok');
+  });
+};
+async function enter(first) {
+  if (first) await api('/git/blobs', { method: 'POST', body: { content: 'ok', encoding: 'utf-8' } }); // proves the key can write; leaves the site unchanged
+  const w = parse(await api('/contents/products.js?ref=' + BRANCH, {}, true)); P = w.KZ_PRODUCTS; C = w.KZ_CATEGORIES || []; drawList(); view('vList'); say('');
+}
+$('login').onclick = () => { token = $('tok').value.trim(); if (!/^[\w-]{20,}$/.test(token)) { say('کلیلەکە بە تەواوی کۆپی بکە و لێرە دایبنێ.', 'bad'); return; } run('کلیلەکە دەپشکنرێت…', async () => { await enter(true); $('tok').value = ''; try { localStorage.setItem(KEY, token); } catch (e) {} }); };
+try { token = localStorage.getItem(KEY) || ''; } catch (e) {}
+view('vLogin'); if (token) run('کاڵاکان دەهێنرێن…', () => enter(false));
+</script>
+</body>
+</html>
