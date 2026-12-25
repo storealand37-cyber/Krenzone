@@ -978,7 +978,7 @@ body.ttv-open{overflow:hidden}
   </div>
 </footer>
 
-<script src="products.js?v=40"></script>
+<script src="products.js?v=41"></script>
 <script>
 {
 const CONFIG = window.KZ_CONFIG || { whatsapp: '', instagram: '', tiktok: '' };
@@ -1023,12 +1023,12 @@ function cartItems() { return Object.keys(cart).map((k) => { const p = byId(k); 
 // New Year offer (KZ_CONFIG.offer): percent off once the cart reaches minUSD; dinar items count at iqdPerUSD.
 const OFFER = CONFIG.offer && CONFIG.offer.on ? CONFIG.offer : null;
 const OT = {
-  ku: { h: 'ساڵی نوێت پیرۆز بێت', p: 'بە بڕی {m} یان زیاتر داوا بکە و {n} داشکاندن وەربگرە', s: '{m} نزیکەی {q}ە. داشکاندنەکە خۆی لە سەبەتەدا هەژمار دەکرێت.', go: 'دەست بکە بە داواکردن', left: 'تەنها {q} ماوە بۆ داشکاندنی {n} ساڵی نوێ', ok: 'پیرۆزە! {n} داشکاندنی ساڵی نوێت وەرگرت', was: 'پێش داشکاندن', tk: 'ساڵی نوێ: لە {m} بەرەو سەر {n} داشکاندن' },
-  ar: { h: 'سنة جديدة سعيدة', p: 'اطلب بقيمة {m} أو أكثر واحصل على خصم {n}', s: '{m} تقريباً {q}. الخصم ينحسب تلقائياً بالسلة.', go: 'ابدأ الطلب', left: 'باقي بس {q} وتحصل خصم السنة الجديدة {n}', ok: 'مبروك! حصلت على خصم السنة الجديدة {n}', was: 'قبل الخصم', tk: 'السنة الجديدة: خصم {n} للطلبات من {m} وفوق' },
-  en: { h: 'Happy New Year', p: 'Order {m} or more and get {n} off', s: '{m} is about {q}. The discount is applied in your cart automatically.', go: 'Start your order', left: 'Only {q} more to get {n} off for New Year', ok: 'You got {n} off for New Year', was: 'Before discount', tk: 'New Year: {n} off orders of {m} or more' }
+  ku: { h: 'ساڵی نوێت پیرۆز بێت', p: 'بە بڕی {m} یان زیاتر داوا بکە و {n} داشکاندن وەربگرە', s: 'داشکاندنەکە خۆی لە سەبەتەدا هەژمار دەکرێت.', go: 'دەست بکە بە داواکردن', left: 'تەنها {q} ماوە بۆ داشکاندنی {n} ساڵی نوێ', ok: 'پیرۆزە! {n} داشکاندنی ساڵی نوێت وەرگرت', was: 'پێش داشکاندن', tk: 'ساڵی نوێ: لە {m} بەرەو سەر {n} داشکاندن' },
+  ar: { h: 'سنة جديدة سعيدة', p: 'اطلب بقيمة {m} أو أكثر واحصل على خصم {n}', s: 'الخصم ينحسب تلقائياً بالسلة.', go: 'ابدأ الطلب', left: 'باقي بس {q} وتحصل خصم السنة الجديدة {n}', ok: 'مبروك! حصلت على خصم السنة الجديدة {n}', was: 'قبل الخصم', tk: 'السنة الجديدة: خصم {n} للطلبات من {m} وفوق' },
+  en: { h: 'Happy New Year', p: 'Order {m} or more and get {n} off', s: 'The discount is applied in your cart automatically.', go: 'Start your order', left: 'Only {q} more to get {n} off for New Year', ok: 'You got {n} off for New Year', was: 'Before discount', tk: 'New Year: {n} off orders of {m} or more' }
 };
 const pctStr = () => (lang === 'ku' ? digits(OFFER.percent) + '٪' : OFFER.percent + '%');
-const ot = (k, q) => OT[lang][k].replace('{m}', '\u2066$' + OFFER.minUSD + '\u2069').replace('{n}', '\u2068' + pctStr() + '\u2069').replace('{q}', q || money(OFFER.minUSD * OFFER.iqdPerUSD));
+const ot = (k, q) => OT[lang][k].replace('{m}', '\u2066$' + OFFER.minUSD + '\u2069').replace('{n}', '\u2068' + pctStr() + '\u2069').replace('{q}', q || '');
 const offerLeft = () => OFFER.minUSD * OFFER.iqdPerUSD - rawIQD() - rawUSD() * OFFER.iqdPerUSD;
 const offerOn = () => !!OFFER && offerLeft() <= 0;
 function renderOffer() {
@@ -1044,7 +1044,7 @@ function renderOffer() {
 function offerNote(el) {
   el.hidden = !OFFER || !cartItems().length; if (el.hidden) return; el.textContent = '';
   const left = offerLeft();
-  if (left > 0) { el.append(ot('left', money(Math.ceil(left / 250) * 250))); const b = document.createElement('i'); b.style.setProperty('--w', Math.round(100 - left / (OFFER.minUSD * OFFER.iqdPerUSD) * 100) + '%'); el.append(b); }
+  if (left > 0) { el.append(ot('left', '\u2066$' + Math.ceil(left / OFFER.iqdPerUSD) + '\u2069')); const b = document.createElement('i'); b.style.setProperty('--w', Math.round(100 - left / (OFFER.minUSD * OFFER.iqdPerUSD) * 100) + '%'); el.append(b); }
   else { el.append(ot('ok')); const d = document.createElement('div'); d.append(OT[lang].was); const x = document.createElement('s'); x.textContent = sumStr(rawIQD(), rawUSD()); d.append(x); el.append(d); }
 }
 function cartCount() { return cartItems().reduce((a, x) => a + x.q, 0); }
