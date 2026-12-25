@@ -358,8 +358,35 @@ body{padding-bottom:90px}
 .sw button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 14px var(--c)}
 @media(max-width:600px){.wall svg{height:300px}.sw{position:static;border-radius:0;border:0;border-top:1px solid var(--edge);justify-content:center}}
 </style>
+<style>
+/* New Year offer: a snowy pine-green window, snow-capped numeral, string lights. Settings: KZ_CONFIG.offer in products.js */
+.ny{position:relative;isolation:isolate;overflow:hidden;margin:0 0 16px;padding:74px 20px 58px;border-radius:26px;background:radial-gradient(90% 70% at 50% 34%,#14614a 0,#0a3b30 48%,#05201d 100%);color:#fff;text-align:center;display:grid;justify-items:center;gap:6px}
+.ny-l{position:absolute;top:0;left:50%;transform:translateX(-50%);display:flex;direction:ltr;z-index:1;pointer-events:none}
+.ny-l svg{width:132px;height:66px;flex:none;display:block;overflow:visible}
+.ny-l .bl{animation:nyb 2.4s ease-in-out infinite}
+.ny-l .bl:nth-of-type(2){animation-delay:-.8s}.ny-l .bl:nth-of-type(3){animation-delay:-1.6s}
+@keyframes nyb{50%{opacity:.35}}
+.ny h2{font-size:clamp(20px,5.4vw,30px);font-weight:900;color:#fff}
+.ny-n{direction:ltr;unicode-bidi:isolate;font-size:clamp(112px,34vw,190px);line-height:1.12;font-weight:900;color:#ffd36b;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H120V38C112 50 106 36 98 41S86 56 78 44 64 37 57 46 44 52 38 41 24 38 18 47 6 47 0 38Z' fill='white'/%3E%3C/svg%3E") 0 0/150px 100% repeat-x,linear-gradient(#ffe39a 40%,#ffb52e 85%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 6px 0 #03181566)}
+.ny p{margin:0;max-width:24em;font-size:clamp(17px,4.6vw,22px);font-weight:800;line-height:1.7;text-wrap:balance}
+.ny small{font-size:14px;color:#c9eadd;font-weight:600}
+.ny-go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;margin-top:12px;padding:0 28px;border-radius:16px;background:#d3162f;color:#fff;font-weight:900;text-decoration:none;position:relative;z-index:3;transition:transform .3s,background .3s}
+.ny-go:hover{background:#e8243e;transform:translateY(-2px)}.ny-go:active{transform:scale(.97)}
+.ny-s{position:absolute;inset:-260px 0 0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 24px 40px,#fff 0 2px,transparent 2.6px),radial-gradient(circle at 96px 128px,#fffc 0 1.6px,transparent 2.2px),radial-gradient(circle at 150px 70px,#fff9 0 2.6px,transparent 3.2px),radial-gradient(circle at 60px 210px,#fffb 0 1.4px,transparent 2px);background-size:190px 260px;animation:nys 13s linear infinite}
+.ny-s.b{background-size:130px 260px;opacity:.5;animation-duration:22s}
+@keyframes nys{to{transform:translate3d(0,260px,0)}}
+.ny-d{position:absolute;inset:auto 0 -1px;width:100%;height:46px;z-index:2;display:block;pointer-events:none}
+.nyc{margin:0 0 12px;padding:12px 14px;border-radius:16px;background:#0a3b30;color:#fff;font-weight:800;font-size:14.5px;line-height:1.7}
+.nyc i{display:block;height:8px;margin-top:8px;border-radius:99px;background:#ffffff26;overflow:hidden}
+.nyc i::after{content:"";display:block;height:100%;width:var(--w);border-radius:99px;background:#ffd36b;transition:width .5s}
+.nyc s{opacity:.75;font-weight:600;margin-inline-start:6px}
+.ny-n{margin-bottom:-.16em}
+#cdTot,#total{white-space:normal!important;text-align:end;font-size:clamp(17px,5vw,24px)!important;line-height:1.4}
+@media(min-width:900px){.ny{padding-bottom:70px}}
+</style>
 <section class="home" id="top">
   <div class="wrap">
+    <div class="ny" id="ny" hidden></div>
     <div class="bn" id="bn" aria-roledescription="carousel"><div class="bnt" id="bnt"></div><div class="bnd" id="bnd"></div></div>
   </div>
 </section>
@@ -611,7 +638,7 @@ details p{margin:0 0 18px;color:var(--soft)}
   <div class="cd-p">
     <div class="cd-h"><h2 id="cdT" data-t="cartT">سەبەتە</h2><button type="button" class="pd-x" id="cdX" aria-label="Close">×</button></div>
     <div class="cd-l" id="cdL"></div>
-    <div class="cd-f" id="cdF">
+    <div class="cd-f" id="cdF"><div class="nyc" id="cdNy" hidden></div>
       <div class="row2"><span data-t="fTotal">کۆی گشتی (گەیاندنی تێدایە)</span><b id="cdTot"></b></div>
       <button type="button" class="btn" id="cdGo" data-t="checkout">تەواوکردنی داواکاری</button>
       <button type="button" class="btn ghost" id="cdMore" data-t="more">بەردەوام بە لە سەیرکردن</button>
@@ -684,7 +711,7 @@ details p{margin:0 0 18px;color:var(--soft)}
     <div class="co-h"><button type="button" class="pd-x" id="coX" aria-label="Close">×</button><h2 id="coT" data-t="coT">تەواوکردنی داواکاری</h2><img src="images/logo.png" alt="Kren Zone" style="height:28px;width:auto"></div>
     <div class="co-b" id="coB">
       <div class="prog3"><span class="dn"><i>✓</i><em data-t="cartT" style="font-style:normal">سەبەتە</em></span><hr><span class="on"><i>٢</i><em data-t="coInfo" style="font-style:normal">زانیاری</em></span><hr><span><i>٣</i><em data-t="coDone" style="font-style:normal">تەواو</em></span></div>
-      <div class="ck"><h3><span data-t="coItems">کاڵاکانت</span><button type="button" id="coEdit" data-t="editCart">دەستکاری سەبەتە</button></h3><div class="osum" id="osum"></div></div>
+      <div class="ck"><h3><span data-t="coItems">کاڵاکانت</span><button type="button" id="coEdit" data-t="editCart">دەستکاری سەبەتە</button></h3><div class="osum" id="osum"></div><div class="nyc" id="coNy" hidden></div></div>
       <form id="form" novalidate>
         <div class="ck"><h3 data-t="coShip">زانیاری گەیاندن</h3>
           <div class="warn" role="note"><span class="wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 16.5h-19z"/><path d="M12 10v4M12 17.2v.01"/></svg></span><div><b data-t="wnT">کڕیاری بەڕێز، تکایە</b><p data-t="wnS">ئەگەر دڵنیا نیت لە داواکارییەکەت، پەلە مەکە. تکایە تەنها کاتێک داوا بکە کە بە ڕاستی کاڵاکەت دەوێت، بۆ ئەوەی کاڵاکە نەگەڕێتەوە. سوپاس بۆ لێبوردەیی و ڕێزت 🤍</p></div></div>
@@ -951,7 +978,7 @@ body.ttv-open{overflow:hidden}
   </div>
 </footer>
 
-<script src="products.js?v=39"></script>
+<script src="products.js?v=40"></script>
 <script>
 {
 const CONFIG = window.KZ_CONFIG || { whatsapp: '', instagram: '', tiktok: '' };
@@ -993,10 +1020,40 @@ const keyFor = (p, cid) => (p.colors ? p.id + '::' + (cid || (defColor(p) || {})
 const pName = (p, c) => L(p.name) + (c ? ' – ' + L(c.name) : '') + (p.preorder ? ' (' + t('preB') + ')' : '');
 const maxQ = (p) => (p.stock == null ? 20 : Math.min(20, p.stock));
 function cartItems() { return Object.keys(cart).map((k) => { const p = byId(k); return { k, p, q: cart[k], c: colorOf(p, k) }; }).filter((x) => x.p && inStock(x.p) && x.q > 0 && (!x.p.colors || (x.c && x.c.available !== false))); }
+// New Year offer (KZ_CONFIG.offer): percent off once the cart reaches minUSD; dinar items count at iqdPerUSD.
+const OFFER = CONFIG.offer && CONFIG.offer.on ? CONFIG.offer : null;
+const OT = {
+  ku: { h: 'ساڵی نوێت پیرۆز بێت', p: 'بە بڕی {m} یان زیاتر داوا بکە و {n} داشکاندن وەربگرە', s: '{m} نزیکەی {q}ە. داشکاندنەکە خۆی لە سەبەتەدا هەژمار دەکرێت.', go: 'دەست بکە بە داواکردن', left: 'تەنها {q} ماوە بۆ داشکاندنی {n} ساڵی نوێ', ok: 'پیرۆزە! {n} داشکاندنی ساڵی نوێت وەرگرت', was: 'پێش داشکاندن', tk: 'ساڵی نوێ: لە {m} بەرەو سەر {n} داشکاندن' },
+  ar: { h: 'سنة جديدة سعيدة', p: 'اطلب بقيمة {m} أو أكثر واحصل على خصم {n}', s: '{m} تقريباً {q}. الخصم ينحسب تلقائياً بالسلة.', go: 'ابدأ الطلب', left: 'باقي بس {q} وتحصل خصم السنة الجديدة {n}', ok: 'مبروك! حصلت على خصم السنة الجديدة {n}', was: 'قبل الخصم', tk: 'السنة الجديدة: خصم {n} للطلبات من {m} وفوق' },
+  en: { h: 'Happy New Year', p: 'Order {m} or more and get {n} off', s: '{m} is about {q}. The discount is applied in your cart automatically.', go: 'Start your order', left: 'Only {q} more to get {n} off for New Year', ok: 'You got {n} off for New Year', was: 'Before discount', tk: 'New Year: {n} off orders of {m} or more' }
+};
+const pctStr = () => (lang === 'ku' ? digits(OFFER.percent) + '٪' : OFFER.percent + '%');
+const ot = (k, q) => OT[lang][k].replace('{m}', '\u2066$' + OFFER.minUSD + '\u2069').replace('{n}', '\u2068' + pctStr() + '\u2069').replace('{q}', q || money(OFFER.minUSD * OFFER.iqdPerUSD));
+const offerLeft = () => OFFER.minUSD * OFFER.iqdPerUSD - rawIQD() - rawUSD() * OFFER.iqdPerUSD;
+const offerOn = () => !!OFFER && offerLeft() <= 0;
+function renderOffer() {
+  const box = $('#ny'); box.hidden = !OFFER; if (!OFFER) return;
+  const pal = ['#ff4d4d', '#ffd36b', '#5ad1ff', '#ff8ad8', '#8dff9e'];
+  let g = ''; for (let i = 0; i < 11; i++) {
+    let nd = ''; for (let x = 0; x <= 132; x += 5) { const y = 10 + 26 * Math.sin(Math.PI * x / 132); nd += 'M' + x + ' ' + y.toFixed(1) + 'l-5 ' + (x % 2 ? 9 : 12) + 'M' + x + ' ' + y.toFixed(1) + 'l6 ' + (x % 2 ? 11 : 8) + 'M' + x + ' ' + y.toFixed(1) + 'l-3 -9M' + x + ' ' + y.toFixed(1) + 'l5 -8'; }
+    g += '<svg viewBox="0 0 132 66"><path d="' + nd + '" stroke="#2f9a63" stroke-width="2.6" stroke-linecap="round" fill="none"/>' + [22, 66, 110].map((x, j) => { const y = 14 + 26 * Math.sin(Math.PI * x / 132), c = pal[(i * 3 + j) % 5]; return '<g class="bl"><circle cx="' + x + '" cy="' + (y + 9) + '" r="13" fill="' + c + '" opacity=".28"/><ellipse cx="' + x + '" cy="' + (y + 9) + '" rx="5.5" ry="7.5" fill="' + c + '"/></g>'; }).join('') + '</svg>';
+  }
+  box.innerHTML = '<div class="ny-s" aria-hidden="true"></div><div class="ny-s b" aria-hidden="true"></div><div class="ny-l" aria-hidden="true">' + g + '</div><h2></h2><div class="ny-n"></div><p></p><small></small><a class="ny-go" href="#product"></a><svg class="ny-d" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24C50 4 96 8 150 22S262 40 310 20 380 10 400 18V46H0Z" fill="#bfe3da"/><path d="M0 34C60 18 120 26 178 34S300 24 340 30 386 34 400 28V46H0Z" fill="#fff"/></svg>';
+  box.querySelector('h2').textContent = ot('h'); box.querySelector('.ny-n').textContent = pctStr(); box.querySelector('p').textContent = ot('p'); box.querySelector('small').textContent = ot('s'); box.querySelector('a').textContent = ot('go');
+}
+function offerNote(el) {
+  el.hidden = !OFFER || !cartItems().length; if (el.hidden) return; el.textContent = '';
+  const left = offerLeft();
+  if (left > 0) { el.append(ot('left', money(Math.ceil(left / 250) * 250))); const b = document.createElement('i'); b.style.setProperty('--w', Math.round(100 - left / (OFFER.minUSD * OFFER.iqdPerUSD) * 100) + '%'); el.append(b); }
+  else { el.append(ot('ok')); const d = document.createElement('div'); d.append(OT[lang].was); const x = document.createElement('s'); x.textContent = sumStr(rawIQD(), rawUSD()); d.append(x); el.append(d); }
+}
 function cartCount() { return cartItems().reduce((a, x) => a + x.q, 0); }
-function cartTotal() { return cartItems().filter((x) => x.p.currency !== 'USD').reduce((a, x) => a + x.q * x.p.price, 0); }
-function cartTotalUSD() { return cartItems().filter((x) => x.p.currency === 'USD').reduce((a, x) => a + x.q * x.p.price, 0); }
-function totalStr() { const a = cartTotal(), u = cartTotalUSD(); const parts = []; if (a || !u) parts.push(money(a)); if (u) parts.push(money(u, 'USD')); return parts.join(' + '); }
+function rawIQD() { return cartItems().filter((x) => x.p.currency !== 'USD').reduce((a, x) => a + x.q * x.p.price, 0); }
+function rawUSD() { return cartItems().filter((x) => x.p.currency === 'USD').reduce((a, x) => a + x.q * x.p.price, 0); }
+const cartTotal = () => (offerOn() ? Math.floor(rawIQD() * (100 - OFFER.percent) / 100 / 250) * 250 : rawIQD());
+const cartTotalUSD = () => (offerOn() ? Math.round(rawUSD() * (100 - OFFER.percent)) / 100 : rawUSD());
+function sumStr(a, u) { const parts = []; if (a || !u) parts.push(money(a)); if (u) parts.push(money(u, 'USD')); return parts.join(' + '); }
+function totalStr() { return sumStr(cartTotal(), cartTotalUSD()); }
 function saveCart() { try { localStorage.setItem('kz-cart', JSON.stringify(cart)); } catch (e) {} renderCart(); }
 function addToCart(id, n, cid) {
   const p = byId(id); if (!p || !inStock(p)) return;
@@ -1053,7 +1110,7 @@ function renderCart() {
     const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'rm'; rm.textContent = t('remove'); rm.addEventListener('click', () => setQ(k, 0));
     row.append(thumb(p), mid, rm); l.appendChild(row);
   });
-  $('#cdTot').textContent = totalStr();
+  $('#cdTot').textContent = totalStr(); offerNote($('#cdNy')); offerNote($('#coNy'));
   const os = $('#osum'); os.textContent = '';
   items.forEach(({ p, q, c }) => {
     const li = document.createElement('div'); li.className = 'oi';
@@ -1266,7 +1323,7 @@ function route() { const h = location.hash; if (h.startsWith('#p-')) openProduct
 window.addEventListener('hashchange', route);
 function renderTicker() {
   const tk = $('#tk'); tk.textContent = '';
-  const items = [t('tk1'), t('tk2'), t('tk4')];
+  const items = [t('tk1'), t('tk2'), t('tk4')]; if (OFFER) items.unshift(ot('tk'));
   for (let r = 0; r < 4; r++) items.forEach((x) => { const sp = document.createElement('span'); sp.dir = lang === 'en' ? 'ltr' : 'rtl'; sp.textContent = x; tk.appendChild(sp); });
 }
 const prog = $('#prog');
@@ -1314,7 +1371,7 @@ $('#form').addEventListener('submit', (e) => {
   saveInfo();
   const oid = 'KZ-' + Date.now().toString(36).slice(-5).toUpperCase();
   const lines = items.map((x) => '• ' + pName(x.p, x.c) + ' × ' + digits(x.q) + ' = ' + money(x.p.price * x.q, x.p.currency)).join('\n');
-  const map = { oid, items: lines, name, phone, gov: GOV[+gi][LI[lang]], area, pay, total: totalStr(), count: digits(cartCount()) };
+  const map = { oid, items: lines, name, phone, gov: GOV[+gi][LI[lang]], area, pay, total: totalStr() + (offerOn() ? ' (−' + OFFER.percent + '% · ' + OT[lang].was + ': ' + sumStr(rawIQD(), rawUSD()) + ')' : ''), count: digits(cartCount()) };
   lastMsg = T[lang].m.map((l) => l.replace(/\{(\w+)\}/g, (_, k) => map[k])).join('\n');
   lastOid = oid;
   if (CONFIG.orderKey) { sendOrder(map); return; }
@@ -1355,7 +1412,7 @@ function setLang(l) {
   if (CONFIG.orderKey) $('#coSend').textContent = t('fSend');
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'));
   document.querySelectorAll('.steps i').forEach((el, i) => { el.textContent = digits(i + 1); });
-  renderGov(); renderTicker(); renderChips(); renderProducts(); renderCart(); renderFeedback(); renderBanners(); renderCats();
+  renderGov(); renderTicker(); renderChips(); renderProducts(); renderCart(); renderFeedback(); renderOffer(); renderBanners(); renderCats();
   document.querySelectorAll('[data-ph]').forEach((el) => { el.placeholder = t(el.dataset.ph); });
   if (openId) openProduct(openId);
   if (lastMsg) $('#form').requestSubmit();

@@ -10,7 +10,9 @@ window.KZ_CONFIG = {
   instagram: '',  // username only, e.g. 'krenzone'
   tiktok: '',     // username only
   orderKey: 'b4aebebf-b4b0-421c-802d-f12d96ed16bd',   // Web3Forms access key: orders are emailed automatically when set
-  payNumber: '07759774664'           // FIB / FastPay number customers send prepayments to
+  payNumber: '07759774664',          // FIB / FastPay number customers send prepayments to
+  // New Year offer: percent off when an order reaches minUSD. Dinar prices are converted at iqdPerUSD. on: false hides it.
+  offer: { on: true, percent: 15, minUSD: 99, iqdPerUSD: 1500 }
 };
 
 // Categories shown as filter buttons. Add a product to one with its category id.

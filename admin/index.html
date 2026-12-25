@@ -81,6 +81,7 @@ dialog::backdrop{background:#000a}
   </section>
   <section id="vList" hidden>
     <p><button class="main" id="new">زیادکردنی کاڵای نوێ</button></p>
+    <p class="row" id="ofW" hidden style="align-items:center"><b id="ofT"></b><button class="st" id="ofB" style="flex:none"></button></p>
     <input id="q" type="search" placeholder="گەڕان بەدوای کاڵادا" aria-label="گەڕان">
     <p class="hint">کلیک لە کاڵاکە بکە بۆ دەستکاری. دوگمەی لاوەش بۆ گۆڕینی بەردەست و نەماوە.</p>
     <ul class="list" id="list"></ul>
@@ -128,7 +129,7 @@ const PRESET = [
   ['green', '#1fa54a', 'سەوز', 'أخضر', 'Green'], ['yellow', '#ffd21f', 'زەرد', 'أصفر', 'Yellow'], ['orange', 'linear-gradient(135deg,#ff9a3c,#f05a00)', 'پرتەقاڵی', 'برتقالي', 'Orange'],
   ['pink', '#ff7ab8', 'پەمەیی', 'وردي', 'Pink'], ['purple', '#8b3df5', 'مۆر', 'بنفسجي', 'Purple']
 ];
-let token = '', P = [], C = [], cur = null, photos = [], colors = [], busy = false, dirty = false, msgT;
+let token = '', P = [], C = [], O = null, cur = null, photos = [], colors = [], busy = false, dirty = false, msgT;
 const fresh = {}; // images uploaded in this visit, shown before the site has rebuilt
 
 function say(t, kind) { clearTimeout(msgT); const m = $('msg'); m.textContent = t; m.className = kind || ''; m.hidden = !t; if (kind) msgT = setTimeout(() => { m.hidden = true; }, kind === 'ok' ? 7000 : 12000); }
@@ -160,19 +161,20 @@ function rewrite(src, list) {
   return out;
 }
 // Always applies the change to the newest copy, so nothing saved elsewhere is overwritten.
-async function commit(message, change, files = []) {
+async function commit(message, change, files = [], patch) {
   const blobs = [];
   for (const f of files) blobs.push({ path: f.path, mode: '100644', type: 'blob', sha: (await api('/git/blobs', { method: 'POST', body: { content: f.b64, encoding: 'base64' } })).sha });
   for (let turn = 0; ; turn++) {
     const head = (await api('/git/ref/heads/' + BRANCH)).object.sha;
-    const [src, page, c] = await Promise.all([api('/contents/products.js?ref=' + head, {}, true), api('/contents/index.html?ref=' + head, {}, true), api('/git/commits/' + head)]);
+    let [src, page, c] = await Promise.all([api('/contents/products.js?ref=' + head, {}, true), api('/contents/index.html?ref=' + head, {}, true), api('/git/commits/' + head)]);
+    if (patch) src = patch(src);
     const w = parse(src), list = w.KZ_PRODUCTS; change(list);
     const page2 = page.replace(/products\.js\?v=(\d+)/, (_, n) => 'products.js?v=' + (+n + 1));
     const tree = [{ path: 'products.js', mode: '100644', type: 'blob', content: rewrite(src, list) }].concat(blobs);
     if (page2 !== page) tree.push({ path: 'index.html', mode: '100644', type: 'blob', content: page2 });
     const t = await api('/git/trees', { method: 'POST', body: { base_tree: c.tree.sha, tree } });
     const n = await api('/git/commits', { method: 'POST', body: { message, tree: t.sha, parents: [head] } });
-    try { await api('/git/refs/heads/' + BRANCH, { method: 'PATCH', body: { sha: n.sha, force: false } }); P = list; C = w.KZ_CATEGORIES || []; return; }
+    try { await api('/git/refs/heads/' + BRANCH, { method: 'PATCH', body: { sha: n.sha, force: false } }); P = list; C = w.KZ_CATEGORIES || []; O = (w.KZ_CONFIG || {}).offer || null; return; }
     catch (e) { if (turn > 1 || (e.status !== 422 && e.status !== 409)) throw e; }
   }
 }
@@ -190,6 +192,7 @@ const isOut = (p) => p.stock != null && p.stock <= 0;
 const money = (p) => p.currency === 'USD' ? '$' + p.price : Number(p.price).toLocaleString('en-US') + ' دینار';
 const LIVE = 'دوای یەک دوو خولەک لە krenzone.com دەردەکەوێت.';
 function drawList() {
+  $('ofW').hidden = !O; if (O) { $('ofT').textContent = 'داشکاندنی ساڵی نوێ (' + O.percent + '٪)'; $('ofB').textContent = O.on ? 'چالاکە' : 'وەستاوە'; $('ofB').className = 'st' + (O.on ? '' : ' out'); }
   const q = $('q').value.trim().toLowerCase(), ul = $('list'); ul.textContent = '';
   const hit = P.filter((p) => !q || (p.id + ' ' + Object.values(p.name).join(' ')).toLowerCase().includes(q));
   if (!hit.length) ul.append(el('li', '', 'هیچ کاڵایەک نەدۆزرایەوە.'));
@@ -259,6 +262,10 @@ $('file').onchange = () => { const fs = [...$('file').files]; $('file').value = 
 $('stk').onchange = () => { $('fewW').hidden = $('stk').value !== 'few'; };
 $('vEdit').addEventListener('input', () => { dirty = true; });
 $('q').oninput = drawList;
+$('ofB').onclick = async () => {
+  const on = !O.on; if (!await ask(on ? 'داشکاندنی ساڵی نوێ چالاک بکرێت؟' : 'داشکاندنی ساڵی نوێ بوەستێنرێت و لە وێبسایتەکە لاببرێت؟')) return;
+  run('پاشەکەوت دەکرێت…', async () => { await commit('New Year offer ' + (on ? 'on' : 'off'), () => {}, [], (s) => { const n = s.replace(/(offer: \{ on: )(true|false)/, '$1' + on); if (!n.includes('offer: { on: ' + on)) throw new E('داشکاندنەکە نەگۆڕدرا.'); return n; }); drawList(); say('پاشەکەوت کرا. ' + LIVE, 'ok'); });
+};
 $('new').onclick = () => edit(null);
 $('back').onclick = async () => { if (dirty && !await ask('گۆڕانکارییەکان پاشەکەوت نەکراون. بگەڕێیتەوە؟')) return; dirty = false; drawList(); view('vList'); };
 addEventListener('beforeunload', (e) => { if (dirty || busy) e.preventDefault(); });
@@ -292,7 +299,7 @@ $('save').onclick = () => {
 };
 async function enter(first) {
   if (first) await api('/git/blobs', { method: 'POST', body: { content: 'ok', encoding: 'utf-8' } }); // proves the key can write; leaves the site unchanged
-  const w = parse(await api('/contents/products.js?ref=' + BRANCH, {}, true)); P = w.KZ_PRODUCTS; C = w.KZ_CATEGORIES || []; drawList(); view('vList'); say('');
+  const w = parse(await api('/contents/products.js?ref=' + BRANCH, {}, true)); P = w.KZ_PRODUCTS; C = w.KZ_CATEGORIES || []; O = (w.KZ_CONFIG || {}).offer || null; drawList(); view('vList'); say('');
 }
 $('login').onclick = () => { token = $('tok').value.trim(); if (!/^[\w-]{20,}$/.test(token)) { say('کلیلەکە بە تەواوی کۆپی بکە و لێرە دایبنێ.', 'bad'); return; } run('کلیلەکە دەپشکنرێت…', async () => { await enter(true); $('tok').value = ''; try { localStorage.setItem(KEY, token); } catch (e) {} }); };
 try { token = localStorage.getItem(KEY) || ''; } catch (e) {}
