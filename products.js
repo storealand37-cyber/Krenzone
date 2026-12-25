@@ -26,6 +26,53 @@ window.KZ_CATEGORIES = [
 
 window.KZ_PRODUCTS = [
   {
+    id: "cat-slider",
+    price: 15000,
+    stock: null,
+    category: "antistress",
+    tiktok: "https://vt.tiktok.com/ZStJnn5YL/",
+    images: ["images/cat-slider-green.jpg", "images/cat-slider-blue.jpg", "images/cat-slider-amber.jpg"],
+    cutout: "images/cut/cat-slider.png",
+    deliveryIncluded: true,
+    optLabel: { ku: "ڕەنگی چاو", ar: "لون العين", en: "Eye colour" },
+    colors: [
+      { id: "green", img: "images/cat-slider-green.jpg", hex: "radial-gradient(ellipse 18% 62% at 50% 50%,#0b1a05 98%,transparent),#5fe01f", name: { ku: "سەوز", ar: "أخضر", en: "Green" } },
+      { id: "blue", img: "images/cat-slider-blue.jpg", hex: "radial-gradient(ellipse 18% 62% at 50% 50%,#04181a 98%,transparent),#35c9d2", name: { ku: "شین", ar: "أزرق", en: "Blue" } },
+      { id: "amber", img: "images/cat-slider-amber.jpg", hex: "radial-gradient(ellipse 18% 62% at 50% 50%,#1a0a02 98%,transparent),#f08a3c", name: { ku: "ئاگری", ar: "ناري", en: "Fire" } }
+    ],
+    name: {
+      ku: "پشیلە 🐱 پوش کارتی ئەنتی ستریس",
+      ar: "بزونة 🐱 بوش كارد ضد التوتر",
+      en: "The Cat 🐱 Anti-Stress Push Card"
+    },
+    features: {
+      ku: [
+        "پوش کارتێکی ئەنتی ستریسە بە دوو چاوی پشیلە، دیزاینێکی جیاواز و سەرنجڕاکێش 🐱",
+        "بە پەنجە پاڵی پێوە دەنێیت و دەیجووڵێنیت، دەستت سەرقاڵ دەکات لە کاتی بێزاری و فشاردا",
+        "چاوەکانی بریقەدارن و بازنەیەکی زێڕینیان بە دەوردایە",
+        "جەستەیەکی ڕەشی سادە و شیک",
+        "قەبارەی بچووکە، لە ناو دەستدا جێی دەبێتەوە و لە گیرفاندا هەڵیدەگریت",
+        "سێ ڕەنگی چاوی هەیە: شین، سەوز و ئاگری"
+      ],
+      ar: [
+        "بوش كارد ضد التوتر بعيون بزونة، تصميم مختلف ويلفت النظر 🐱",
+        "تدفعه وتحركه بأصابعك، يشغل إيدك وقت الملل والتوتر",
+        "عيونه لماعة وحواليها إطار ذهبي",
+        "جسم أسود بسيط وأنيق",
+        "حجمه صغير، يجي بالإيد وتشيله بالجيب",
+        "بيه ثلاث ألوان للعيون: أزرق وأخضر وناري"
+      ],
+      en: [
+        "An anti-stress push card with two cat eyes, a design that stands out 🐱",
+        "Push and slide it with your fingers to keep your hands busy when you are bored or stressed",
+        "Glossy eyes, each with a gold-coloured ring",
+        "Simple, sleek black body",
+        "Small enough for your palm and your pocket",
+        "Three eye colours: blue, green and fire"
+      ]
+    }
+  },
+  {
     id: "flame-sound-diffuser",
     price: 35000,
     stock: 0,
