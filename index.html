@@ -978,7 +978,7 @@ body.ttv-open{overflow:hidden}
   </div>
 </footer>
 
-<script src="products.js?v=43"></script>
+<script src="products.js?v=44"></script>
 <script>
 {
 const CONFIG = window.KZ_CONFIG || { whatsapp: '', instagram: '', tiktok: '' };
@@ -1498,7 +1498,7 @@ function cardEl(p) {
 let bnTimer = null;
 function renderBanners() {
   const tr = $('#bnt'), dots = $('#bnd'); tr.textContent = ''; dots.textContent = '';
-  const ival = (p) => (p.currency === 'USD' ? p.price * 1500 : p.price);
+  const ival = (p) => (p.currency === 'USD' ? p.price * 1700 : p.price);
   const slides = [{ brand: true }].concat(PRODUCTS.filter((p) => inStock(p) && p.cutout).slice().sort((a, b) => ival(b) - ival(a)));
   const bgs = ['linear-gradient(120deg,#2b0055,#8b00f5 60%,#c56bff)', 'linear-gradient(120deg,#12002b,#5a00c8 55%,#ff3d81)', 'linear-gradient(120deg,#001a2b,#0e7490 55%,#22d3ee)', 'linear-gradient(120deg,#2b0018,#be185d 55%,#ff8ad8)'];
   slides.forEach((sd, i) => {

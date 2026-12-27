@@ -12,7 +12,7 @@ window.KZ_CONFIG = {
   orderKey: 'b4aebebf-b4b0-421c-802d-f12d96ed16bd',   // Web3Forms access key: orders are emailed automatically when set
   payNumber: '07759774664',          // FIB / FastPay number customers send prepayments to
   // New Year offer: percent off when an order reaches minUSD. Dinar prices are converted at iqdPerUSD. on: false hides it.
-  offer: { on: true, percent: 15, minUSD: 99, iqdPerUSD: 1500 }
+  offer: { on: true, percent: 15, minUSD: 99, iqdPerUSD: 1700 }
 };
 
 // Categories shown as filter buttons. Add a product to one with its category id.
@@ -25,6 +25,50 @@ window.KZ_CATEGORIES = [
 ];
 
 window.KZ_PRODUCTS = [
+  {
+    id: "panda-slider",
+    price: 18000,
+    stock: null,
+    category: "antistress",
+    tiktok: "https://www.tiktok.com/@ghorar.dim52/video/7640137294837599496",
+    images: ["images/panda-slider-1.jpg", "images/panda-slider-2.jpg"],
+    cutout: "images/cut/panda-slider.png",
+    deliveryIncluded: true,
+    name: {
+      ku: "پاندا 🐼 پوش کارتی ئەنتی ستریس",
+      ar: "باندا 🐼 بوش كارد ضد التوتر",
+      en: "The Panda 🐼 Anti-Stress Push Card"
+    },
+    features: {
+      ku: [
+        "پوش کارتێکی ئەنتی ستریسە بە نەخشی پاندایەکی شیرین کە کڵاوێکی سەوزی لەسەرە 🐼",
+        "دوو پارچەیە و لەسەر یەک دەخزێن، بە پەنجە پاڵیان پێوە دەنێیت و دەیانجووڵێنیت",
+        "لە کاتی خوێندن، کارکردن یان بێزاریدا دەستت سەرقاڵ دەکات و ئارامت دەکاتەوە",
+        "نەخشەکەی بەرجەستەیە: پشتی پانداکە بە شێوەی شەپۆل ڕازاوەتەوە و بە پەنجە هەستی پێ دەکەیت",
+        "دیوی پشتەوەشی نەخشێکی ئەندازەیی جیاوازی هەیە",
+        "ڕەنگی ڕەساسی تۆخ و لێوارێکی نەرم و خڕ، زۆر شیکە لە دەستدا",
+        "قەبارەی بچووکە و لە گیرفاندا هەڵدەگیرێت، دیارییەکی خۆشیشە بۆ هاوڕێکەت 🎁"
+      ],
+      ar: [
+        "بوش كارد ضد التوتر بنقشة باندا حلوة لابسة قبعة خضراء 🐼",
+        "قطعتين تنزلق وحدة فوق الثانية، تدفعها وتحركها بأصابعك",
+        "يشغل إيدك ويهديك وقت الدراسة أو الشغل أو الملل",
+        "النقشة بارزة: خلف الباندا زخرفة على شكل أمواج تحس بيها بأصابعك",
+        "والوجه الخلفي بيه نقشة هندسية مختلفة",
+        "لون رصاصي غامق وحواف ناعمة ومدورة، كلش أنيق بالإيد",
+        "حجمه صغير تشيله بالجيب، وهدية حلوة لصديقك 🎁"
+      ],
+      en: [
+        "An anti-stress push card with a sweet panda wearing a green hat 🐼",
+        "Two pieces that slide over each other as you push them with your fingers",
+        "Keeps your hands busy and helps you unwind while studying, working or bored",
+        "Raised design: a wave pattern behind the panda that you can feel with your fingertips",
+        "A different geometric pattern on the back",
+        "Dark grey with smooth, rounded edges that look great in the hand",
+        "Small enough for your pocket, and a fun gift for a friend 🎁"
+      ]
+    }
+  },
   {
     id: "cat-slider",
     price: 15000,
