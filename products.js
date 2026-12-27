@@ -789,7 +789,7 @@ window.KZ_PRODUCTS = [
   {
     id: "silent-silver-slider",
     price: 11000,
-    stock: null,
+    stock: 0,
     category: "antistress",
     images: [
       "images/silent-silver-slider-v2.jpg"
