@@ -119,7 +119,7 @@ window.KZ_PRODUCTS = [
   {
     id: "flame-sound-diffuser",
     price: 35000,
-    stock: 0,
+    stock: null,
     category: "led",
     tiktok: "https://vt.tiktok.com/ZSGFbnFUU/",
     images: [
